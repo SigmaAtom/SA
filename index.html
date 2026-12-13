@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>StudyPal | Math, Physics & Chemistry Studio</title>
+  <title>Sigma Atom | Math, Physics & Chemistry Studio</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
@@ -229,6 +229,13 @@
     }
     .file-drop:hover { border-color: var(--primary); }
 
+    /* Status Toast */
+    .status-toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--bg-card); color: var(--text-main);
+      border: 1px solid var(--primary); padding: 12px 18px; border-radius: 10px;
+      box-shadow: 0 8px 24px var(--shadow); z-index: 1000; display: none; font-size: 0.9rem; font-weight: 600;
+    }
+
     /* Footer & Modal */
     footer {
       margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
@@ -262,7 +269,7 @@
   <div class="sidebar">
     <div class="logo">
       <i class="fa-solid fa-atom"></i>
-      <span>StudyPal</span>
+      <span>Sigma Atom</span>
     </div>
     <div class="nav-item active" data-tab="studio">
       <i class="fa-solid fa-graduation-cap"></i>
@@ -306,7 +313,7 @@
 
     <!-- TAB 1: STEM ACADEMY STUDIO -->
     <div id="sec-studio" class="section active">
-      <h1>StudyPal STEM Academy Studio</h1>
+      <h1>Sigma Atom STEM Academy Studio</h1>
       <p class="subtitle">Switch between Math, Physics, and Chemistry—interactive animations appear right above your lecture sheet whenever a visual model matches your topic.</p>
 
       <div class="card">
@@ -364,7 +371,7 @@
           <span>Building interactive simulation & typesetting complete LaTeX handout...</span>
         </div>
 
-        <!-- CORRELATED VISUAL SIMULATION CARD (PLACED BEFORE LECTURE PAPER, HIDDEN UNLESS RELEVANT) -->
+        <!-- CORRELATED VISUAL SIMULATION CARD -->
         <div id="correlated-sim-card" style="display:none; margin-top:22px; background:var(--bg-input); border:2px solid var(--physics); border-radius:12px; padding:18px;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
             <div>
@@ -410,7 +417,7 @@
           </div>
         </div>
 
-        <!-- LECTURE PAPER TOOLBAR & DOCUMENT (PLACED BELOW ANIMATION) -->
+        <!-- LECTURE PAPER TOOLBAR & DOCUMENT -->
         <div class="output-toolbar" id="toolbar-studio">
           <span style="font-weight:600;"><i class="fa-solid fa-file-lines"></i> Typeset Textbook Handout</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -587,7 +594,7 @@
 
     <!-- FOOTER -->
     <footer>
-      <div>&copy; 2026 StudyPal Education • Video Partner: <strong>@Mathtutor1</strong></div>
+      <div>&copy; 2026 Sigma Atom Education • Video Partner: <strong>@Mathtutor1</strong></div>
       <div>
         <a onclick="openPolicyModal('about')">About</a>
         <a onclick="openPolicyModal('privacy')">Privacy Policy</a>
@@ -596,11 +603,14 @@
     </footer>
   </div>
 
+  <!-- STATUS TOAST -->
+  <div class="status-toast" id="status-toast"></div>
+
   <!-- POLICY / ABOUT MODAL -->
   <div class="modal-backdrop" id="policy-modal" onclick="if(event.target===this)this.style.display='none'">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h2 id="modal-title">About StudyPal</h2>
+        <h2 id="modal-title">About Sigma Atom</h2>
         <button type="button" class="btn btn-outline" style="padding:6px 12px;" onclick="document.getElementById('policy-modal').style.display='none'">Close</button>
       </div>
       <div id="modal-body" style="color:var(--label-color); line-height:1.7; font-size:0.95rem;"></div>
@@ -608,18 +618,29 @@
   </div>
 
   <script>
+    // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW:
+    const SIGMA_ATOM_API_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+    function showToast(msg) {
+      const toast = document.getElementById('status-toast');
+      toast.textContent = msg;
+      toast.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 3500);
+    }
+
     function openPolicyModal(type) {
       const titleEl = document.getElementById('modal-title');
       const bodyEl = document.getElementById('modal-body');
       if (type === 'about') {
-        titleEl.textContent = "About StudyPal";
-        bodyEl.innerHTML = "<p>StudyPal is an interactive Mathematics, Physics, and Chemistry learning studio built for Middle School through Graduate students. Video tutorials are featured with permission from <strong>@Mathtutor1</strong> alongside supplemental educational resources.</p>";
+        titleEl.textContent = "About Sigma Atom";
+        bodyEl.innerHTML = "<p>Sigma Atom is an interactive Mathematics, Physics, and Chemistry learning studio built for Middle School through Graduate students. Video tutorials are featured with permission from <strong>@Mathtutor1</strong> alongside supplemental educational resources.</p>";
       } else if (type === 'privacy') {
         titleEl.textContent = "Privacy Policy (Student-Safe)";
-        bodyEl.innerHTML = "<p>StudyPal respects student privacy. Saved notes and study binders are stored locally on your own device via browser storage. We do not sell personal student data.</p>";
+        bodyEl.innerHTML = "<p>Sigma Atom respects student privacy. Saved notes and study binders are stored locally on your own device via browser storage. We do not sell personal student data.</p>";
       } else {
         titleEl.textContent = "Terms of Use";
-        bodyEl.innerHTML = "<p>StudyPal is provided for educational study, practice, and conceptual learning. Students should verify final academic submissions according to their school's academic integrity guidelines.</p>";
+        bodyEl.innerHTML = "<p>Sigma Atom is provided for educational study, practice, and conceptual learning. Students should verify final academic submissions according to their school's academic integrity guidelines.</p>";
       }
       document.getElementById('policy-modal').style.display = 'flex';
     }
@@ -640,9 +661,9 @@
           themeIcon.className = 'fa-solid fa-sun';
           themeLabel.textContent = 'Light Mode';
         }
-        localStorage.setItem('studypal_theme', mode);
+        localStorage.setItem('sigmaatom_theme', mode);
       }
-      applyTheme(localStorage.getItem('studypal_theme') || 'dark');
+      applyTheme(localStorage.getItem('sigmaatom_theme') || 'dark');
       themeBtn.addEventListener('click', () => {
         applyTheme(document.body.classList.contains('light-mode') ? 'dark' : 'light');
       });
@@ -651,7 +672,7 @@
       let currentSubject = "Math";
       let hwMode = "step";
       const rawStore = {
-        studio: { title: "StudyPal Handout", subtitle: "", content: "" },
+        studio: { title: "Sigma Atom Handout", subtitle: "", content: "" },
         hw: { title: "Homework Solution", subtitle: "", content: "" },
         path: { title: "Study Path", subtitle: "", content: "" }
       };
@@ -709,9 +730,7 @@
       topicSelect.addEventListener('change', () => studioInput.value = topicSelect.value);
       populatePresets();
 
-      // =========================================================================
       // GENERALIZED N-PENDULUM (N = 1..4) & 3-BODY ORBIT RK4 PHYSICS ENGINE
-      // =========================================================================
       const rk4Canvas = document.getElementById('rk4-canvas');
       const rk4Ctx = rk4Canvas.getContext('2d');
       const simCard = document.getElementById('correlated-sim-card');
@@ -975,11 +994,9 @@
         });
       }
 
-      // SMART CORRELATION ROUTER: Runs IMMEDIATELY when the user clicks Generate so the right animation appears at the TOP!
       function matchAndShowSimulation(promptText, rawAiReply) {
         const q = promptText.toLowerCase();
 
-        // 1. Multi-Pendulums (Quadruple, Triple, Double, Single)
         if (q.includes('quadruple pendulum') || q.includes('4-link pendulum')) {
           switchVisualEngine('rk4-pendulum', 'Quadruple Pendulum (N = 4) Chaotic Simulation');
           initNPendulum(4);
@@ -1000,14 +1017,10 @@
           initNPendulum(1);
           return true;
         }
-
-        // 2. Orbits / Gravity
         if (q.includes('three-body') || q.includes('3-body') || q.includes('orbit')) {
           switchVisualEngine('rk4-orbit', 'Three-Body Gravitational Orbit Simulation');
           return true;
         }
-
-        // 3. Derivative / Tangent Line Animation
         if (q.includes('tangent') || q.includes('derivative')) {
           switchVisualEngine('desmos', 'Animated Derivative Tangent Line (Drag or Play t)');
           setDesmosExprs([
@@ -1018,8 +1031,6 @@
           ], { left: -4, right: 4, bottom: -3, top: 9 });
           return true;
         }
-
-        // 4. Projectile Motion
         if (q.includes('projectile')) {
           switchVisualEngine('desmos', 'Animated 2D Projectile Trajectory');
           setDesmosExprs([
@@ -1031,8 +1042,6 @@
           ], { left: -5, right: 115, bottom: -8, top: 65 });
           return true;
         }
-
-        // 5. Waves / Trigonometry
         if (q.includes('wave') || q.includes('trig') || q.includes('sine') || q.includes('cosine')) {
           switchVisualEngine('desmos', 'Animated Wave Interference & Trig Graph');
           setDesmosExprs([
@@ -1043,8 +1052,6 @@
           ], { left: 0, right: 18, bottom: -3.5, top: 3.5 });
           return true;
         }
-
-        // 6. Titration / Kinetics
         if (q.includes('titration') || q.includes('ph')) {
           switchVisualEngine('desmos', 'Acid–Base Titration Curve');
           setDesmosExprs([
@@ -1065,7 +1072,6 @@
           return true;
         }
 
-        // 7. Check if AI provided custom [DESMOS] equations
         if (rawAiReply) {
           const desmosMatch = rawAiReply.match(/\[DESMOS\]([\s\S]*?)\[\/DESMOS\]/i);
           if (desmosMatch) {
@@ -1078,7 +1084,6 @@
           }
         }
 
-        // If no simulation correlates to the topic, keep the box hidden so it never shows an unrelated animation!
         simCard.style.display = 'none';
         return false;
       }
@@ -1232,10 +1237,31 @@
         }
       }
 
-      // AI ENGINE (Prioritizes Google Apps Script Gemini API when configured, with browser fallback)
+      // AI ENGINE (Connects GitHub Pages to Google Apps Script doPost + Gemini)
       async function runAI(systemPrompt, userPrompt, loaderId, onSuccess) {
         const loader = document.getElementById(loaderId);
         loader.style.display = 'flex';
+
+        if (SIGMA_ATOM_API_URL && SIGMA_ATOM_API_URL.startsWith("https://script.google.com/")) {
+          try {
+            const res = await fetch(SIGMA_ATOM_API_URL, {
+              method: "POST",
+              redirect: "follow",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ systemPrompt, userPrompt })
+            });
+            const data = await res.json();
+            loader.style.display = 'none';
+            if (data && data.success && data.data) {
+              onSuccess(data.data);
+              return;
+            }
+            showToast(data && data.error ? data.error : "Sigma Atom backend returned an error.");
+            return;
+          } catch (err) {
+            // Fall through to Apps Script iframe or browser fallback
+          }
+        }
 
         if (window.google && google.script && google.script.run) {
           google.script.run
@@ -1250,7 +1276,7 @@
             .withFailureHandler(async () => {
               await fallbackBrowserAI(systemPrompt, userPrompt, loader, onSuccess);
             })
-            .askFreeAI(systemPrompt, userPrompt);
+            .askAI(systemPrompt, userPrompt);
         } else {
           await fallbackBrowserAI(systemPrompt, userPrompt, loader, onSuccess);
         }
@@ -1275,7 +1301,7 @@
           }
         } catch (e) {}
         loader.style.display = 'none';
-        alert("AI server momentarily busy—please try again in a few seconds!");
+        showToast("AI server momentarily busy—please try again in a few seconds!");
       }
 
       const desmosPromptAddon =
@@ -1284,10 +1310,9 @@
       // TAB 1: ACADEMY LESSON & PRACTICE
       function handleAcademy(type) {
         const topic = studioInput.value.trim();
-        if (!topic) return alert("Please enter a Math, Physics, or Chemistry topic first!");
+        if (!topic) return showToast("Please enter a Math, Physics, or Chemistry topic first!");
         const level = levelSelect.value;
 
-        // Immediately match and display correlated simulation at the TOP if applicable
         matchAndShowSimulation(topic, null);
 
         document.getElementById('lesson-video-box').style.display = 'flex';
@@ -1317,7 +1342,7 @@
       // TAB 2: HOMEWORK SOLVER
       document.getElementById('btn-solve-hw').addEventListener('click', () => {
         const problem = hwInput.value.trim();
-        if (!problem) return alert("Please enter or upload a Math, Physics, or Chemistry homework problem!");
+        if (!problem) return showToast("Please enter or upload a Math, Physics, or Chemistry homework problem!");
 
         document.getElementById('output-hw').style.display = 'none';
         document.getElementById('toolbar-hw').style.display = 'none';
@@ -1328,14 +1353,14 @@
 
         runAI(sysPrompt, "Solve this STEM homework problem:\n\n" + problem, 'loader-hw', reply => {
           const label = hwMode === 'step' ? 'Step-by-Step Derivation & Solution' : 'Quick Answer Check';
-          renderDocument('hw', 'StudyPal Homework Solution Sheet', label, reply, null);
+          renderDocument('hw', 'Sigma Atom Homework Solution Sheet', label, reply, null);
         });
       });
 
       // PDF, .TEX & BINDER
       function exportCleanPDF(elementId, filename) {
         const el = document.getElementById(elementId);
-        if (!el || el.style.display === 'none') return alert("Generate a document first!");
+        if (!el || el.style.display === 'none') return showToast("Generate a document first!");
         html2pdf().set({
           margin: [0.65, 0.65, 0.65, 0.65],
           filename: filename.replace(/[^a-z0-9]/gi, '_').toLowerCase() + '.pdf',
@@ -1347,7 +1372,7 @@
 
       function downloadTex(key, filename) {
         const item = rawStore[key];
-        if (!item || !item.content) return alert("Generate a document first!");
+        if (!item || !item.content) return showToast("Generate a document first!");
         const blob = new Blob([item.content], { type: 'application/x-tex' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -1358,14 +1383,14 @@
       function saveToBinder(key) {
         const item = rawStore[key];
         if (!item || !item.content) return;
-        const binder = JSON.parse(localStorage.getItem('studypal_binder') || '[]');
+        const binder = JSON.parse(localStorage.getItem('sigmaatom_binder') || '[]');
         binder.unshift({ id: Date.now(), date: new Date().toLocaleDateString(), ...item });
-        localStorage.setItem('studypal_binder', JSON.stringify(binder.slice(0, 30)));
-        alert("Saved to My Saved Binder!");
+        localStorage.setItem('sigmaatom_binder', JSON.stringify(binder.slice(0, 30)));
+        showToast("Saved to My Saved Binder!");
       }
 
       function renderBinder() {
-        const binder = JSON.parse(localStorage.getItem('studypal_binder') || '[]');
+        const binder = JSON.parse(localStorage.getItem('sigmaatom_binder') || '[]');
         const container = document.getElementById('binder-list');
         if (binder.length === 0) {
           container.innerHTML = '<p style="color:var(--text-muted);">No saved items yet. Click "Save to Binder" on any generated lesson or homework solution!</p>';
@@ -1389,7 +1414,7 @@
           const delBtn = document.createElement('button');
           delBtn.className = 'btn btn-outline'; delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
           delBtn.onclick = () => {
-            localStorage.setItem('studypal_binder', JSON.stringify(binder.filter(b => b.id !== entry.id)));
+            localStorage.setItem('sigmaatom_binder', JSON.stringify(binder.filter(b => b.id !== entry.id)));
             renderBinder();
           };
           btns.appendChild(openBtn); btns.appendChild(delBtn);
@@ -1399,27 +1424,26 @@
       }
 
       document.getElementById('btn-clear-binder').addEventListener('click', () => {
-        if (confirm("Clear all saved items from this browser?")) {
-          localStorage.removeItem('studypal_binder');
-          renderBinder();
-        }
+        localStorage.removeItem('sigmaatom_binder');
+        renderBinder();
+        showToast("Cleared all saved items from this browser.");
       });
 
       document.getElementById('btn-save-studio').addEventListener('click', () => saveToBinder('studio'));
       document.getElementById('btn-pdf-studio').addEventListener('click', () => exportCleanPDF('output-studio', rawStore.studio.title));
-      document.getElementById('btn-tex-studio').addEventListener('click', () => downloadTex('studio', 'StudyPal_Lesson.tex'));
+      document.getElementById('btn-tex-studio').addEventListener('click', () => downloadTex('studio', 'SigmaAtom_Lesson.tex'));
 
       document.getElementById('btn-save-hw').addEventListener('click', () => saveToBinder('hw'));
-      document.getElementById('btn-pdf-hw').addEventListener('click', () => exportCleanPDF('output-hw', 'StudyPal_Homework'));
-      document.getElementById('btn-tex-hw').addEventListener('click', () => downloadTex('hw', 'StudyPal_Homework.tex'));
+      document.getElementById('btn-pdf-hw').addEventListener('click', () => exportCleanPDF('output-hw', 'SigmaAtom_Homework'));
+      document.getElementById('btn-tex-hw').addEventListener('click', () => downloadTex('hw', 'SigmaAtom_Homework.tex'));
 
       document.getElementById('btn-save-path').addEventListener('click', () => saveToBinder('path'));
-      document.getElementById('btn-pdf-path').addEventListener('click', () => exportCleanPDF('output-path', 'StudyPal_Study_Path'));
+      document.getElementById('btn-pdf-path').addEventListener('click', () => exportCleanPDF('output-path', 'SigmaAtom_Study_Path'));
 
       // STUDY PATH, QUIZ & FLASHCARDS
       document.getElementById('btn-gen-path').addEventListener('click', () => {
         const notes = document.getElementById('study-notes').value.trim();
-        if (!notes) return alert("Please upload a file or paste notes first!");
+        if (!notes) return showToast("Please upload a file or paste notes first!");
         runAI("Create a structured STEM Study Path with ## headings and pure ASCII LaTeX ($...$).", "Build a study path from:\n\n" + notes, 'loader-study', reply => {
           renderDocument('path', 'Personalized STEM Study Roadmap', 'Generated from Course Notes', reply);
         });
@@ -1427,7 +1451,7 @@
 
       document.getElementById('btn-gen-quiz').addEventListener('click', () => {
         const notes = document.getElementById('study-notes').value.trim();
-        if (!notes) return alert("Please upload a file or paste notes first!");
+        if (!notes) return showToast("Please upload a file or paste notes first!");
         const box = document.getElementById('interactive-quiz-container');
         box.innerHTML = '';
         runAI('Return ONLY a raw JSON array of 4 STEM multiple-choice questions: [{"question":"...","options":["A","B","C","D"],"answerIndex":0,"explanation":"..."}]', notes, 'loader-study', raw => {
@@ -1464,7 +1488,7 @@
 
       document.getElementById('btn-gen-cards').addEventListener('click', () => {
         const notes = document.getElementById('study-notes').value.trim();
-        if (!notes) return alert("Please upload a file or paste notes first!");
+        if (!notes) return showToast("Please upload a file or paste notes first!");
         const box = document.getElementById('flashcards-container');
         box.innerHTML = '';
         runAI('Return ONLY a raw JSON array of 6 study flashcards: [{"front":"Term or Formula","back":"Definition or Rule"}]', notes, 'loader-study', raw => {
@@ -1493,7 +1517,7 @@
       // VIDEO HUB SEARCH
       document.getElementById('btn-search-videos').addEventListener('click', () => {
         const q = document.getElementById('video-search-input').value.trim();
-        if (!q) return alert("Enter a topic!");
+        if (!q) return showToast("Enter a topic!");
         document.getElementById('video-results-area').innerHTML =
           '<div class="video-box"><div><h3>@Mathtutor1 Search: "' + q + '"</h3></div>' +
           '<a href="https://www.youtube.com/@Mathtutor1/search?query=' + encodeURIComponent(q) + '" target="_blank" class="btn" style="background:#ef4444;">Open @Mathtutor1 Videos</a></div>' +
