@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyPal | Math, Physics & Chemistry Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --bg-sidebar: #0b1120;
+      --bg-input: #0f172a;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --accent: #10b981;
+      --physics: #06b6d4;
+      --chem: #a855f7;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --label-color: #cbd5e1;
+      --border: #334155;
+      --shadow: rgba(0,0,0,0.25);
+    }
+
+    body.light-mode {
+      --bg-dark: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-sidebar: #e2e8f0;
+      --bg-input: #f8fafc;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --accent: #059669;
+      --physics: #0284c7;
+      --chem: #9333ea;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --label-color: #334155;
+      --border: #cbd5e1;
+      --shadow: rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { background-color: var(--bg-dark); color: var(--text-main); display: flex; min-height: 100vh; transition: background-color 0.25s, color 0.25s; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 265px; background-color: var(--bg-sidebar); border-right: 1px solid var(--border);
+      padding: 22px 14px; display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 100;
+      overflow-y: auto; transition: background-color 0.25s, border-color 0.25s;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; font-size: 1.45rem; font-weight: 700; color: var(--text-main); margin-bottom: 24px; padding-left: 8px; }
+    .logo i { color: var(--primary); font-size: 1.7rem; }
+    .nav-item {
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px;
+      color: var(--text-muted); cursor: pointer; transition: all 0.2s; font-weight: 500; margin-bottom: 6px;
+      user-select: none; font-size: 0.93rem;
+    }
+    .nav-item:hover, .nav-item.active { background-color: var(--primary); color: #fff; }
+    .nav-item i { width: 20px; text-align: center; }
+
+    .sidebar-footer { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+    .theme-btn {
+      width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text-main); cursor: pointer; font-weight: 600;
+      font-size: 0.86rem; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s;
+    }
+    .theme-btn:hover { border-color: var(--primary); }
+
+    .badge-free {
+      background: rgba(16, 185, 129, 0.14); border: 1px solid var(--accent);
+      color: var(--accent); padding: 11px; border-radius: 10px; font-size: 0.78rem; text-align: center;
+    }
+
+    /* Main Content */
+    .main-content { margin-left: 265px; flex: 1; padding: 32px 44px; max-width: 1300px; display: flex; flex-direction: column; min-height: 100vh; }
+    .section { display: none; flex: 1; }
+    .section.active { display: block; }
+
+    h1 { font-size: 1.95rem; margin-bottom: 8px; }
+    .subtitle { color: var(--text-muted); margin-bottom: 24px; font-size: 0.98rem; }
+
+    /* Cards & Controls */
+    .card {
+      background-color: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; margin-bottom: 24px; box-shadow: 0 4px 20px var(--shadow);
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+    label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 7px; color: var(--label-color); }
+    select, input[type="text"], textarea {
+      width: 100%; background-color: var(--bg-input); border: 1px solid var(--border);
+      color: var(--text-main); padding: 11px 14px; border-radius: 8px; font-size: 0.94rem; margin-bottom: 14px; outline: none;
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--primary); }
+
+    /* Subject Mode Pills */
+    .subject-pills { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .sub-pill {
+      flex: 1; min-width: 130px; padding: 12px 16px; border-radius: 10px; border: 2px solid var(--border);
+      background: var(--bg-input); color: var(--text-muted); cursor: pointer; text-align: center;
+      font-weight: 700; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .sub-pill.active[data-sub="Math"] { border-color: var(--primary); background: rgba(99, 102, 241, 0.16); color: var(--text-main); }
+    .sub-pill.active[data-sub="Physics"] { border-color: var(--physics); background: rgba(6, 182, 212, 0.16); color: var(--text-main); }
+    .sub-pill.active[data-sub="Chemistry"] { border-color: var(--chem); background: rgba(168, 85, 247, 0.16); color: var(--text-main); }
+
+    /* Mode Switcher */
+    .toggle-group { display: flex; gap: 12px; margin-bottom: 18px; }
+    .toggle-btn {
+      flex: 1; padding: 14px; border-radius: 10px; border: 2px solid var(--border);
+      background: var(--bg-input); color: var(--text-muted); cursor: pointer; text-align: center; font-weight: 600;
+    }
+    .toggle-btn.selected { border-color: var(--primary); background: rgba(99, 102, 241, 0.15); color: var(--text-main); }
+
+    .btn {
+      background-color: var(--primary); color: #fff; border: none; padding: 11px 20px;
+      border-radius: 8px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      transition: 0.2s; font-size: 0.92rem; text-decoration: none;
+    }
+    .btn:hover { background-color: var(--primary-hover); }
+    .btn-accent { background-color: var(--accent); color: #fff; }
+    .btn-accent:hover { opacity: 0.92; }
+    .btn-physics { background-color: var(--physics); color: #083344; }
+    .btn-physics:hover { opacity: 0.9; }
+    .btn-pdf { background-color: #e11d48; color: #fff; }
+    .btn-pdf:hover { background-color: #be123c; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+    .btn-outline:hover { border-color: var(--primary); background: rgba(99, 102, 241, 0.1); }
+
+    /* Symbol Toolbar */
+    .symbol-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; background: var(--bg-input);
+      padding: 8px; border-radius: 8px; border: 1px solid var(--border);
+    }
+    .sym-btn {
+      background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 6px; cursor: pointer; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem; transition: 0.15s;
+    }
+    .sym-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Output Action Bar */
+    .output-toolbar {
+      display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      background: var(--bg-card); border: 1px solid var(--border); padding: 12px 18px;
+      border-radius: 12px 12px 0 0; margin-top: 22px; border-bottom: none;
+    }
+
+    /* TEXTBOOK PAPER PREVIEW */
+    .latex-paper {
+      background-color: #ffffff; color: #111827; border: 1px solid #cbd5e1;
+      border-radius: 0 0 12px 12px; padding: 40px 48px; line-height: 1.75; font-size: 1.08rem;
+      display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      font-family: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+    }
+    .latex-paper * { font-family: 'Crimson Pro', Georgia, 'Times New Roman', serif; }
+    .latex-paper .katex, .latex-paper .katex * { font-family: KaTeX_Main, 'Times New Roman', serif !important; }
+    .latex-paper h1.doc-title { font-size: 1.85rem; text-align: center; font-weight: 700; color: #000; margin-bottom: 6px; }
+    .latex-paper .doc-meta {
+      text-align: center; font-size: 0.95rem; color: #4b5563; margin-bottom: 24px;
+      padding-bottom: 14px; border-bottom: 1px solid #e5e7eb;
+    }
+    .latex-paper h2 { font-size: 1.35rem; font-weight: 700; color: #000; margin: 22px 0 10px; }
+    .latex-paper h3 { font-size: 1.15rem; font-weight: 700; color: #1f2937; margin: 16px 0 8px; }
+    .latex-paper p { margin-bottom: 12px; text-align: justify; }
+    .latex-paper .katex-display { margin: 18px 0; overflow-x: auto; text-align: center; }
+
+    /* RK4 Physics Canvas */
+    .rk4-canvas {
+      width: 100%; height: 360px; background: #090d16; border: 1px solid var(--border);
+      border-radius: 10px; display: block; margin-bottom: 14px;
+    }
+
+    /* Flashcards & Quiz */
+    .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 16px; }
+    .flashcard {
+      background: var(--bg-input); border: 2px solid var(--border); border-radius: 12px;
+      padding: 22px; min-height: 160px; cursor: pointer; transition: 0.25s;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    }
+    .flashcard:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .flashcard.flipped { background: rgba(99, 102, 241, 0.18); border-color: var(--primary); }
+
+    .quiz-question { background: var(--bg-input); border: 1px solid var(--border); padding: 18px; border-radius: 10px; margin-bottom: 16px; }
+    .quiz-option {
+      display: block; background: var(--bg-card); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 8px; margin-top: 8px; cursor: pointer; transition: 0.2s;
+    }
+    .quiz-option:hover { border-color: var(--primary); }
+    .quiz-option.correct { background: rgba(16, 185, 129, 0.25); border-color: var(--accent); }
+    .quiz-option.wrong { background: rgba(239, 68, 68, 0.25); border-color: #ef4444; }
+
+    /* Video & Binder */
+    .video-box {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+      background: linear-gradient(135deg, #1e1b4b, #312e81); color: #fff;
+      border: 1px solid #4338ca; padding: 18px; border-radius: 12px; margin-top: 18px;
+    }
+    .binder-item {
+      background: var(--bg-input); border: 1px solid var(--border); padding: 16px; border-radius: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;
+    }
+
+    /* Loader & Dropzone */
+    .loader { display: none; align-items: center; gap: 12px; color: var(--primary); font-weight: 600; margin: 18px 0; }
+    .spinner {
+      width: 22px; height: 22px; border: 3px solid rgba(99, 102, 241, 0.3);
+      border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .file-drop {
+      border: 2px dashed var(--border); border-radius: 10px; padding: 14px; text-align: center;
+      cursor: pointer; transition: 0.2s; margin-bottom: 12px; background: var(--bg-input); font-size: 0.9rem;
+    }
+    .file-drop:hover { border-color: var(--primary); }
+
+    /* Footer & Modal */
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      color: var(--text-muted); font-size: 0.85rem;
+    }
+    footer a { color: var(--primary); text-decoration: none; cursor: pointer; margin-left: 14px; }
+    footer a:hover { text-decoration: underline; }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 999;
+      justify-content: center; align-items: center; padding: 20px;
+    }
+    .modal-box {
+      background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 14px;
+      max-width: 650px; width: 100%; padding: 28px; max-height: 85vh; overflow-y: auto;
+    }
+
+    @media (max-width: 850px) {
+      .sidebar { width: 70px; padding: 16px 8px; }
+      .sidebar span, .badge-free { display: none; }
+      .main-content { margin-left: 70px; padding: 20px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .latex-paper { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 6-TAB SIDEBAR + LIGHT/DARK MODE TOGGLE -->
+  <div class="sidebar">
+    <div class="logo">
+      <i class="fa-solid fa-atom"></i>
+      <span>StudyPal</span>
+    </div>
+    <div class="nav-item active" data-tab="studio">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <span>STEM Academy Studio</span>
+    </div>
+    <div class="nav-item" data-tab="homework">
+      <i class="fa-solid fa-camera-retro"></i>
+      <span>Homework Solver</span>
+    </div>
+    <div class="nav-item" data-tab="graph">
+      <i class="fa-solid fa-chart-line"></i>
+      <span>Graphing Calculator</span>
+    </div>
+    <div class="nav-item" data-tab="studypath">
+      <i class="fa-solid fa-route"></i>
+      <span>Study Path, Quiz & Cards</span>
+    </div>
+    <div class="nav-item" data-tab="binder">
+      <i class="fa-solid fa-folder-open"></i>
+      <span>My Saved Binder</span>
+    </div>
+    <div class="nav-item" data-tab="videos">
+      <i class="fa-brands fa-youtube"></i>
+      <span>@Mathtutor1 Hub</span>
+    </div>
+
+    <div class="sidebar-footer">
+      <button type="button" class="theme-btn" id="btn-theme-toggle">
+        <i class="fa-solid fa-sun" id="theme-icon"></i>
+        <span id="theme-label">Light Mode</span>
+      </button>
+      <div class="badge-free">
+        <i class="fa-solid fa-check-circle"></i> Math • Physics • Chemistry<br>
+        <span style="font-size:0.7rem; opacity:0.85;">RK4 Chaos Engine + Desmos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- TAB 1: STEM ACADEMY STUDIO -->
+    <div id="sec-studio" class="section active">
+      <h1>StudyPal STEM Academy Studio</h1>
+      <p class="subtitle">Switch between Math, Physics, and Chemistry—interactive animations appear right above your lecture sheet whenever a visual model matches your topic.</p>
+
+      <div class="card">
+        <label>1. Choose Subject Mode:</label>
+        <div class="subject-pills">
+          <div class="sub-pill active" data-sub="Math"><i class="fa-solid fa-square-root-variable"></i> Math</div>
+          <div class="sub-pill" data-sub="Physics"><i class="fa-solid fa-rocket"></i> Physics</div>
+          <div class="sub-pill" data-sub="Chemistry"><i class="fa-solid fa-flask-vial"></i> Chemistry</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label>2. Education Level</label>
+            <select id="edu-level">
+              <option value="Middle School (Grades 6-8)">Middle School (Grades 6–8)</option>
+              <option value="High School" selected>High School</option>
+              <option value="AP / College Prep">AP / College Prep</option>
+              <option value="Undergraduate University">Undergraduate University</option>
+              <option value="Professor / Graduate Level">Professor / PhD Level</option>
+            </select>
+          </div>
+          <div>
+            <label>3. Topic Preset (Auto-fills below)</label>
+            <select id="topic-presets"></select>
+          </div>
+        </div>
+
+        <label>4. Specific Concept or Problem (e.g., "Derivative tangent line animation", "Double pendulum", "Triple pendulum"):</label>
+        <input type="text" id="studio-input" placeholder="Type any Math, Physics, or Chemistry concept or problem...">
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn" id="btn-lesson">
+            <i class="fa-solid fa-chalkboard-user"></i> Teach Lesson & Animate
+          </button>
+          <button type="button" class="btn btn-accent" id="btn-practice">
+            <i class="fa-solid fa-dumbbell"></i> Generate 5 Practice Problems
+          </button>
+          <button type="button" class="btn btn-outline" id="btn-toggle-sim">
+            <i class="fa-solid fa-eye"></i> Open / Hide Visual Lab
+          </button>
+        </div>
+
+        <div class="video-box" id="lesson-video-box" style="display:none;">
+          <div>
+            <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:1px; color:#a5b4fc; font-weight:700;">Recommended Video Lesson</div>
+            <h3 id="video-topic-title" style="margin:4px 0;">Watch @Mathtutor1</h3>
+          </div>
+          <a id="yt-direct-link" href="https://www.youtube.com/@Mathtutor1" target="_blank" class="btn" style="background:#ef4444;">
+            <i class="fa-brands fa-youtube"></i> Watch Video
+          </a>
+        </div>
+
+        <div class="loader" id="loader-studio">
+          <div class="spinner"></div>
+          <span>Building interactive simulation & typesetting complete LaTeX handout...</span>
+        </div>
+
+        <!-- CORRELATED VISUAL SIMULATION CARD (PLACED BEFORE LECTURE PAPER, HIDDEN UNLESS RELEVANT) -->
+        <div id="correlated-sim-card" style="display:none; margin-top:22px; background:var(--bg-input); border:2px solid var(--physics); border-radius:12px; padding:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <div>
+              <span style="background:var(--physics); color:#083344; padding:2px 8px; border-radius:4px; font-size:0.74rem; font-weight:700;">CORRELATED VISUAL SIMULATION</span>
+              <h3 id="sim-matched-title" style="margin-top:6px; color:var(--text-main);">Interactive Model</h3>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <select id="sim-engine-mode" style="width:auto; margin-bottom:0; padding:7px 10px; font-size:0.85rem;">
+                <option value="rk4-pendulum">RK4 Multi-Pendulum (1–4 Links)</option>
+                <option value="rk4-orbit">RK4 3-Body Orbit</option>
+                <option value="desmos">Editable Desmos Animation</option>
+              </select>
+              <button type="button" class="btn btn-outline" id="btn-close-sim" style="padding:6px 12px; font-size:0.82rem;">Hide</button>
+            </div>
+          </div>
+
+          <!-- RK4 CANVAS -->
+          <div id="rk4-wrapper">
+            <canvas id="rk4-canvas" class="rk4-canvas" width="900" height="360"></canvas>
+            <div class="grid-3">
+              <div>
+                <label id="rk4-lbl1">Pendulum Links (N): <span id="rk4-val1">2</span> (Double)</label>
+                <input type="range" id="rk4-p1" min="1" max="4" step="1" value="2" style="width:100%;">
+              </div>
+              <div>
+                <label id="rk4-lbl2">Bob Mass: <span id="rk4-val2">10</span> kg</label>
+                <input type="range" id="rk4-p2" min="2" max="25" step="1" value="10" style="width:100%;">
+              </div>
+              <div>
+                <label id="rk4-lbl3">Gravity (g): <span id="rk4-val3">9.8</span> m/s²</label>
+                <input type="range" id="rk4-p3" min="2" max="20" step="0.2" value="9.8" style="width:100%;">
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; margin-top:6px;">
+              <button type="button" class="btn btn-physics" id="btn-rk4-reset"><i class="fa-solid fa-rotate-left"></i> Restart Chaos</button>
+              <button type="button" class="btn btn-outline" id="btn-rk4-pause"><i class="fa-solid fa-pause"></i> Pause / Resume</button>
+            </div>
+          </div>
+
+          <!-- DESMOS WRAPPER -->
+          <div id="desmos-wrapper" style="display:none;">
+            <div id="desmos-studio-calc" style="width: 100%; height: 420px; border-radius: 10px; overflow: hidden;"></div>
+          </div>
+        </div>
+
+        <!-- LECTURE PAPER TOOLBAR & DOCUMENT (PLACED BELOW ANIMATION) -->
+        <div class="output-toolbar" id="toolbar-studio">
+          <span style="font-weight:600;"><i class="fa-solid fa-file-lines"></i> Typeset Textbook Handout</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" id="btn-save-studio"><i class="fa-solid fa-bookmark"></i> Save to Binder</button>
+            <button type="button" class="btn btn-pdf" id="btn-pdf-studio"><i class="fa-solid fa-file-pdf"></i> Clean PDF</button>
+            <button type="button" class="btn btn-outline" id="btn-tex-studio"><i class="fa-solid fa-code"></i> .tex</button>
+          </div>
+        </div>
+        <div class="latex-paper" id="output-studio"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: DEDICATED HOMEWORK SOLVER -->
+    <div id="sec-homework" class="section">
+      <h1>Smart STEM Homework Solver</h1>
+      <p class="subtitle">Upload a photo/screenshot of your Math, Physics, or Chemistry homework, PDF, Word doc, or type any problem.</p>
+
+      <div class="card">
+        <label>1. Choose Your Learning Mode:</label>
+        <div class="toggle-group">
+          <div class="toggle-btn selected" id="mode-step">
+            <i class="fa-solid fa-shoe-prints"></i> Step-by-Step Tutor Mode<br>
+            <span style="font-size:0.78rem; font-weight:400;">Explains every rule so you actually learn it</span>
+          </div>
+          <div class="toggle-btn" id="mode-simple">
+            <i class="fa-solid fa-bolt"></i> Simple Answer Mode<br>
+            <span style="font-size:0.78rem; font-weight:400;">Fast, direct final answer to check your work</span>
+          </div>
+        </div>
+
+        <label>2. Upload Homework (Image, PDF, Word .docx, or .txt) OR Type Below:</label>
+        <div class="file-drop" id="hw-dropzone">
+          <i class="fa-solid fa-cloud-arrow-up" style="color:var(--primary);"></i>
+          <span id="hw-file-label"> Click to upload Image (.png, .jpg), PDF (.pdf), Word (.docx), or Text (.txt)</span>
+          <input type="file" id="hw-file" accept="image/*,.pdf,.docx,.txt,.md,.csv" style="display:none">
+        </div>
+
+        <div class="symbol-bar" id="symbol-bar">
+          <button type="button" class="sym-btn" data-ins="\frac{a}{b}">a/b</button>
+          <button type="button" class="sym-btn" data-ins="^{2}">x²</button>
+          <button type="button" class="sym-btn" data-ins="_{2}">X₂</button>
+          <button type="button" class="sym-btn" data-ins="\sqrt{}">√</button>
+          <button type="button" class="sym-btn" data-ins="\int ">∫</button>
+          <button type="button" class="sym-btn" data-ins="\frac{dy}{dx}">dy/dx</button>
+          <button type="button" class="sym-btn" data-ins="\ddot{\theta}">θ̈</button>
+          <button type="button" class="sym-btn" data-ins="\mathcal{L}">ℒ</button>
+          <button type="button" class="sym-btn" data-ins="\rightarrow">→</button>
+          <button type="button" class="sym-btn" data-ins="\rightleftharpoons">⇌</button>
+          <button type="button" class="sym-btn" data-ins="\theta">θ</button>
+          <button type="button" class="sym-btn" data-ins="\pi">π</button>
+        </div>
+
+        <textarea id="hw-input" rows="5" placeholder="Paste or type your Math, Physics, or Chemistry homework problem here..."></textarea>
+
+        <button type="button" class="btn" id="btn-solve-hw">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Solve Homework
+        </button>
+
+        <div class="loader" id="loader-hw">
+          <div class="spinner"></div>
+          <span>Solving equations & typesetting LaTeX solution...</span>
+        </div>
+
+        <div class="output-toolbar" id="toolbar-hw">
+          <span style="font-weight:600;"><i class="fa-solid fa-file-lines"></i> Typeset Homework Solution</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" id="btn-save-hw"><i class="fa-solid fa-bookmark"></i> Save to Binder</button>
+            <button type="button" class="btn btn-pdf" id="btn-pdf-hw"><i class="fa-solid fa-file-pdf"></i> Clean PDF</button>
+            <button type="button" class="btn btn-outline" id="btn-tex-hw"><i class="fa-solid fa-code"></i> .tex</button>
+          </div>
+        </div>
+        <div class="latex-paper" id="output-hw"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: FULL GRAPHING CALCULATOR -->
+    <div id="sec-graph" class="section">
+      <h1>Interactive Desmos Graphing Calculator</h1>
+      <p class="subtitle">Plot equations, derivatives, trig waves, parametric motion, and interactive sliders.</p>
+      <div class="card" style="padding:12px;">
+        <div id="desmos-full-calc" style="width: 100%; height: 550px; border-radius: 10px; overflow: hidden;"></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: STUDY PATH, QUIZZES & FLASHCARDS -->
+    <div id="sec-studypath" class="section">
+      <h1>AI Study Path, Quizzes & Flashcards</h1>
+      <p class="subtitle">Upload your syllabus, lecture PDF, Word doc, or photo of notes to generate a study roadmap, interactive quiz, or flip-flashcards.</p>
+
+      <div class="card">
+        <div class="file-drop" id="study-dropzone">
+          <i class="fa-solid fa-file-lines" style="color:var(--accent);"></i>
+          <span id="study-file-label"> Upload Syllabus, Notes, PDF, Word (.docx), or Photo (.png, .jpg)</span>
+          <input type="file" id="study-file" accept="image/*,.pdf,.docx,.txt,.md,.csv" style="display:none">
+        </div>
+
+        <label>Extracted / Pasted Study Material:</label>
+        <textarea id="study-notes" rows="5" placeholder="Uploaded PDF/DOCX/Image text will appear here automatically, or paste your chapters/syllabus..."></textarea>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button type="button" class="btn" id="btn-gen-path"><i class="fa-solid fa-map-location-dot"></i> Generate Study Path</button>
+          <button type="button" class="btn btn-accent" id="btn-gen-quiz"><i class="fa-solid fa-list-check"></i> Generate Interactive Quiz</button>
+          <button type="button" class="btn btn-outline" id="btn-gen-cards"><i class="fa-solid fa-clone"></i> Generate Flip Flashcards</button>
+        </div>
+
+        <div class="loader" id="loader-study">
+          <div class="spinner"></div>
+          <span>Building your personalized study tools...</span>
+        </div>
+
+        <div class="output-toolbar" id="toolbar-path">
+          <span style="font-weight:600;"><i class="fa-solid fa-file-lines"></i> Personalized Study Path</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" id="btn-save-path"><i class="fa-solid fa-bookmark"></i> Save to Binder</button>
+            <button type="button" class="btn btn-pdf" id="btn-pdf-path"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+          </div>
+        </div>
+        <div class="latex-paper" id="output-path"></div>
+        <div id="interactive-quiz-container" style="margin-top:24px;"></div>
+        <div id="flashcards-container" style="margin-top:24px;"></div>
+      </div>
+    </div>
+
+    <!-- TAB 5: MY SAVED BINDER -->
+    <div id="sec-binder" class="section">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+        <div>
+          <h1>My Saved Study Binder</h1>
+          <p class="subtitle" style="margin-bottom:0;">Your saved lessons and homework solutions stored privately in your browser.</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="btn-clear-binder" style="border-color:#ef4444; color:#ef4444;">
+          <i class="fa-solid fa-trash-can"></i> Clear All Saved Items
+        </button>
+      </div>
+      <div class="card">
+        <div id="binder-list"></div>
+      </div>
+    </div>
+
+    <!-- TAB 6: @MATHTUTOR1 VIDEO HUB -->
+    <div id="sec-videos" class="section">
+      <h1>@Mathtutor1 Educational Video Hub</h1>
+      <p class="subtitle">Search for any Math, Physics, or Chemistry concept and jump directly to @Mathtutor1's lessons (plus supplemental STEM videos).</p>
+
+      <div class="card">
+        <label>What topic do you want to watch a video on?</label>
+        <div style="display:flex; gap:12px;">
+          <input type="text" id="video-search-input" placeholder="e.g., Double pendulum, Derivative tangent line, Stoichiometry..." style="margin-bottom:0;">
+          <button type="button" class="btn" style="background:#ef4444; white-space:nowrap;" id="btn-search-videos">
+            <i class="fa-brands fa-youtube"></i> Find Videos
+          </button>
+        </div>
+
+        <div id="video-results-area" style="margin-top:24px;">
+          <div class="grid-2">
+            <div class="card" style="background:var(--bg-input); margin-bottom:0;">
+              <h3 style="color:#ef4444;"><i class="fa-brands fa-youtube"></i> Primary Partner: @Mathtutor1</h3>
+              <p style="color:var(--text-muted); font-size:0.9rem; margin:10px 0 16px;">
+                Authorized educational channel feed. Click below to open @Mathtutor1's channel directly or search specific lessons.
+              </p>
+              <a href="https://www.youtube.com/@Mathtutor1" target="_blank" class="btn btn-outline">Visit @Mathtutor1 Channel</a>
+            </div>
+            <div class="card" style="background:var(--bg-input); margin-bottom:0;">
+              <h3 style="color:var(--primary);"><i class="fa-solid fa-atom"></i> Supplemental STEM Lectures</h3>
+              <p style="color:var(--text-muted); font-size:0.9rem; margin:10px 0 16px;">
+                Educational video supplement across top math, physics, and chemistry educators for specialized topics.
+              </p>
+              <a href="https://www.youtube.com/results?search_query=mathematics+physics+chemistry+lecture" target="_blank" class="btn btn-outline">Browse STEM Lectures</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div>&copy; 2026 StudyPal Education • Video Partner: <strong>@Mathtutor1</strong></div>
+      <div>
+        <a onclick="openPolicyModal('about')">About</a>
+        <a onclick="openPolicyModal('privacy')">Privacy Policy</a>
+        <a onclick="openPolicyModal('terms')">Terms of Use</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- POLICY / ABOUT MODAL -->
+  <div class="modal-backdrop" id="policy-modal" onclick="if(event.target===this)this.style.display='none'">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 id="modal-title">About StudyPal</h2>
+        <button type="button" class="btn btn-outline" style="padding:6px 12px;" onclick="document.getElementById('policy-modal').style.display='none'">Close</button>
+      </div>
+      <div id="modal-body" style="color:var(--label-color); line-height:1.7; font-size:0.95rem;"></div>
+    </div>
+  </div>
+
+  <script>
+    function openPolicyModal(type) {
+      const titleEl = document.getElementById('modal-title');
+      const bodyEl = document.getElementById('modal-body');
+      if (type === 'about') {
+        titleEl.textContent = "About StudyPal";
+        bodyEl.innerHTML = "<p>StudyPal is an interactive Mathematics, Physics, and Chemistry learning studio built for Middle School through Graduate students. Video tutorials are featured with permission from <strong>@Mathtutor1</strong> alongside supplemental educational resources.</p>";
+      } else if (type === 'privacy') {
+        titleEl.textContent = "Privacy Policy (Student-Safe)";
+        bodyEl.innerHTML = "<p>StudyPal respects student privacy. Saved notes and study binders are stored locally on your own device via browser storage. We do not sell personal student data.</p>";
+      } else {
+        titleEl.textContent = "Terms of Use";
+        bodyEl.innerHTML = "<p>StudyPal is provided for educational study, practice, and conceptual learning. Students should verify final academic submissions according to their school's academic integrity guidelines.</p>";
+      }
+      document.getElementById('policy-modal').style.display = 'flex';
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      // LIGHT / DARK MODE TOGGLE
+      const themeBtn = document.getElementById('btn-theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          document.body.classList.add('light-mode');
+          themeIcon.className = 'fa-solid fa-moon';
+          themeLabel.textContent = 'Dark Mode';
+        } else {
+          document.body.classList.remove('light-mode');
+          themeIcon.className = 'fa-solid fa-sun';
+          themeLabel.textContent = 'Light Mode';
+        }
+        localStorage.setItem('studypal_theme', mode);
+      }
+      applyTheme(localStorage.getItem('studypal_theme') || 'dark');
+      themeBtn.addEventListener('click', () => {
+        applyTheme(document.body.classList.contains('light-mode') ? 'dark' : 'light');
+      });
+
+      // SUBJECT MODE & PRESETS
+      let currentSubject = "Math";
+      let hwMode = "step";
+      const rawStore = {
+        studio: { title: "StudyPal Handout", subtitle: "", content: "" },
+        hw: { title: "Homework Solution", subtitle: "", content: "" },
+        path: { title: "Study Path", subtitle: "", content: "" }
+      };
+
+      const presetsBySubject = {
+        "Math": {
+          "Middle School (Grades 6-8)": ["Solving Two-Step Linear Equations", "Pythagorean Theorem & Right Triangles", "Ratios, Proportions & Slope"],
+          "High School": ["Quadratic Equations & Parabolas", "Trigonometry (SOHCAHTOA & Unit Circle)", "Systems of Equations"],
+          "AP / College Prep": ["Derivative Tangent Line Animation", "Definite Integrals & Area Under Curves", "Taylor Series Approximations"],
+          "Undergraduate University": ["Separable Differential Equations", "Eigenvalues & Eigenvectors", "Multivariable Partial Derivatives"],
+          "Professor / Graduate Level": ["Measure Theory & Lebesgue Integration", "Galois Theory & Field Extensions", "Fourier Transforms & Distributions"]
+        },
+        "Physics": {
+          "Middle School (Grades 6-8)": ["Speed, Velocity & Acceleration Graphs", "Newton's Second Law (F = ma)", "Kinetic & Potential Energy"],
+          "High School": ["2D Projectile Motion (Launch Angle & Range)", "Wave Frequency, Wavelength & Interference", "Simple Harmonic Pendulum"],
+          "AP / College Prep": ["Simple Harmonic Motion & Springs", "Rotational Kinematics & Torque", "RC Circuits & Exponential Decay"],
+          "Undergraduate University": ["Double Pendulum Lagrangian & Chaotic Motion", "Triple Pendulum Coupled Differential Equations", "Three-Body Gravitational Orbit Problem"],
+          "Professor / Graduate Level": ["Hamiltonian Chaos & Lyapunov Exponents", "Quantum Harmonic Oscillator Wavefunctions", "General Relativity Geodesics"]
+        },
+        "Chemistry": {
+          "Middle School (Grades 6-8)": ["Counting Atoms & Balancing Equations", "Density, Mass & Volume Relationships", "pH Scale: Acids, Bases & Neutralization"],
+          "High School": ["Stoichiometry & Limiting Reactants", "Ideal Gas Law (PV = nRT)", "Molarity & Solution Dilution"],
+          "AP / College Prep": ["First-Order & Second-Order Reaction Kinetics", "Acid-Base Titration Curves & Buffers", "Chemical Equilibrium & Le Chatelier's Principle"],
+          "Undergraduate University": ["Arrhenius Equation & Activation Energy", "Thermodynamics: Gibbs Free Energy (ΔG = ΔH - TΔS)", "Nernst Equation & Electrochemistry"],
+          "Professor / Graduate Level": ["Molecular Orbital Energy Diagrams", "Transition State Theory & Eyring Equation", "Quantum Chemistry Particle-in-a-Box"]
+        }
+      };
+
+      const levelSelect = document.getElementById('edu-level');
+      const topicSelect = document.getElementById('topic-presets');
+      const studioInput = document.getElementById('studio-input');
+
+      function populatePresets() {
+        const list = (presetsBySubject[currentSubject] && presetsBySubject[currentSubject][levelSelect.value]) || [];
+        topicSelect.innerHTML = '';
+        list.forEach(t => {
+          const opt = document.createElement('option');
+          opt.value = t;
+          opt.textContent = t;
+          topicSelect.appendChild(opt);
+        });
+        if (list.length > 0) studioInput.value = list[0];
+      }
+
+      document.querySelectorAll('.sub-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.sub-pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          currentSubject = pill.getAttribute('data-sub');
+          populatePresets();
+        });
+      });
+
+      levelSelect.addEventListener('change', populatePresets);
+      topicSelect.addEventListener('change', () => studioInput.value = topicSelect.value);
+      populatePresets();
+
+      // =========================================================================
+      // GENERALIZED N-PENDULUM (N = 1..4) & 3-BODY ORBIT RK4 PHYSICS ENGINE
+      // =========================================================================
+      const rk4Canvas = document.getElementById('rk4-canvas');
+      const rk4Ctx = rk4Canvas.getContext('2d');
+      const simCard = document.getElementById('correlated-sim-card');
+      const simModeSelect = document.getElementById('sim-engine-mode');
+      const rk4P1 = document.getElementById('rk4-p1');
+      const rk4P2 = document.getElementById('rk4-p2');
+      const rk4P3 = document.getElementById('rk4-p3');
+
+      let rk4Paused = false;
+      let N = 2;
+      let bobMass = 10;
+      let grav = 9.8;
+      let angles = [];
+      let omegas = [];
+      let trail = [];
+      let bodies = [];
+
+      function initNPendulum(nLinks) {
+        N = Math.max(1, Math.min(4, nLinks));
+        rk4P1.value = N;
+        const names = ["", "Single", "Double", "Triple", "Quadruple"];
+        document.getElementById('rk4-lbl1').innerHTML = 'Pendulum Links (N): <span id="rk4-val1">' + N + '</span> (' + names[N] + ')';
+        angles = [];
+        omegas = [];
+        for (let i = 0; i < N; i++) {
+          angles.push(Math.PI / 1.45 + (i * 0.22) + (Math.random() - 0.5) * 0.12);
+          omegas.push(0);
+        }
+        trail = [];
+      }
+
+      function initOrbit() {
+        bodies = [
+          { x: -120, y: 0, vx: 0, vy: -1.35, m: 1200, color: "#38bdf8", trail: [] },
+          { x: 120, y: 0, vx: 0, vy: 1.35, m: 1200, color: "#f43f5e", trail: [] },
+          { x: 0, y: -180, vx: 1.6, vy: 0, m: 350, color: "#10b981", trail: [] }
+        ];
+      }
+
+      function solveLinearSystem(A, b) {
+        const n = b.length;
+        const M = A.map((row, i) => [...row, b[i]]);
+        for (let i = 0; i < n; i++) {
+          let maxRow = i;
+          for (let k = i + 1; k < n; k++) {
+            if (Math.abs(M[k][i]) > Math.abs(M[maxRow][i])) maxRow = k;
+          }
+          [M[i], M[maxRow]] = [M[maxRow], M[i]];
+          for (let k = i + 1; k < n; k++) {
+            const factor = M[k][i] / M[i][i];
+            for (let j = i; j <= n; j++) M[k][j] -= factor * M[i][j];
+          }
+        }
+        const x = new Array(n).fill(0);
+        for (let i = n - 1; i >= 0; i--) {
+          let sum = M[i][n];
+          for (let j = i + 1; j < n; j++) sum -= M[i][j] * x[j];
+          x[i] = sum / M[i][i];
+        }
+        return x;
+      }
+
+      function computeNPendulumAccel(th, w) {
+        const L = 250 / N;
+        const A = Array.from({ length: N }, () => new Array(N).fill(0));
+        const b = new Array(N).fill(0);
+        for (let i = 0; i < N; i++) {
+          const massSumI = (N - i) * bobMass;
+          b[i] = -massSumI * grav * Math.sin(th[i]);
+          for (let j = 0; j < N; j++) {
+            const massFactor = (N - Math.max(i, j)) * bobMass;
+            A[i][j] = massFactor * L * Math.cos(th[i] - th[j]);
+            if (i !== j) {
+              b[i] -= massFactor * L * w[j] * w[j] * Math.sin(th[i] - th[j]);
+            }
+          }
+        }
+        return solveLinearSystem(A, b);
+      }
+
+      function stepNPendulumRK4(dt) {
+        const k1_th = [...omegas];
+        const k1_w = computeNPendulumAccel(angles, omegas);
+        const th2 = angles.map((a, i) => a + 0.5 * dt * k1_th[i]);
+        const w2 = omegas.map((w, i) => w + 0.5 * dt * k1_w[i]);
+        const k2_th = [...w2];
+        const k2_w = computeNPendulumAccel(th2, w2);
+        const th3 = angles.map((a, i) => a + 0.5 * dt * k2_th[i]);
+        const w3 = omegas.map((w, i) => w + 0.5 * dt * k2_w[i]);
+        const k3_th = [...w3];
+        const k3_w = computeNPendulumAccel(th3, w3);
+        const th4 = angles.map((a, i) => a + dt * k3_th[i]);
+        const w4 = omegas.map((w, i) => w + dt * k3_w[i]);
+        const k4_th = [...w4];
+        const k4_w = computeNPendulumAccel(th4, w4);
+
+        for (let i = 0; i < N; i++) {
+          angles[i] += (dt / 6) * (k1_th[i] + 2 * k2_th[i] + 2 * k3_th[i] + k4_th[i]);
+          omegas[i] += (dt / 6) * (k1_w[i] + 2 * k2_w[i] + 2 * k3_w[i] + k4_w[i]);
+        }
+      }
+
+      function stepOrbit(dt) {
+        const G = 0.65;
+        for (let i = 0; i < bodies.length; i++) {
+          let ax = 0, ay = 0;
+          for (let j = 0; j < bodies.length; j++) {
+            if (i === j) continue;
+            const dx = bodies[j].x - bodies[i].x;
+            const dy = bodies[j].y - bodies[i].y;
+            const distSq = dx * dx + dy * dy + 400;
+            const dist = Math.sqrt(distSq);
+            const f = (G * bodies[j].m) / distSq;
+            ax += f * (dx / dist);
+            ay += f * (dy / dist);
+          }
+          bodies[i].vx += ax * dt;
+          bodies[i].vy += ay * dt;
+        }
+        bodies.forEach(b => {
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          b.trail.push({ x: b.x, y: b.y });
+          if (b.trail.length > 110) b.trail.shift();
+        });
+      }
+
+      function animateRK4() {
+        if (!rk4Paused && simCard.style.display !== 'none' && simModeSelect.value !== 'desmos') {
+          const mode = simModeSelect.value;
+          rk4Ctx.fillStyle = 'rgba(9, 13, 22, 0.32)';
+          rk4Ctx.fillRect(0, 0, rk4Canvas.width, rk4Canvas.height);
+
+          if (mode === 'rk4-pendulum') {
+            for (let s = 0; s < 4; s++) stepNPendulumRK4(0.05);
+            const cx = rk4Canvas.width / 2;
+            const cy = 90;
+            const L = 240 / N;
+            let curX = cx, curY = cy;
+            const pts = [{ x: cx, y: cy }];
+
+            for (let i = 0; i < N; i++) {
+              curX += L * Math.sin(angles[i]);
+              curY += L * Math.cos(angles[i]);
+              pts.push({ x: curX, y: curY });
+            }
+
+            trail.push({ x: curX, y: curY });
+            if (trail.length > 150) trail.shift();
+
+            if (trail.length > 1) {
+              rk4Ctx.beginPath();
+              rk4Ctx.moveTo(trail[0].x, trail[0].y);
+              for (let i = 1; i < trail.length; i++) rk4Ctx.lineTo(trail[i].x, trail[i].y);
+              rk4Ctx.strokeStyle = '#38bdf8';
+              rk4Ctx.lineWidth = 2.5;
+              rk4Ctx.stroke();
+            }
+
+            rk4Ctx.strokeStyle = '#e2e8f0';
+            rk4Ctx.lineWidth = 3;
+            rk4Ctx.beginPath();
+            rk4Ctx.moveTo(pts[0].x, pts[0].y);
+            for (let i = 1; i < pts.length; i++) rk4Ctx.lineTo(pts[i].x, pts[i].y);
+            rk4Ctx.stroke();
+
+            const colors = ['#94a3b8', '#6366f1', '#ec4899', '#10b981', '#f59e0b'];
+            pts.forEach((p, idx) => {
+              rk4Ctx.fillStyle = colors[idx % colors.length];
+              rk4Ctx.beginPath();
+              rk4Ctx.arc(p.x, p.y, idx === 0 ? 6 : 7 + bobMass * 0.3, 0, Math.PI * 2);
+              rk4Ctx.fill();
+            });
+
+            rk4Ctx.fillStyle = '#e2e8f0';
+            rk4Ctx.font = '13px JetBrains Mono';
+            rk4Ctx.fillText('Lagrangian RK4 Solver | Links N = ' + N + ' | m = ' + bobMass + ' kg | g = ' + grav.toFixed(1) + ' m/s²', 20, 26);
+          } else if (mode === 'rk4-orbit') {
+            for (let s = 0; s < 3; s++) stepOrbit(0.45);
+            const cx = rk4Canvas.width / 2;
+            const cy = rk4Canvas.height / 2;
+            bodies.forEach(b => {
+              if (b.trail.length > 1) {
+                rk4Ctx.beginPath();
+                rk4Ctx.moveTo(cx + b.trail[0].x, cy + b.trail[0].y);
+                for (let i = 1; i < b.trail.length; i++) rk4Ctx.lineTo(cx + b.trail[i].x, cy + b.trail[i].y);
+                rk4Ctx.strokeStyle = b.color;
+                rk4Ctx.lineWidth = 2;
+                rk4Ctx.stroke();
+              }
+              rk4Ctx.fillStyle = b.color;
+              rk4Ctx.beginPath();
+              rk4Ctx.arc(cx + b.x, cy + b.y, b.m > 500 ? 12 : 7, 0, Math.PI * 2);
+              rk4Ctx.fill();
+            });
+            rk4Ctx.fillStyle = '#e2e8f0';
+            rk4Ctx.font = '13px JetBrains Mono';
+            rk4Ctx.fillText('Three-Body Gravitational Chaos Simulation (Newtonian RK4)', 20, 26);
+          }
+        }
+        requestAnimationFrame(animateRK4);
+      }
+
+      initNPendulum(2);
+      initOrbit();
+      animateRK4();
+
+      rk4P1.addEventListener('input', () => initNPendulum(parseInt(rk4P1.value)));
+      rk4P2.addEventListener('input', () => { bobMass = +rk4P2.value; document.getElementById('rk4-val2').textContent = bobMass; });
+      rk4P3.addEventListener('input', () => { grav = +rk4P3.value; document.getElementById('rk4-val3').textContent = grav.toFixed(1); });
+      document.getElementById('btn-rk4-reset').addEventListener('click', () => {
+        if (simModeSelect.value === 'rk4-orbit') initOrbit();
+        else initNPendulum(N);
+      });
+      document.getElementById('btn-rk4-pause').addEventListener('click', () => { rk4Paused = !rk4Paused; });
+
+      // DESMOS INSTANCES
+      let studioCalc = null;
+      let fullCalc = null;
+      if (window.Desmos) {
+        studioCalc = Desmos.GraphingCalculator(document.getElementById('desmos-studio-calc'), { expressions: true, settingsMenu: true });
+      }
+
+      function switchVisualEngine(mode, titleText) {
+        simCard.style.display = 'block';
+        if (titleText) document.getElementById('sim-matched-title').textContent = titleText;
+        simModeSelect.value = mode;
+        const rk4Wrap = document.getElementById('rk4-wrapper');
+        const desmosWrap = document.getElementById('desmos-wrapper');
+        if (mode === 'desmos') {
+          rk4Wrap.style.display = 'none';
+          desmosWrap.style.display = 'block';
+          if (studioCalc) studioCalc.resize();
+        } else {
+          desmosWrap.style.display = 'none';
+          rk4Wrap.style.display = 'block';
+          if (mode === 'rk4-orbit') initOrbit();
+        }
+      }
+      simModeSelect.addEventListener('change', () => switchVisualEngine(simModeSelect.value));
+      document.getElementById('btn-close-sim').addEventListener('click', () => { simCard.style.display = 'none'; });
+      document.getElementById('btn-toggle-sim').addEventListener('click', () => {
+        if (simCard.style.display === 'none') switchVisualEngine(simModeSelect.value, 'Interactive Visual Lab');
+        else simCard.style.display = 'none';
+      });
+
+      function setDesmosExprs(exprs, bounds) {
+        [studioCalc, fullCalc].forEach(c => {
+          if (!c) return;
+          c.setBlank();
+          exprs.forEach((item, idx) => {
+            c.setExpression({
+              id: 'm_' + idx,
+              latex: typeof item === 'string' ? item : item.latex,
+              color: item.color || undefined,
+              sliderBounds: item.sliderBounds || undefined,
+              playing: item.playing !== undefined ? item.playing : /^t\s*=/.test(typeof item === 'string' ? item : item.latex)
+            });
+          });
+          if (bounds) c.setMathBounds(bounds);
+        });
+      }
+
+      // SMART CORRELATION ROUTER: Runs IMMEDIATELY when the user clicks Generate so the right animation appears at the TOP!
+      function matchAndShowSimulation(promptText, rawAiReply) {
+        const q = promptText.toLowerCase();
+
+        // 1. Multi-Pendulums (Quadruple, Triple, Double, Single)
+        if (q.includes('quadruple pendulum') || q.includes('4-link pendulum')) {
+          switchVisualEngine('rk4-pendulum', 'Quadruple Pendulum (N = 4) Chaotic Simulation');
+          initNPendulum(4);
+          return true;
+        }
+        if (q.includes('triple pendulum') || q.includes('3-link pendulum')) {
+          switchVisualEngine('rk4-pendulum', 'Triple Pendulum (N = 3) Chaotic Simulation');
+          initNPendulum(3);
+          return true;
+        }
+        if (q.includes('double pendulum') || q.includes('2-link pendulum')) {
+          switchVisualEngine('rk4-pendulum', 'Double Pendulum (N = 2) Chaotic Simulation');
+          initNPendulum(2);
+          return true;
+        }
+        if (q.includes('pendulum')) {
+          switchVisualEngine('rk4-pendulum', 'Simple Pendulum (N = 1) Harmonic Simulation');
+          initNPendulum(1);
+          return true;
+        }
+
+        // 2. Orbits / Gravity
+        if (q.includes('three-body') || q.includes('3-body') || q.includes('orbit')) {
+          switchVisualEngine('rk4-orbit', 'Three-Body Gravitational Orbit Simulation');
+          return true;
+        }
+
+        // 3. Derivative / Tangent Line Animation
+        if (q.includes('tangent') || q.includes('derivative')) {
+          switchVisualEngine('desmos', 'Animated Derivative Tangent Line (Drag or Play t)');
+          setDesmosExprs([
+            { latex: 'f(x) = x^2' },
+            { latex: 't = 1', sliderBounds: { min: -3, max: 3, step: 0.05 }, playing: true },
+            { latex: 'y = f(t) + f\'(t)(x - t)', color: '#ef4444' },
+            { latex: '(t, f(t))', color: '#38bdf8' }
+          ], { left: -4, right: 4, bottom: -3, top: 9 });
+          return true;
+        }
+
+        // 4. Projectile Motion
+        if (q.includes('projectile')) {
+          switchVisualEngine('desmos', 'Animated 2D Projectile Trajectory');
+          setDesmosExprs([
+            { latex: 'v_0 = 32', sliderBounds: { min: 5, max: 60, step: 1 } },
+            { latex: 'a = 45', sliderBounds: { min: 5, max: 85, step: 1 } },
+            { latex: 't = 0', sliderBounds: { min: 0, max: 6, step: 0.05 }, playing: true },
+            { latex: 'y = x\\tan(a\\pi/180) - \\frac{9.8 x^2}{2(v_0\\cos(a\\pi/180))^2} \\{y \\ge 0\\}', color: '#38bdf8' },
+            { latex: '(v_0\\cos(a\\pi/180)t, v_0\\sin(a\\pi/180)t - 4.9t^2)', color: '#ef4444' }
+          ], { left: -5, right: 115, bottom: -8, top: 65 });
+          return true;
+        }
+
+        // 5. Waves / Trigonometry
+        if (q.includes('wave') || q.includes('trig') || q.includes('sine') || q.includes('cosine')) {
+          switchVisualEngine('desmos', 'Animated Wave Interference & Trig Graph');
+          setDesmosExprs([
+            { latex: 'f_1 = 2.0', sliderBounds: { min: 0.5, max: 5, step: 0.1 } },
+            { latex: 'f_2 = 2.4', sliderBounds: { min: 0.5, max: 5, step: 0.1 } },
+            { latex: 't = 0', sliderBounds: { min: 0, max: 20, step: 0.05 }, playing: true },
+            { latex: 'y = \\sin(f_1 x - 3t) + \\sin(f_2 x - 3t)', color: '#10b981' }
+          ], { left: 0, right: 18, bottom: -3.5, top: 3.5 });
+          return true;
+        }
+
+        // 6. Titration / Kinetics
+        if (q.includes('titration') || q.includes('ph')) {
+          switchVisualEngine('desmos', 'Acid–Base Titration Curve');
+          setDesmosExprs([
+            { latex: 'V_e = 25', sliderBounds: { min: 10, max: 40, step: 1 } },
+            { latex: 'y = 7 + \\frac{14}{\\pi}\\arctan(0.6(x - V_e)) \\{0 \\le x \\le 50\\}', color: '#a855f7' },
+            { latex: '(V_e, 7)', color: '#10b981' }
+          ], { left: -2, right: 55, bottom: -1, top: 15 });
+          return true;
+        }
+        if (q.includes('kinetics') || q.includes('rate')) {
+          switchVisualEngine('desmos', 'Animated First-Order Reaction Kinetics');
+          setDesmosExprs([
+            { latex: 'k = 0.45', sliderBounds: { min: 0.1, max: 1.5, step: 0.05 } },
+            { latex: 't = 0', sliderBounds: { min: 0, max: 10, step: 0.05 }, playing: true },
+            { latex: 'y = e^{-kx} \\{x \\ge 0\\}', color: '#a855f7' },
+            { latex: '(t, e^{-kt})', color: '#38bdf8' }
+          ], { left: -0.5, right: 10, bottom: -0.1, top: 1.2 });
+          return true;
+        }
+
+        // 7. Check if AI provided custom [DESMOS] equations
+        if (rawAiReply) {
+          const desmosMatch = rawAiReply.match(/\[DESMOS\]([\s\S]*?)\[\/DESMOS\]/i);
+          if (desmosMatch) {
+            const lines = desmosMatch[1].split('\n').map(l => l.trim()).filter(l => l.length > 0);
+            if (lines.length > 0) {
+              switchVisualEngine('desmos', 'Custom Interactive Desmos Model: ' + promptText.slice(0, 40));
+              setDesmosExprs(lines);
+              return true;
+            }
+          }
+        }
+
+        // If no simulation correlates to the topic, keep the box hidden so it never shows an unrelated animation!
+        simCard.style.display = 'none';
+        return false;
+      }
+
+      // NAVIGATION TABS
+      document.querySelectorAll('.nav-item').forEach(nav => {
+        nav.addEventListener('click', () => {
+          const tabId = nav.getAttribute('data-tab');
+          document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+          document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+          document.getElementById('sec-' + tabId).classList.add('active');
+          nav.classList.add('active');
+
+          if (tabId === 'graph' && !fullCalc && window.Desmos) {
+            fullCalc = Desmos.GraphingCalculator(document.getElementById('desmos-full-calc'), { expressions: true, settingsMenu: true });
+            fullCalc.setExpression({ id: 'g1', latex: 'y = x^2 - 4' });
+            fullCalc.setExpression({ id: 'g2', latex: 'y = 2x - 1' });
+          }
+          if (tabId === 'binder') renderBinder();
+        });
+      });
+
+      // HOMEWORK MODE & SYMBOL TOOLBAR
+      const modeStepBtn = document.getElementById('mode-step');
+      const modeSimpleBtn = document.getElementById('mode-simple');
+      modeStepBtn.addEventListener('click', () => { hwMode = 'step'; modeStepBtn.classList.add('selected'); modeSimpleBtn.classList.remove('selected'); });
+      modeSimpleBtn.addEventListener('click', () => { hwMode = 'simple'; modeSimpleBtn.classList.add('selected'); modeStepBtn.classList.remove('selected'); });
+
+      const hwInput = document.getElementById('hw-input');
+      document.querySelectorAll('.sym-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ins = btn.getAttribute('data-ins');
+          const start = hwInput.selectionStart;
+          hwInput.value = hwInput.value.substring(0, start) + ins + hwInput.value.substring(hwInput.selectionEnd);
+          hwInput.focus();
+          hwInput.selectionStart = hwInput.selectionEnd = start + ins.length;
+        });
+      });
+
+      // UNIVERSAL FILE UPLOAD
+      function bindUniversalUpload(dropId, inputId, textareaId, labelId) {
+        const drop = document.getElementById(dropId);
+        const input = document.getElementById(inputId);
+        const label = document.getElementById(labelId);
+        const textarea = document.getElementById(textareaId);
+
+        drop.addEventListener('click', () => input.click());
+        input.addEventListener('change', async () => {
+          const file = input.files[0];
+          if (!file) return;
+          const fileName = file.name.toLowerCase();
+          try {
+            if (file.type.startsWith('image/')) {
+              label.innerHTML = ' <strong style="color:#f59e0b;">Scanning image (' + file.name + ')...</strong>';
+              const res = await Tesseract.recognize(file, 'eng');
+              textarea.value = res.data.text.trim();
+              label.innerHTML = ' <strong style="color:#10b981;">Image Scanned: ' + file.name + '</strong>';
+            } else if (fileName.endsWith('.pdf')) {
+              label.innerHTML = ' <strong style="color:#f59e0b;">Extracting PDF (' + file.name + ')...</strong>';
+              pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+              const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+              let fullText = '';
+              for (let p = 1; p <= pdf.numPages; p++) {
+                const page = await pdf.getPage(p);
+                const content = await page.getTextContent();
+                fullText += content.items.map(i => i.str).join(' ') + '\n\n';
+              }
+              textarea.value = fullText.trim();
+              label.innerHTML = ' <strong style="color:#10b981;">PDF Loaded: ' + file.name + '</strong>';
+            } else if (fileName.endsWith('.docx')) {
+              label.innerHTML = ' <strong style="color:#f59e0b;">Reading Word Doc (' + file.name + ')...</strong>';
+              const res = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+              textarea.value = res.value.trim();
+              label.innerHTML = ' <strong style="color:#10b981;">Word Doc Loaded: ' + file.name + '</strong>';
+            } else {
+              const reader = new FileReader();
+              reader.onload = e => {
+                textarea.value = e.target.result;
+                label.innerHTML = ' <strong style="color:#10b981;">File Loaded: ' + file.name + '</strong>';
+              };
+              reader.readAsText(file);
+            }
+          } catch (err) {
+            label.innerHTML = ' <strong style="color:#ef4444;">Error: ' + err.message + '</strong>';
+          }
+        });
+      }
+      bindUniversalUpload('hw-dropzone', 'hw-file', 'hw-input', 'hw-file-label');
+      bindUniversalUpload('study-dropzone', 'study-file', 'study-notes', 'study-file-label');
+
+      // RENDER LATEX DOCUMENT
+      function renderDocument(key, docTitle, subtitleText, rawText, originalQuery) {
+        if (originalQuery) matchAndShowSimulation(originalQuery, rawText);
+
+        rawText = rawText.replace(/\[DESMOS\][\s\S]*?\[\/DESMOS\]/gi, '').trim();
+        const displayMatches = rawText.match(/\$\$/g);
+        if (displayMatches && displayMatches.length % 2 !== 0) rawText += "\n$$";
+
+        rawStore[key] = { title: docTitle, subtitle: subtitleText, content: rawText };
+        const outputEl = document.getElementById('output-' + key);
+        const toolbarEl = document.getElementById('toolbar-' + key);
+
+        let safeText = rawText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const displayMathPlaceholders = [];
+        safeText = safeText.replace(/\$\$([\s\S]*?)\$\$|\\\[([\s\S]*?)\\\]/g, (match, p1, p2) => {
+          const tex = (p1 !== undefined ? p1 : p2).trim();
+          const token = "___DISPLAY_MATH_" + displayMathPlaceholders.length + "___";
+          let renderedHtml = "";
+          try {
+            renderedHtml = window.katex
+              ? '<div class="katex-display">' + katex.renderToString(tex, { displayMode: true, throwOnError: false }) + '</div>'
+              : '<div class="katex-display">$$' + tex + '$$</div>';
+          } catch (e) {
+            renderedHtml = '<div class="katex-display">$$' + tex + '$$</div>';
+          }
+          displayMathPlaceholders.push({ token, html: renderedHtml });
+          return "\n\n" + token + "\n\n";
+        });
+
+        let html = safeText
+          .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+          .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+          .replace(/^# (.*$)/gim, '<h2>$1</h2>')
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.*?)\*/g, '<em>$1</em>');
+
+        let formattedBlocks = html.split(/\n\s*\n/).map(b => {
+          b = b.trim();
+          if (!b) return '';
+          if (b.startsWith('<h2>') || b.startsWith('<h3>') || b.startsWith('___DISPLAY_MATH_')) return b;
+          return '<p>' + b.replace(/\n/g, '<br>') + '</p>';
+        }).join('');
+
+        displayMathPlaceholders.forEach(item => {
+          formattedBlocks = formattedBlocks.replace(item.token, item.html);
+        });
+
+        outputEl.innerHTML =
+          '<h1 class="doc-title">' + docTitle + '</h1>' +
+          '<div class="doc-meta">' + subtitleText + '</div>' +
+          formattedBlocks;
+
+        toolbarEl.style.display = 'flex';
+        outputEl.style.display = 'block';
+
+        if (window.renderMathInElement) {
+          renderMathInElement(outputEl, {
+            delimiters: [{ left: "$", right: "$", display: false }, { left: "\\(", right: "\\)", display: false }],
+            throwOnError: false
+          });
+        }
+      }
+
+      // AI ENGINE (Prioritizes Google Apps Script Gemini API when configured, with browser fallback)
+      async function runAI(systemPrompt, userPrompt, loaderId, onSuccess) {
+        const loader = document.getElementById(loaderId);
+        loader.style.display = 'flex';
+
+        if (window.google && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(async res => {
+              if (res && res.success) {
+                loader.style.display = 'none';
+                onSuccess(res.data);
+              } else {
+                await fallbackBrowserAI(systemPrompt, userPrompt, loader, onSuccess);
+              }
+            })
+            .withFailureHandler(async () => {
+              await fallbackBrowserAI(systemPrompt, userPrompt, loader, onSuccess);
+            })
+            .askFreeAI(systemPrompt, userPrompt);
+        } else {
+          await fallbackBrowserAI(systemPrompt, userPrompt, loader, onSuccess);
+        }
+      }
+
+      async function fallbackBrowserAI(systemPrompt, userPrompt, loader, onSuccess) {
+        try {
+          const res = await fetch("https://text.pollinations.ai/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userPrompt }],
+              model: "openai",
+              seed: Math.floor(Math.random() * 100000)
+            })
+          });
+          if (res.ok) {
+            const text = await res.text();
+            loader.style.display = 'none';
+            onSuccess(text);
+            return;
+          }
+        } catch (e) {}
+        loader.style.display = 'none';
+        alert("AI server momentarily busy—please try again in a few seconds!");
+      }
+
+      const desmosPromptAddon =
+        "\nIf the problem can be plotted algebraically or parametrically, include a [DESMOS]...[/DESMOS] block at the very end with 2–4 valid Desmos LaTeX lines (no $ signs inside).";
+
+      // TAB 1: ACADEMY LESSON & PRACTICE
+      function handleAcademy(type) {
+        const topic = studioInput.value.trim();
+        if (!topic) return alert("Please enter a Math, Physics, or Chemistry topic first!");
+        const level = levelSelect.value;
+
+        // Immediately match and display correlated simulation at the TOP if applicable
+        matchAndShowSimulation(topic, null);
+
+        document.getElementById('lesson-video-box').style.display = 'flex';
+        document.getElementById('video-topic-title').textContent = 'Watch @Mathtutor1: "' + topic.slice(0, 55) + '"';
+        document.getElementById('yt-direct-link').href = 'https://www.youtube.com/@Mathtutor1/search?query=' + encodeURIComponent(topic);
+
+        document.getElementById('output-studio').style.display = 'none';
+        document.getElementById('toolbar-studio').style.display = 'none';
+
+        const sysPrompt =
+          "You are an expert " + currentSubject + " professor for level: " + level + ". " +
+          "Write a COMPLETE, thorough, un-truncated textbook handout using pure ASCII LaTeX ($...$ for inline, $$...$$ for display, \\ce{...} for chemistry—NEVER Unicode subscripts). " +
+          "For advanced mechanics like double or triple pendulums, derive the full Lagrangian $\\mathcal{L} = T - V$ and the coupled Euler-Lagrange equations of motion clearly. Use ## for headings." + desmosPromptAddon;
+
+        const userPrompt = type === 'lesson'
+          ? 'Teach a complete textbook lesson & derivation on "' + topic + '" for ' + level + ' (' + currentSubject + '). Include ## Concept & Intuition, ## Governing Equations, ## Worked Examples, and ## Key Takeaways.'
+          : 'Create 5 practice problems on "' + topic + '" for ' + level + ' (' + currentSubject + '), followed by ## Complete Step-by-Step Answer Key.';
+
+        runAI(sysPrompt, userPrompt, 'loader-studio', reply => {
+          const title = (type === 'lesson' ? currentSubject + ' Lesson: ' : currentSubject + ' Practice: ') + topic.slice(0, 48);
+          renderDocument('studio', title, currentSubject + ' • ' + level, reply, topic);
+        });
+      }
+      document.getElementById('btn-lesson').addEventListener('click', () => handleAcademy('lesson'));
+      document.getElementById('btn-practice').addEventListener('click', () => handleAcademy('practice'));
+
+      // TAB 2: HOMEWORK SOLVER
+      document.getElementById('btn-solve-hw').addEventListener('click', () => {
+        const problem = hwInput.value.trim();
+        if (!problem) return alert("Please enter or upload a Math, Physics, or Chemistry homework problem!");
+
+        document.getElementById('output-hw').style.display = 'none';
+        document.getElementById('toolbar-hw').style.display = 'none';
+
+        const sysPrompt = (hwMode === 'step'
+          ? "You are an expert Math, Physics, and Chemistry professor writing a complete LaTeX solution sheet. Use pure ASCII LaTeX ($...$ and $$...$$, \\ce{...} for chemistry—NEVER Unicode subscripts). Box key results with \\boxed{...}."
+          : "You are a fast STEM answer engine. Provide ONLY the final equations/answers formatted cleanly in LaTeX ($...$ and $$...$$ with \\boxed{...}).") + desmosPromptAddon;
+
+        runAI(sysPrompt, "Solve this STEM homework problem:\n\n" + problem, 'loader-hw', reply => {
+          const label = hwMode === 'step' ? 'Step-by-Step Derivation & Solution' : 'Quick Answer Check';
+          renderDocument('hw', 'StudyPal Homework Solution Sheet', label, reply, null);
+        });
+      });
+
+      // PDF, .TEX & BINDER
+      function exportCleanPDF(elementId, filename) {
+        const el = document.getElementById(elementId);
+        if (!el || el.style.display === 'none') return alert("Generate a document first!");
+        html2pdf().set({
+          margin: [0.65, 0.65, 0.65, 0.65],
+          filename: filename.replace(/[^a-z0-9]/gi, '_').toLowerCase() + '.pdf',
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, backgroundColor: '#ffffff' },
+          jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+        }).from(el).save();
+      }
+
+      function downloadTex(key, filename) {
+        const item = rawStore[key];
+        if (!item || !item.content) return alert("Generate a document first!");
+        const blob = new Blob([item.content], { type: 'application/x-tex' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+      }
+
+      function saveToBinder(key) {
+        const item = rawStore[key];
+        if (!item || !item.content) return;
+        const binder = JSON.parse(localStorage.getItem('studypal_binder') || '[]');
+        binder.unshift({ id: Date.now(), date: new Date().toLocaleDateString(), ...item });
+        localStorage.setItem('studypal_binder', JSON.stringify(binder.slice(0, 30)));
+        alert("Saved to My Saved Binder!");
+      }
+
+      function renderBinder() {
+        const binder = JSON.parse(localStorage.getItem('studypal_binder') || '[]');
+        const container = document.getElementById('binder-list');
+        if (binder.length === 0) {
+          container.innerHTML = '<p style="color:var(--text-muted);">No saved items yet. Click "Save to Binder" on any generated lesson or homework solution!</p>';
+          return;
+        }
+        container.innerHTML = '';
+        binder.forEach(entry => {
+          const row = document.createElement('div');
+          row.className = 'binder-item';
+          row.innerHTML = '<div><strong>' + entry.title + '</strong><div style="font-size:0.82rem; color:var(--text-muted);">' + entry.subtitle + ' • Saved ' + entry.date + '</div></div>';
+          const btns = document.createElement('div');
+          btns.style.display = 'flex'; btns.style.gap = '8px';
+
+          const openBtn = document.createElement('button');
+          openBtn.className = 'btn'; openBtn.textContent = 'Open';
+          openBtn.onclick = () => {
+            document.querySelector('[data-tab="studio"]').click();
+            renderDocument('studio', entry.title, entry.subtitle, entry.content, entry.title);
+          };
+
+          const delBtn = document.createElement('button');
+          delBtn.className = 'btn btn-outline'; delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+          delBtn.onclick = () => {
+            localStorage.setItem('studypal_binder', JSON.stringify(binder.filter(b => b.id !== entry.id)));
+            renderBinder();
+          };
+          btns.appendChild(openBtn); btns.appendChild(delBtn);
+          row.appendChild(btns);
+          container.appendChild(row);
+        });
+      }
+
+      document.getElementById('btn-clear-binder').addEventListener('click', () => {
+        if (confirm("Clear all saved items from this browser?")) {
+          localStorage.removeItem('studypal_binder');
+          renderBinder();
+        }
+      });
+
+      document.getElementById('btn-save-studio').addEventListener('click', () => saveToBinder('studio'));
+      document.getElementById('btn-pdf-studio').addEventListener('click', () => exportCleanPDF('output-studio', rawStore.studio.title));
+      document.getElementById('btn-tex-studio').addEventListener('click', () => downloadTex('studio', 'StudyPal_Lesson.tex'));
+
+      document.getElementById('btn-save-hw').addEventListener('click', () => saveToBinder('hw'));
+      document.getElementById('btn-pdf-hw').addEventListener('click', () => exportCleanPDF('output-hw', 'StudyPal_Homework'));
+      document.getElementById('btn-tex-hw').addEventListener('click', () => downloadTex('hw', 'StudyPal_Homework.tex'));
+
+      document.getElementById('btn-save-path').addEventListener('click', () => saveToBinder('path'));
+      document.getElementById('btn-pdf-path').addEventListener('click', () => exportCleanPDF('output-path', 'StudyPal_Study_Path'));
+
+      // STUDY PATH, QUIZ & FLASHCARDS
+      document.getElementById('btn-gen-path').addEventListener('click', () => {
+        const notes = document.getElementById('study-notes').value.trim();
+        if (!notes) return alert("Please upload a file or paste notes first!");
+        runAI("Create a structured STEM Study Path with ## headings and pure ASCII LaTeX ($...$).", "Build a study path from:\n\n" + notes, 'loader-study', reply => {
+          renderDocument('path', 'Personalized STEM Study Roadmap', 'Generated from Course Notes', reply);
+        });
+      });
+
+      document.getElementById('btn-gen-quiz').addEventListener('click', () => {
+        const notes = document.getElementById('study-notes').value.trim();
+        if (!notes) return alert("Please upload a file or paste notes first!");
+        const box = document.getElementById('interactive-quiz-container');
+        box.innerHTML = '';
+        runAI('Return ONLY a raw JSON array of 4 STEM multiple-choice questions: [{"question":"...","options":["A","B","C","D"],"answerIndex":0,"explanation":"..."}]', notes, 'loader-study', raw => {
+          try {
+            const qs = JSON.parse(raw.replace(/```json|```/g, '').trim());
+            box.innerHTML = '<h3>Interactive Practice Quiz</h3><br>';
+            qs.forEach((q, idx) => {
+              const qDiv = document.createElement('div');
+              qDiv.className = 'quiz-question';
+              qDiv.innerHTML = '<strong>Q' + (idx + 1) + ': ' + q.question + '</strong>';
+              const exp = document.createElement('div');
+              exp.style.cssText = 'display:none; margin-top:10px; font-size:0.9rem; color:var(--primary);';
+              exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanation;
+              const opts = [];
+              q.options.forEach((opt, oIdx) => {
+                const oDiv = document.createElement('div');
+                oDiv.className = 'quiz-option';
+                oDiv.textContent = opt;
+                oDiv.onclick = () => {
+                  opts.forEach(el => el.style.pointerEvents = 'none');
+                  oDiv.classList.add(oIdx === q.answerIndex ? 'correct' : 'wrong');
+                  if (oIdx !== q.answerIndex && opts[q.answerIndex]) opts[q.answerIndex].classList.add('correct');
+                  exp.style.display = 'block';
+                };
+                opts.push(oDiv);
+                qDiv.appendChild(oDiv);
+              });
+              qDiv.appendChild(exp);
+              box.appendChild(qDiv);
+            });
+          } catch (e) { box.innerHTML = '<p style="color:#ef4444;">Click Generate Interactive Quiz once more!</p>'; }
+        });
+      });
+
+      document.getElementById('btn-gen-cards').addEventListener('click', () => {
+        const notes = document.getElementById('study-notes').value.trim();
+        if (!notes) return alert("Please upload a file or paste notes first!");
+        const box = document.getElementById('flashcards-container');
+        box.innerHTML = '';
+        runAI('Return ONLY a raw JSON array of 6 study flashcards: [{"front":"Term or Formula","back":"Definition or Rule"}]', notes, 'loader-study', raw => {
+          try {
+            const cards = JSON.parse(raw.replace(/```json|```/g, '').trim());
+            box.innerHTML = '<h3>Flashcards (Click to Flip)</h3><div class="flashcard-grid" id="fc-grid"></div>';
+            const grid = document.getElementById('fc-grid');
+            cards.forEach(c => {
+              const el = document.createElement('div');
+              el.className = 'flashcard';
+              let front = true;
+              el.innerHTML = '<div style="font-size:0.75rem; color:var(--primary); margin-bottom:6px;">FRONT</div><strong>' + c.front + '</strong>';
+              el.onclick = () => {
+                front = !front;
+                el.classList.toggle('flipped', !front);
+                el.innerHTML = front
+                  ? '<div style="font-size:0.75rem; color:var(--primary); margin-bottom:6px;">FRONT</div><strong>' + c.front + '</strong>'
+                  : '<div style="font-size:0.75rem; color:var(--accent); margin-bottom:6px;">ANSWER</div><div>' + c.back + '</div>';
+              };
+              grid.appendChild(el);
+            });
+          } catch (e) { box.innerHTML = '<p style="color:#ef4444;">Click Generate Flip Flashcards once more!</p>'; }
+        });
+      });
+
+      // VIDEO HUB SEARCH
+      document.getElementById('btn-search-videos').addEventListener('click', () => {
+        const q = document.getElementById('video-search-input').value.trim();
+        if (!q) return alert("Enter a topic!");
+        document.getElementById('video-results-area').innerHTML =
+          '<div class="video-box"><div><h3>@Mathtutor1 Search: "' + q + '"</h3></div>' +
+          '<a href="https://www.youtube.com/@Mathtutor1/search?query=' + encodeURIComponent(q) + '" target="_blank" class="btn" style="background:#ef4444;">Open @Mathtutor1 Videos</a></div>' +
+          '<div class="video-box" style="background:var(--bg-input); color:var(--text-main); border-color:var(--border);"><div><h3>Broader STEM Videos: "' + q + '"</h3></div>' +
+          '<a href="https://www.youtube.com/results?search_query=' + encodeURIComponent(q + ' tutorial') + '" target="_blank" class="btn btn-outline">Search STEM Videos</a></div>';
+      });
+    });
+  </script>
+</body>
+</html>
