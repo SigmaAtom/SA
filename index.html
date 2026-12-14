@@ -105,6 +105,7 @@
       width: 100%; background-color: var(--bg-input); border: 1px solid var(--border);
       color: var(--text-main); padding: 11px 14px; border-radius: 8px; font-size: 0.94rem; margin-bottom: 14px; outline: none;
     }
+    textarea { min-height: 135px; resize: vertical; line-height: 1.5; }
     select:focus, input:focus, textarea:focus { border-color: var(--primary); }
 
     /* Subject Mode Pills */
@@ -314,35 +315,21 @@
     <!-- TAB 1: STEM ACADEMY STUDIO -->
     <div id="sec-studio" class="section active">
       <h1>Sigma Atom STEM Academy Studio</h1>
-      <p class="subtitle">Switch between Math, Physics, and Chemistry—interactive animations appear right above your lecture sheet whenever a visual model matches your topic.</p>
+      <p class="subtitle">Pick Math, Physics, or Chemistry and describe what you want—interactive animations appear right above your lecture sheet whenever a visual model matches your topic.</p>
 
       <div class="card">
-        <label>1. Choose Subject Mode:</label>
+        <label>1. Choose Subject:</label>
         <div class="subject-pills">
           <div class="sub-pill active" data-sub="Math"><i class="fa-solid fa-square-root-variable"></i> Math</div>
           <div class="sub-pill" data-sub="Physics"><i class="fa-solid fa-rocket"></i> Physics</div>
           <div class="sub-pill" data-sub="Chemistry"><i class="fa-solid fa-flask-vial"></i> Chemistry</div>
         </div>
 
-        <div class="grid-2">
-          <div>
-            <label>2. Education Level</label>
-            <select id="edu-level">
-              <option value="Middle School (Grades 6-8)">Middle School (Grades 6–8)</option>
-              <option value="High School" selected>High School</option>
-              <option value="AP / College Prep">AP / College Prep</option>
-              <option value="Undergraduate University">Undergraduate University</option>
-              <option value="Professor / Graduate Level">Professor / PhD Level</option>
-            </select>
-          </div>
-          <div>
-            <label>3. Topic Preset (Auto-fills below)</label>
-            <select id="topic-presets"></select>
-          </div>
-        </div>
+        <label>Topic Quick-Fill (Optional)</label>
+        <select id="topic-presets"></select>
 
-        <label>4. Specific Concept or Problem (e.g., "Derivative tangent line animation", "Double pendulum", "Triple pendulum"):</label>
-        <input type="text" id="studio-input" placeholder="Type any Math, Physics, or Chemistry concept or problem...">
+        <label>2. What Do You Want to Learn, Solve, or Simulate?</label>
+        <textarea id="studio-input" rows="5" placeholder="Describe any Math, Physics, or Chemistry topic, question, or simulation (e.g., 'Derivative tangent line animation', 'Double pendulum', 'Stoichiometry limiting reactant')..."></textarea>
 
         <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
           <button type="button" class="btn" id="btn-lesson">
@@ -634,7 +621,7 @@
       const bodyEl = document.getElementById('modal-body');
       if (type === 'about') {
         titleEl.textContent = "About Sigma Atom";
-        bodyEl.innerHTML = "<p>Sigma Atom is an interactive Mathematics, Physics, and Chemistry learning studio built for Middle School through Graduate students. Video tutorials are featured with permission from <strong>@Mathtutor1</strong> alongside supplemental educational resources.</p>";
+        bodyEl.innerHTML = "<p>Sigma Atom is an interactive Mathematics, Physics, and Chemistry learning studio. Video tutorials are featured with permission from <strong>@Mathtutor1</strong> alongside supplemental educational resources.</p>";
       } else if (type === 'privacy') {
         titleEl.textContent = "Privacy Policy (Student-Safe)";
         bodyEl.innerHTML = "<p>Sigma Atom respects student privacy. Saved notes and study binders are stored locally on your own device via browser storage. We do not sell personal student data.</p>";
@@ -678,35 +665,34 @@
       };
 
       const presetsBySubject = {
-        "Math": {
-          "Middle School (Grades 6-8)": ["Solving Two-Step Linear Equations", "Pythagorean Theorem & Right Triangles", "Ratios, Proportions & Slope"],
-          "High School": ["Quadratic Equations & Parabolas", "Trigonometry (SOHCAHTOA & Unit Circle)", "Systems of Equations"],
-          "AP / College Prep": ["Derivative Tangent Line Animation", "Definite Integrals & Area Under Curves", "Taylor Series Approximations"],
-          "Undergraduate University": ["Separable Differential Equations", "Eigenvalues & Eigenvectors", "Multivariable Partial Derivatives"],
-          "Professor / Graduate Level": ["Measure Theory & Lebesgue Integration", "Galois Theory & Field Extensions", "Fourier Transforms & Distributions"]
-        },
-        "Physics": {
-          "Middle School (Grades 6-8)": ["Speed, Velocity & Acceleration Graphs", "Newton's Second Law (F = ma)", "Kinetic & Potential Energy"],
-          "High School": ["2D Projectile Motion (Launch Angle & Range)", "Wave Frequency, Wavelength & Interference", "Simple Harmonic Pendulum"],
-          "AP / College Prep": ["Simple Harmonic Motion & Springs", "Rotational Kinematics & Torque", "RC Circuits & Exponential Decay"],
-          "Undergraduate University": ["Double Pendulum Lagrangian & Chaotic Motion", "Triple Pendulum Coupled Differential Equations", "Three-Body Gravitational Orbit Problem"],
-          "Professor / Graduate Level": ["Hamiltonian Chaos & Lyapunov Exponents", "Quantum Harmonic Oscillator Wavefunctions", "General Relativity Geodesics"]
-        },
-        "Chemistry": {
-          "Middle School (Grades 6-8)": ["Counting Atoms & Balancing Equations", "Density, Mass & Volume Relationships", "pH Scale: Acids, Bases & Neutralization"],
-          "High School": ["Stoichiometry & Limiting Reactants", "Ideal Gas Law (PV = nRT)", "Molarity & Solution Dilution"],
-          "AP / College Prep": ["First-Order & Second-Order Reaction Kinetics", "Acid-Base Titration Curves & Buffers", "Chemical Equilibrium & Le Chatelier's Principle"],
-          "Undergraduate University": ["Arrhenius Equation & Activation Energy", "Thermodynamics: Gibbs Free Energy (ΔG = ΔH - TΔS)", "Nernst Equation & Electrochemistry"],
-          "Professor / Graduate Level": ["Molecular Orbital Energy Diagrams", "Transition State Theory & Eyring Equation", "Quantum Chemistry Particle-in-a-Box"]
-        }
+        "Math": [
+          "Solving Two-Step Linear Equations",
+          "Quadratic Equations & Parabolas",
+          "Derivative Tangent Line Animation",
+          "Definite Integrals & Area Under Curves",
+          "Differential Equations & Eigenvalues"
+        ],
+        "Physics": [
+          "2D Projectile Motion (Launch Angle & Range)",
+          "Simple Harmonic Motion & Springs",
+          "Double Pendulum Lagrangian & Chaotic Motion",
+          "Triple Pendulum Coupled Differential Equations",
+          "Three-Body Gravitational Orbit Problem"
+        ],
+        "Chemistry": [
+          "Counting Atoms & Balancing Equations",
+          "Stoichiometry & Limiting Reactants",
+          "Ideal Gas Law (PV = nRT)",
+          "Acid–Base Titration Curves & Buffers",
+          "Reaction Kinetics & Gibbs Free Energy"
+        ]
       };
 
-      const levelSelect = document.getElementById('edu-level');
       const topicSelect = document.getElementById('topic-presets');
       const studioInput = document.getElementById('studio-input');
 
       function populatePresets() {
-        const list = (presetsBySubject[currentSubject] && presetsBySubject[currentSubject][levelSelect.value]) || [];
+        const list = presetsBySubject[currentSubject] || [];
         topicSelect.innerHTML = '';
         list.forEach(t => {
           const opt = document.createElement('option');
@@ -726,7 +712,6 @@
         });
       });
 
-      levelSelect.addEventListener('change', populatePresets);
       topicSelect.addEventListener('change', () => studioInput.value = topicSelect.value);
       populatePresets();
 
@@ -1311,7 +1296,6 @@
       function handleAcademy(type) {
         const topic = studioInput.value.trim();
         if (!topic) return showToast("Please enter a Math, Physics, or Chemistry topic first!");
-        const level = levelSelect.value;
 
         matchAndShowSimulation(topic, null);
 
@@ -1323,17 +1307,17 @@
         document.getElementById('toolbar-studio').style.display = 'none';
 
         const sysPrompt =
-          "You are an expert " + currentSubject + " professor for level: " + level + ". " +
+          "You are an expert " + currentSubject + " educator. Start clear and intuitive, adapting depth to match the user's request. " +
           "Write a COMPLETE, thorough, un-truncated textbook handout using pure ASCII LaTeX ($...$ for inline, $$...$$ for display, \\ce{...} for chemistry—NEVER Unicode subscripts). " +
           "For advanced mechanics like double or triple pendulums, derive the full Lagrangian $\\mathcal{L} = T - V$ and the coupled Euler-Lagrange equations of motion clearly. Use ## for headings." + desmosPromptAddon;
 
         const userPrompt = type === 'lesson'
-          ? 'Teach a complete textbook lesson & derivation on "' + topic + '" for ' + level + ' (' + currentSubject + '). Include ## Concept & Intuition, ## Governing Equations, ## Worked Examples, and ## Key Takeaways.'
-          : 'Create 5 practice problems on "' + topic + '" for ' + level + ' (' + currentSubject + '), followed by ## Complete Step-by-Step Answer Key.';
+          ? 'Teach a clear, thorough lesson & derivation on "' + topic + '" in ' + currentSubject + '. Include ## Concept & Intuition, ## Governing Equations, ## Worked Examples, and ## Key Takeaways.'
+          : 'Create 5 practice problems on "' + topic + '" in ' + currentSubject + ', followed by ## Complete Step-by-Step Answer Key.';
 
         runAI(sysPrompt, userPrompt, 'loader-studio', reply => {
           const title = (type === 'lesson' ? currentSubject + ' Lesson: ' : currentSubject + ' Practice: ') + topic.slice(0, 48);
-          renderDocument('studio', title, currentSubject + ' • ' + level, reply, topic);
+          renderDocument('studio', title, currentSubject + ' Studio', reply, topic);
         });
       }
       document.getElementById('btn-lesson').addEventListener('click', () => handleAcademy('lesson'));
