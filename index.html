@@ -108,6 +108,13 @@
     textarea { min-height: 135px; resize: vertical; line-height: 1.5; }
     select:focus, input:focus, textarea:focus { border-color: var(--primary); }
 
+    .anim-toggle-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--bg-input);
+      color: var(--text-main); font-size: 0.88rem; font-weight: 600; cursor: pointer; user-select: none;
+    }
+    .anim-toggle-pill input { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+
     /* Subject Mode Pills */
     .subject-pills { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
     .sub-pill {
@@ -315,7 +322,7 @@
     <!-- TAB 1: STEM ACADEMY STUDIO -->
     <div id="sec-studio" class="section active">
       <h1>Sigma Atom STEM Academy Studio</h1>
-      <p class="subtitle">Pick Math, Physics, or Chemistry and describe what you want—interactive animations appear right above your lecture sheet whenever a visual model matches your topic.</p>
+      <p class="subtitle">Pick Math, Physics, or Chemistry, describe what you want, and toggle animations on or off as needed.</p>
 
       <div class="card">
         <label>1. Choose Subject:</label>
@@ -333,11 +340,16 @@
 
         <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
           <button type="button" class="btn" id="btn-lesson">
-            <i class="fa-solid fa-chalkboard-user"></i> Teach Lesson & Animate
+            <i class="fa-solid fa-chalkboard-user"></i> Teach Lesson
           </button>
           <button type="button" class="btn btn-accent" id="btn-practice">
             <i class="fa-solid fa-dumbbell"></i> Generate 5 Practice Problems
           </button>
+          <label class="anim-toggle-pill">
+            <input type="checkbox" id="toggle-animation" checked>
+            <i class="fa-solid fa-film" style="color:var(--physics);"></i>
+            <span>Include Animation</span>
+          </label>
           <button type="button" class="btn btn-outline" id="btn-toggle-sim">
             <i class="fa-solid fa-eye"></i> Open / Hide Visual Lab
           </button>
@@ -355,7 +367,7 @@
 
         <div class="loader" id="loader-studio">
           <div class="spinner"></div>
-          <span>Building interactive simulation & typesetting complete LaTeX handout...</span>
+          <span>Building lesson & typesetting complete LaTeX handout...</span>
         </div>
 
         <!-- CORRELATED VISUAL SIMULATION CARD -->
@@ -690,6 +702,7 @@
 
       const topicSelect = document.getElementById('topic-presets');
       const studioInput = document.getElementById('studio-input');
+      const animToggle = document.getElementById('toggle-animation');
 
       function populatePresets() {
         const list = presetsBySubject[currentSubject] || [];
@@ -958,8 +971,12 @@
       simModeSelect.addEventListener('change', () => switchVisualEngine(simModeSelect.value));
       document.getElementById('btn-close-sim').addEventListener('click', () => { simCard.style.display = 'none'; });
       document.getElementById('btn-toggle-sim').addEventListener('click', () => {
-        if (simCard.style.display === 'none') switchVisualEngine(simModeSelect.value, 'Interactive Visual Lab');
-        else simCard.style.display = 'none';
+        if (simCard.style.display === 'none') {
+          if (animToggle && !animToggle.checked) animToggle.checked = true;
+          switchVisualEngine(simModeSelect.value, 'Interactive Visual Lab');
+        } else {
+          simCard.style.display = 'none';
+        }
       });
 
       function setDesmosExprs(exprs, bounds) {
@@ -967,19 +984,29 @@
           if (!c) return;
           c.setBlank();
           exprs.forEach((item, idx) => {
+            const latexStr = typeof item === 'string' ? item : item.latex;
             c.setExpression({
               id: 'm_' + idx,
-              latex: typeof item === 'string' ? item : item.latex,
+              latex: latexStr,
               color: item.color || undefined,
               sliderBounds: item.sliderBounds || undefined,
-              playing: item.playing !== undefined ? item.playing : /^t\s*=/.test(typeof item === 'string' ? item : item.latex)
+              playing: item.playing !== undefined ? item.playing : /^t\s*=/.test(latexStr)
             });
           });
           if (bounds) c.setMathBounds(bounds);
         });
       }
 
-      function matchAndShowSimulation(promptText, rawAiReply) {
+      function cleanDesmosLines(rawText) {
+        const match = rawText.match(/\[DESMOS\]([\s\S]*?)\[\/DESMOS\]/i);
+        if (!match) return [];
+        return match[1]
+          .split('\n')
+          .map(line => line.replace(/^\s*[-*•\d.)]+\s*/, '').replace(/`/g, '').replace(/\$/g, '').trim())
+          .filter(line => line.length > 0 && (line.includes('=') || line.includes('(') || line.includes('\\')));
+      }
+
+      function matchPresetSimulation(promptText) {
         const q = promptText.toLowerCase();
 
         if (q.includes('quadruple pendulum') || q.includes('4-link pendulum')) {
@@ -1057,15 +1084,25 @@
           return true;
         }
 
+        return false;
+      }
+
+      function maybeShowSimulation(promptText, rawAiReply) {
+        if (!animToggle || !animToggle.checked) {
+          simCard.style.display = 'none';
+          return false;
+        }
+
+        if (matchPresetSimulation(promptText)) {
+          return true;
+        }
+
         if (rawAiReply) {
-          const desmosMatch = rawAiReply.match(/\[DESMOS\]([\s\S]*?)\[\/DESMOS\]/i);
-          if (desmosMatch) {
-            const lines = desmosMatch[1].split('\n').map(l => l.trim()).filter(l => l.length > 0);
-            if (lines.length > 0) {
-              switchVisualEngine('desmos', 'Custom Interactive Desmos Model: ' + promptText.slice(0, 40));
-              setDesmosExprs(lines);
-              return true;
-            }
+          const lines = cleanDesmosLines(rawAiReply);
+          if (lines.length > 0) {
+            switchVisualEngine('desmos', 'Animated Desmos Model: ' + promptText.slice(0, 42));
+            setDesmosExprs(lines);
+            return true;
           }
         }
 
@@ -1160,8 +1197,10 @@
       bindUniversalUpload('study-dropzone', 'study-file', 'study-notes', 'study-file-label');
 
       // RENDER LATEX DOCUMENT
-      function renderDocument(key, docTitle, subtitleText, rawText, originalQuery) {
-        if (originalQuery) matchAndShowSimulation(originalQuery, rawText);
+      function renderDocument(key, docTitle, subtitleText, rawText, originalQuery, allowSim) {
+        if (allowSim && originalQuery) {
+          maybeShowSimulation(originalQuery, rawText);
+        }
 
         rawText = rawText.replace(/\[DESMOS\][\s\S]*?\[\/DESMOS\]/gi, '').trim();
         const displayMatches = rawText.match(/\$\$/g);
@@ -1290,14 +1329,19 @@
       }
 
       const desmosPromptAddon =
-        "\nIf the problem can be plotted algebraically or parametrically, include a [DESMOS]...[/DESMOS] block at the very end with 2–4 valid Desmos LaTeX lines (no $ signs inside).";
+        "\nBecause the user requested an animation, include a [DESMOS]...[/DESMOS] block at the very end containing 2–4 valid Desmos expressions with an animated parameter t (e.g., t = 0) or slider variable so the graph moves visually. Do NOT use $ signs or backticks inside [DESMOS].";
 
       // TAB 1: ACADEMY LESSON & PRACTICE
       function handleAcademy(type) {
         const topic = studioInput.value.trim();
         if (!topic) return showToast("Please enter a Math, Physics, or Chemistry topic first!");
 
-        matchAndShowSimulation(topic, null);
+        const wantsAnimation = !!(animToggle && animToggle.checked);
+        if (wantsAnimation) {
+          matchPresetSimulation(topic);
+        } else {
+          simCard.style.display = 'none';
+        }
 
         document.getElementById('lesson-video-box').style.display = 'flex';
         document.getElementById('video-topic-title').textContent = 'Watch @Mathtutor1: "' + topic.slice(0, 55) + '"';
@@ -1306,10 +1350,14 @@
         document.getElementById('output-studio').style.display = 'none';
         document.getElementById('toolbar-studio').style.display = 'none';
 
+        const animInstruction = wantsAnimation
+          ? " Also include a short ## Visual Animation Guide section explaining what changes as the parameter animates." + desmosPromptAddon
+          : " Do NOT include a [DESMOS] block or visual animation guide.";
+
         const sysPrompt =
           "You are an expert " + currentSubject + " educator. Start clear and intuitive, adapting depth to match the user's request. " +
           "Write a COMPLETE, thorough, un-truncated textbook handout using pure ASCII LaTeX ($...$ for inline, $$...$$ for display, \\ce{...} for chemistry—NEVER Unicode subscripts). " +
-          "For advanced mechanics like double or triple pendulums, derive the full Lagrangian $\\mathcal{L} = T - V$ and the coupled Euler-Lagrange equations of motion clearly. Use ## for headings." + desmosPromptAddon;
+          "For advanced mechanics like double or triple pendulums, derive the full Lagrangian $\\mathcal{L} = T - V$ and the coupled Euler-Lagrange equations of motion clearly. Use ## for headings." + animInstruction;
 
         const userPrompt = type === 'lesson'
           ? 'Teach a clear, thorough lesson & derivation on "' + topic + '" in ' + currentSubject + '. Include ## Concept & Intuition, ## Governing Equations, ## Worked Examples, and ## Key Takeaways.'
@@ -1317,7 +1365,7 @@
 
         runAI(sysPrompt, userPrompt, 'loader-studio', reply => {
           const title = (type === 'lesson' ? currentSubject + ' Lesson: ' : currentSubject + ' Practice: ') + topic.slice(0, 48);
-          renderDocument('studio', title, currentSubject + ' Studio', reply, topic);
+          renderDocument('studio', title, currentSubject + ' Studio', reply, topic, wantsAnimation);
         });
       }
       document.getElementById('btn-lesson').addEventListener('click', () => handleAcademy('lesson'));
@@ -1333,11 +1381,11 @@
 
         const sysPrompt = (hwMode === 'step'
           ? "You are an expert Math, Physics, and Chemistry professor writing a complete LaTeX solution sheet. Use pure ASCII LaTeX ($...$ and $$...$$, \\ce{...} for chemistry—NEVER Unicode subscripts). Box key results with \\boxed{...}."
-          : "You are a fast STEM answer engine. Provide ONLY the final equations/answers formatted cleanly in LaTeX ($...$ and $$...$$ with \\boxed{...}).") + desmosPromptAddon;
+          : "You are a fast STEM answer engine. Provide ONLY the final equations/answers formatted cleanly in LaTeX ($...$ and $$...$$ with \\boxed{...}).");
 
         runAI(sysPrompt, "Solve this STEM homework problem:\n\n" + problem, 'loader-hw', reply => {
           const label = hwMode === 'step' ? 'Step-by-Step Derivation & Solution' : 'Quick Answer Check';
-          renderDocument('hw', 'Sigma Atom Homework Solution Sheet', label, reply, null);
+          renderDocument('hw', 'Sigma Atom Homework Solution Sheet', label, reply, null, false);
         });
       });
 
@@ -1392,7 +1440,7 @@
           openBtn.className = 'btn'; openBtn.textContent = 'Open';
           openBtn.onclick = () => {
             document.querySelector('[data-tab="studio"]').click();
-            renderDocument('studio', entry.title, entry.subtitle, entry.content, entry.title);
+            renderDocument('studio', entry.title, entry.subtitle, entry.content, entry.title, false);
           };
 
           const delBtn = document.createElement('button');
@@ -1429,7 +1477,7 @@
         const notes = document.getElementById('study-notes').value.trim();
         if (!notes) return showToast("Please upload a file or paste notes first!");
         runAI("Create a structured STEM Study Path with ## headings and pure ASCII LaTeX ($...$).", "Build a study path from:\n\n" + notes, 'loader-study', reply => {
-          renderDocument('path', 'Personalized STEM Study Roadmap', 'Generated from Course Notes', reply);
+          renderDocument('path', 'Personalized STEM Study Roadmap', 'Generated from Course Notes', reply, null, false);
         });
       });
 
