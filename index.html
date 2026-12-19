@@ -273,6 +273,19 @@
     .latex-paper p { margin-bottom: 12px; text-align: justify; }
     .latex-paper .katex-display { margin: 18px 0; overflow-x: auto; text-align: center; }
 
+    /* Wikimedia Commons Attribution Card */
+    .commons-media-box {
+      margin-top: 22px; padding-top: 18px; border-top: 1px solid #e5e7eb;
+    }
+    .commons-media-box img {
+      max-width: 100%; max-height: 360px; width: auto; height: auto;
+      border-radius: 8px; display: block; margin: 0 auto 10px;
+    }
+    .commons-credit-text {
+      font-size: 0.9rem; color: #374151; text-align: center;
+    }
+    .commons-credit-text a { color: #1d4ed8; text-decoration: underline; }
+
     /* RK4 Physics Canvas */
     .rk4-canvas {
       width: 100%; height: 360px; background: #0b0f17; border: 1px solid var(--border);
@@ -491,9 +504,9 @@
             <i class="fa-solid fa-dumbbell"></i> Generate 5 Practice Problems
           </button>
           <label class="anim-toggle-pill">
-            <input type="checkbox" id="toggle-animation" checked>
+            <input type="checkbox" id="toggle-animation">
             <i class="fa-solid fa-film" style="color:var(--physics);"></i>
-            <span>Include Animation</span>
+            <span>Include Animation (OFF by default)</span>
           </label>
           <button type="button" class="btn btn-outline" id="btn-toggle-sim">
             <i class="fa-solid fa-eye"></i> Open / Hide Visual Lab
@@ -857,9 +870,9 @@
       let currentSubject = "Math";
       let hwMode = "step";
       const rawStore = {
-        studio: { title: "Sigma Atom Handout", subtitle: "", content: "" },
-        hw: { title: "Homework Solution", subtitle: "", content: "" },
-        path: { title: "Study Path", subtitle: "", content: "" }
+        studio: { title: "Sigma Atom Handout", subtitle: "", content: "", image: null },
+        hw: { title: "Homework Solution", subtitle: "", content: "", image: null },
+        path: { title: "Study Path", subtitle: "", content: "", image: null }
       };
 
       const presetsBySubject = {
@@ -886,9 +899,38 @@
         ]
       };
 
+      const NON_GRAPHING_KEYWORDS = [
+        "chemistry", "chemical", "stoichiometry", "titration", "molarity",
+        "mole", "covalent", "ionic", "bond", "molecule", "atom", "periodic",
+        "acid", "base", "ph", "reaction", "electron", "orbital", "isotope",
+        "balancing", "equation", "nomenclature", "empirical formula"
+      ];
+
+      function looksNonGraphingOrChemistry(subject, text) {
+        const combined = ((subject || "") + " " + (text || "")).toLowerCase();
+        if ((subject || "").toLowerCase() === "chemistry") return true;
+        return NON_GRAPHING_KEYWORDS.some(word => combined.includes(word));
+      }
+
       const topicSelect = document.getElementById('topic-presets');
       const studioInput = document.getElementById('studio-input');
       const animToggle = document.getElementById('toggle-animation');
+      if (animToggle) animToggle.checked = false;
+
+      if (animToggle) {
+        animToggle.addEventListener('change', () => {
+          if (!animToggle.checked) return;
+          const userText = studioInput.value.trim();
+          if (looksNonGraphingOrChemistry(currentSubject, userText)) {
+            const ok = window.confirm(
+              "This looks like a chemistry or non-graphing question and may not have a useful animation. Are you sure you want to turn animations ON?"
+            );
+            if (!ok) {
+              animToggle.checked = false;
+            }
+          }
+        });
+      }
 
       function populatePresets(clearInput) {
         const list = presetsBySubject[currentSubject] || [];
@@ -1175,7 +1217,15 @@
       document.getElementById('btn-close-sim').addEventListener('click', () => { simCard.style.display = 'none'; });
       document.getElementById('btn-toggle-sim').addEventListener('click', () => {
         if (simCard.style.display === 'none') {
-          if (animToggle && !animToggle.checked) animToggle.checked = true;
+          if (animToggle && !animToggle.checked) {
+            if (looksNonGraphingOrChemistry(currentSubject, studioInput.value.trim())) {
+              const ok = window.confirm(
+                "This looks like a chemistry or non-graphing question and may not have a useful animation. Open the visual lab anyway?"
+              );
+              if (!ok) return;
+            }
+            animToggle.checked = true;
+          }
           switchVisualEngine(simModeSelect.value, 'Interactive Visual Lab');
         } else {
           simCard.style.display = 'none';
@@ -1403,59 +1453,96 @@
       bindUniversalUpload('hw-dropzone', 'hw-file', 'hw-input', 'hw-file-label');
       bindUniversalUpload('study-dropzone', 'study-file', 'study-notes', 'study-file-label');
 
+      function normalizeLatexString(str) {
+        return String(str || '').replace(/\\\\(?=[a-zA-Z0-9{}\[\]()^_])/g, '\\');
+      }
+
+      function buildCommonsMediaHtml(imageObj) {
+        if (!imageObj || !imageObj.url || !imageObj.sourceUrl) return '';
+        const safeUrl = String(imageObj.url).replace(/"/g, '&quot;');
+        const safeSource = String(imageObj.sourceUrl).replace(/"/g, '&quot;');
+        const safeTitle = String(imageObj.title || 'Educational reference image').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const safeArtist = String(imageObj.artist || 'Wikimedia Commons contributor').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const safeLicense = String(imageObj.license || 'Open License').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+        return (
+          '<div class="commons-media-box">' +
+          '<img src="' + safeUrl + '" alt="' + safeTitle + '">' +
+          '<div class="commons-credit-text">' +
+          '<strong>Creator:</strong> ' + safeArtist + ' • ' +
+          '<strong>License:</strong> ' + safeLicense + ' • ' +
+          '<a href="' + safeSource + '" target="_blank" rel="noopener noreferrer">Source on Wikimedia Commons</a>' +
+          '</div>' +
+          '</div>'
+        );
+      }
+
       // RENDER LATEX DOCUMENT
-      function renderDocument(key, docTitle, subtitleText, rawText, originalQuery, allowSim) {
+      function renderDocument(key, docTitle, subtitleText, rawText, originalQuery, allowSim, imageObj) {
         if (allowSim && originalQuery) {
           maybeShowSimulation(originalQuery, rawText);
         }
 
-        rawText = rawText.replace(/\[DESMOS\][\s\S]*?\[\/DESMOS\]/gi, '').trim();
+        rawText = normalizeLatexString(rawText).replace(/\[DESMOS\][\s\S]*?\[\/DESMOS\]/gi, '').trim();
         const displayMatches = rawText.match(/\$\$/g);
         if (displayMatches && displayMatches.length % 2 !== 0) rawText += "\n$$";
 
-        rawStore[key] = { title: docTitle, subtitle: subtitleText, content: rawText };
+        rawStore[key] = { title: docTitle, subtitle: subtitleText, content: rawText, image: imageObj || null };
         const outputEl = document.getElementById('output-' + key);
         const toolbarEl = document.getElementById('toolbar-' + key);
 
-        let safeText = rawText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        const displayMathPlaceholders = [];
-        safeText = safeText.replace(/\$\$([\s\S]*?)\$\$|\\\[([\s\S]*?)\\\]/g, (match, p1, p2) => {
-          const tex = (p1 !== undefined ? p1 : p2).trim();
-          const token = "___DISPLAY_MATH_" + displayMathPlaceholders.length + "___";
-          let renderedHtml = "";
-          try {
-            renderedHtml = window.katex
-              ? '<div class="katex-display">' + katex.renderToString(tex, { displayMode: true, throwOnError: false }) + '</div>'
-              : '<div class="katex-display">$$' + tex + '$$</div>';
-          } catch (e) {
-            renderedHtml = '<div class="katex-display">$$' + tex + '$$</div>';
-          }
-          displayMathPlaceholders.push({ token, html: renderedHtml });
-          return "\n\n" + token + "\n\n";
+        // Protect math segments before running emphasis replacements so * inside math/text stays clean
+        const mathTokens = [];
+        let protectedText = rawText.replace(/\$\$([\s\S]*?)\$\$|\\\[([\s\S]*?)\\\]|\$([^$\n]+?)\$|\\\(([^)\n]+?)\\\)/g, (match, d1, d2, i1, i2) => {
+          const isDisplay = d1 !== undefined || d2 !== undefined;
+          const tex = (d1 !== undefined ? d1 : d2 !== undefined ? d2 : i1 !== undefined ? i1 : i2).trim();
+          const token = "___MATH_TOKEN_" + mathTokens.length + "___";
+          mathTokens.push({ token, tex, isDisplay });
+          return token;
         });
 
+        let safeText = protectedText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         let html = safeText
           .replace(/^### (.*$)/gim, '<h3>$1</h3>')
           .replace(/^## (.*$)/gim, '<h2>$1</h2>')
           .replace(/^# (.*$)/gim, '<h2>$1</h2>')
           .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-          .replace(/\*(.*?)\*/g, '<em>$1</em>');
+          .replace(/(?<!\*)\*([^*\n]+?)\*(?!\*)/g, '<em>$1</em>');
 
         let formattedBlocks = html.split(/\n\s*\n/).map(b => {
           b = b.trim();
           if (!b) return '';
-          if (b.startsWith('<h2>') || b.startsWith('<h3>') || b.startsWith('___DISPLAY_MATH_')) return b;
+          if (b.startsWith('<h2>') || b.startsWith('<h3>') || /^___MATH_TOKEN_\d+___$/.test(b)) return b;
           return '<p>' + b.replace(/\n/g, '<br>') + '</p>';
         }).join('');
 
-        displayMathPlaceholders.forEach(item => {
-          formattedBlocks = formattedBlocks.replace(item.token, item.html);
+        mathTokens.forEach(item => {
+          let rendered = "";
+          if (item.isDisplay) {
+            try {
+              rendered = window.katex
+                ? '<div class="katex-display">' + katex.renderToString(item.tex, { displayMode: true, throwOnError: false }) + '</div>'
+                : '<div class="katex-display">$$' + item.tex + '$$</div>';
+            } catch (e) {
+              rendered = '<div class="katex-display">$$' + item.tex + '$$</div>';
+            }
+          } else {
+            try {
+              rendered = window.katex
+                ? katex.renderToString(item.tex, { displayMode: false, throwOnError: false })
+                : '$' + item.tex + '$';
+            } catch (e) {
+              rendered = '$' + item.tex + '$';
+            }
+          }
+          formattedBlocks = formattedBlocks.split(item.token).join(rendered);
         });
 
         outputEl.innerHTML =
           '<h1 class="doc-title">' + docTitle + '</h1>' +
           '<div class="doc-meta">' + subtitleText + '</div>' +
-          formattedBlocks;
+          formattedBlocks +
+          buildCommonsMediaHtml(imageObj);
 
         toolbarEl.style.display = 'flex';
         outputEl.style.display = 'block';
@@ -1468,8 +1555,8 @@
         }
       }
 
-      // AI ENGINE (Connects GitHub Pages to Google Apps Script doPost + Gemini)
-      async function runAI(systemPrompt, userPrompt, loaderId, onSuccess) {
+      // AI ENGINE (Connects GitHub Pages to Google Apps Script doPost + Gemini + Free Wikimedia Commons Image)
+      async function runAI(systemPrompt, userPrompt, loaderId, onSuccess, includeImage) {
         const loader = document.getElementById(loaderId);
         loader.style.display = 'flex';
 
@@ -1479,12 +1566,16 @@
               method: "POST",
               redirect: "follow",
               headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify({ systemPrompt, userPrompt })
+              body: JSON.stringify({
+                systemPrompt,
+                userPrompt,
+                includeImage: Boolean(includeImage)
+              })
             });
             const data = await res.json();
             loader.style.display = 'none';
             if (data && data.success && data.data) {
-              onSuccess(data.data);
+              onSuccess(data.data, data.image || null);
               return;
             }
             showToast(data && data.error ? data.error : "AI tutor is temporarily busy—please try again in a few seconds.");
@@ -1499,7 +1590,7 @@
             .withSuccessHandler(async res => {
               if (res && res.success) {
                 loader.style.display = 'none';
-                onSuccess(res.data);
+                onSuccess(res.data, res.image || null);
               } else {
                 await fallbackBrowserAI(systemPrompt, userPrompt, loader, onSuccess);
               }
@@ -1527,7 +1618,7 @@
           if (res.ok) {
             const text = await res.text();
             loader.style.display = 'none';
-            onSuccess(text);
+            onSuccess(text, null);
             return;
           }
         } catch (e) {}
@@ -1543,7 +1634,17 @@
         const topic = studioInput.value.trim();
         if (!topic) return showToast("Please enter a Math, Physics, or Chemistry topic first.");
 
-        const wantsAnimation = !!(animToggle && animToggle.checked);
+        let wantsAnimation = !!(animToggle && animToggle.checked);
+        if (wantsAnimation && looksNonGraphingOrChemistry(currentSubject, topic)) {
+          const ok = window.confirm(
+            "This looks like a chemistry or non-graphing question and may not have a useful animation. Continue with animations ON?"
+          );
+          if (!ok) {
+            wantsAnimation = false;
+            if (animToggle) animToggle.checked = false;
+          }
+        }
+
         if (wantsAnimation) {
           matchPresetSimulation(topic);
         } else {
@@ -1570,10 +1671,12 @@
           ? 'Teach a clear, thorough lesson & derivation on "' + topic + '" in ' + currentSubject + '. Include ## Concept & Intuition, ## Governing Equations, ## Worked Examples, and ## Key Takeaways.'
           : 'Create 5 practice problems on "' + topic + '" in ' + currentSubject + ', followed by ## Complete Step-by-Step Answer Key.';
 
-        runAI(sysPrompt, userPrompt, 'loader-studio', reply => {
+        const shouldFetchCommonsImage = currentSubject === 'Chemistry' || looksNonGraphingOrChemistry(currentSubject, topic);
+
+        runAI(sysPrompt, userPrompt, 'loader-studio', (reply, imageObj) => {
           const title = (type === 'lesson' ? currentSubject + ' Lesson: ' : currentSubject + ' Practice: ') + topic.slice(0, 48);
-          renderDocument('studio', title, currentSubject + ' Studio', reply, topic, wantsAnimation);
-        });
+          renderDocument('studio', title, currentSubject + ' Studio', reply, topic, wantsAnimation, imageObj);
+        }, shouldFetchCommonsImage);
       }
       document.getElementById('btn-lesson').addEventListener('click', () => handleAcademy('lesson'));
       document.getElementById('btn-practice').addEventListener('click', () => handleAcademy('practice'));
@@ -1590,10 +1693,12 @@
           ? "You are an expert Math, Physics, and Chemistry professor writing a complete LaTeX solution sheet. Use pure ASCII LaTeX ($...$ and $$...$$, \\ce{...} for chemistry—NEVER Unicode subscripts). Box key results with \\boxed{...}."
           : "You are a fast STEM answer engine. Provide ONLY the final equations/answers formatted cleanly in LaTeX ($...$ and $$...$$ with \\boxed{...}).");
 
-        runAI(sysPrompt, "Solve this STEM homework problem:\n\n" + problem, 'loader-hw', reply => {
+        const fetchChemVisual = looksNonGraphingOrChemistry("", problem);
+
+        runAI(sysPrompt, "Solve this STEM homework problem:\n\n" + problem, 'loader-hw', (reply, imageObj) => {
           const label = hwMode === 'step' ? 'Step-by-Step Derivation & Solution' : 'Quick Answer Check';
-          renderDocument('hw', 'Sigma Atom Homework Solution Sheet', label, reply, null, false);
-        });
+          renderDocument('hw', 'Sigma Atom Homework Solution Sheet', label, reply, null, false, imageObj);
+        }, fetchChemVisual);
       });
 
       // PDF, .TEX & BINDER
@@ -1604,7 +1709,7 @@
           margin: [0.65, 0.65, 0.65, 0.65],
           filename: filename.replace(/[^a-z0-9]/gi, '_').toLowerCase() + '.pdf',
           image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, backgroundColor: '#ffffff' },
+          html2canvas: { scale: 2, backgroundColor: '#ffffff', useCORS: true },
           jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
         }).from(el).save();
       }
@@ -1649,7 +1754,7 @@
           openBtn.className = 'btn'; openBtn.textContent = 'Open';
           openBtn.onclick = () => {
             document.querySelector('[data-tab="studio"]').click();
-            renderDocument('studio', entry.title, entry.subtitle, entry.content, entry.title, false);
+            renderDocument('studio', entry.title, entry.subtitle, entry.content, entry.title, false, entry.image || null);
           };
 
           const delBtn = document.createElement('button');
@@ -1685,9 +1790,9 @@
       document.getElementById('btn-gen-path').addEventListener('click', () => {
         const notes = document.getElementById('study-notes').value.trim();
         if (!notes) return showToast("Please upload a file or paste notes first.");
-        runAI("Create a structured STEM Study Path with ## headings and pure ASCII LaTeX ($...$).", "Build a study path from:\n\n" + notes, 'loader-study', reply => {
-          renderDocument('path', 'Personalized STEM Study Roadmap', 'Generated from Course Notes', reply, null, false);
-        });
+        runAI("Create a structured STEM Study Path with ## headings and pure ASCII LaTeX ($...$).", "Build a study path from:\n\n" + notes, 'loader-study', (reply, imageObj) => {
+          renderDocument('path', 'Personalized STEM Study Roadmap', 'Generated from Course Notes', reply, null, false, imageObj);
+        }, false);
       });
 
       document.getElementById('btn-gen-quiz').addEventListener('click', () => {
@@ -1724,7 +1829,7 @@
               box.appendChild(qDiv);
             });
           } catch (e) { box.innerHTML = '<p style="color:#dc2626;">Click Generate Interactive Quiz once more.</p>'; }
-        });
+        }, false);
       });
 
       document.getElementById('btn-gen-cards').addEventListener('click', () => {
@@ -1752,7 +1857,7 @@
               grid.appendChild(el);
             });
           } catch (e) { box.innerHTML = '<p style="color:#dc2626;">Click Generate Flip Flashcards once more.</p>'; }
-        });
+        }, false);
       });
 
       // VIDEO HUB SEARCH
