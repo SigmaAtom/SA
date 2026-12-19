@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sigma Atom | Math, Physics & Chemistry Studio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -18,161 +18,198 @@
 
   <style>
     :root {
-      --bg-dark: #0f172a;
-      --bg-card: #1e293b;
-      --bg-sidebar: #0b1120;
-      --bg-input: #0f172a;
-      --primary: #6366f1;
-      --primary-hover: #4f46e5;
-      --accent: #10b981;
-      --physics: #06b6d4;
-      --chem: #a855f7;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --label-color: #cbd5e1;
-      --border: #334155;
-      --shadow: rgba(0,0,0,0.25);
-    }
-
-    body.light-mode {
-      --bg-dark: #f1f5f9;
+      --bg-dark: #f7f6f2;
       --bg-card: #ffffff;
-      --bg-sidebar: #e2e8f0;
-      --bg-input: #f8fafc;
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --accent: #059669;
-      --physics: #0284c7;
-      --chem: #9333ea;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --label-color: #334155;
-      --border: #cbd5e1;
-      --shadow: rgba(15, 23, 42, 0.08);
+      --bg-sidebar: #fcfbf9;
+      --bg-input: #faf9f6;
+      --primary: #16a34a;
+      --primary-hover: #15803d;
+      --accent: #15803d;
+      --physics: #0f766e;
+      --chem: #4338ca;
+      --text-main: #18181b;
+      --text-muted: #52525b;
+      --label-color: #27272a;
+      --border: #e5e3dd;
+      --shadow: rgba(24, 24, 27, 0.04);
+      --hover-shadow: rgba(24, 24, 27, 0.10);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-    body { background-color: var(--bg-dark); color: var(--text-main); display: flex; min-height: 100vh; transition: background-color 0.25s, color 0.25s; }
+    body.dark-mode {
+      --bg-dark: #111214;
+      --bg-card: #181a1f;
+      --bg-sidebar: #14161a;
+      --bg-input: #111317;
+      --primary: #22c55e;
+      --primary-hover: #16a34a;
+      --accent: #22c55e;
+      --physics: #2dd4bf;
+      --chem: #a5b4fc;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --label-color: #d4d4d8;
+      --border: #272a32;
+      --shadow: rgba(0, 0, 0, 0.25);
+      --hover-shadow: rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background-color: var(--bg-dark); color: var(--text-main); display: flex; min-height: 100vh; transition: background-color 0.2s ease, color 0.2s ease; }
 
     /* Sidebar */
     .sidebar {
-      width: 265px; background-color: var(--bg-sidebar); border-right: 1px solid var(--border);
+      width: 256px; background-color: var(--bg-sidebar); border-right: 1px solid var(--border);
       padding: 22px 14px; display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 100;
-      overflow-y: auto; transition: background-color 0.25s, border-color 0.25s;
+      overflow-y: auto; transition: background-color 0.2s ease, border-color 0.2s ease;
     }
-    .logo { display: flex; align-items: center; gap: 12px; font-size: 1.45rem; font-weight: 700; color: var(--text-main); margin-bottom: 24px; padding-left: 8px; }
-    .logo i { color: var(--primary); font-size: 1.7rem; }
+    .logo { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 700; color: var(--text-main); margin-bottom: 24px; padding-left: 8px; letter-spacing: -0.02em; }
+    .logo i { color: var(--primary); font-size: 1.35rem; }
     .nav-item {
-      display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px;
-      color: var(--text-muted); cursor: pointer; transition: all 0.2s; font-weight: 500; margin-bottom: 6px;
-      user-select: none; font-size: 0.93rem;
+      position: relative; display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 999px;
+      color: var(--text-muted); cursor: pointer; transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      font-weight: 500; margin-bottom: 4px; user-select: none; font-size: 0.9rem;
     }
-    .nav-item:hover, .nav-item.active { background-color: var(--primary); color: #fff; }
-    .nav-item i { width: 20px; text-align: center; }
+    .nav-item:hover {
+      background-color: var(--bg-input); color: var(--text-main);
+      transform: translateY(-1px) scale(1.01); box-shadow: 0 4px 12px var(--shadow);
+    }
+    .nav-item.active { background-color: var(--text-main); color: var(--bg-card); font-weight: 600; }
+    .nav-item .nav-badge {
+      margin-left: auto; font-size: 0.72rem; opacity: 0; transform: scale(0.85);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .nav-item:hover .nav-badge, .nav-item.active .nav-badge { opacity: 0.75; transform: scale(1); }
+    .nav-item i { width: 18px; text-align: center; }
 
-    .sidebar-footer { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+    .sidebar-footer { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 12px; }
     .theme-btn {
-      width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--bg-card); color: var(--text-main); cursor: pointer; font-weight: 600;
-      font-size: 0.86rem; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s;
+      width: 100%; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text-main); cursor: pointer; font-weight: 500;
+      font-size: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .theme-btn:hover { border-color: var(--primary); }
+    .theme-btn:hover { border-color: var(--text-muted); transform: translateY(-1px); box-shadow: 0 4px 10px var(--shadow); }
 
     .badge-free {
-      background: rgba(16, 185, 129, 0.14); border: 1px solid var(--accent);
-      color: var(--accent); padding: 11px; border-radius: 10px; font-size: 0.78rem; text-align: center;
+      background: var(--bg-input); border: 1px solid var(--border);
+      color: var(--text-muted); padding: 10px; border-radius: 12px; font-size: 0.76rem; text-align: center;
     }
 
     /* Main Content */
-    .main-content { margin-left: 265px; flex: 1; padding: 32px 44px; max-width: 1300px; display: flex; flex-direction: column; min-height: 100vh; }
+    .main-content { margin-left: 256px; flex: 1; padding: 36px 48px; max-width: 1180px; display: flex; flex-direction: column; min-height: 100vh; }
     .section { display: none; flex: 1; }
     .section.active { display: block; }
 
-    h1 { font-size: 1.95rem; margin-bottom: 8px; }
-    .subtitle { color: var(--text-muted); margin-bottom: 24px; font-size: 0.98rem; }
+    .hero-header { text-align: center; max-width: 720px; margin: 8px auto 32px; }
+    h1 { font-size: 2.35rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 10px; }
+    h1 em.serif-accent { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 600; }
+    .subtitle { color: var(--text-muted); margin-bottom: 0; font-size: 1rem; line-height: 1.55; }
 
     /* Cards & Controls */
     .card {
-      background-color: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 24px; margin-bottom: 24px; box-shadow: 0 4px 20px var(--shadow);
-      transition: background-color 0.25s, border-color 0.25s;
+      position: relative; background-color: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 26px; margin-bottom: 24px; box-shadow: 0 2px 12px var(--shadow);
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
 
-    label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 7px; color: var(--label-color); }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 7px; color: var(--label-color); }
     select, input[type="text"], textarea {
       width: 100%; background-color: var(--bg-input); border: 1px solid var(--border);
-      color: var(--text-main); padding: 11px 14px; border-radius: 8px; font-size: 0.94rem; margin-bottom: 14px; outline: none;
+      color: var(--text-main); padding: 11px 14px; border-radius: 10px; font-size: 0.94rem; margin-bottom: 14px; outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
     textarea { min-height: 135px; resize: vertical; line-height: 1.5; }
-    select:focus, input:focus, textarea:focus { border-color: var(--primary); }
+    select:focus, input:focus, textarea:focus { border-color: var(--text-muted); box-shadow: 0 0 0 3px var(--shadow); }
 
     .anim-toggle-pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px;
-      border-radius: 8px; border: 1px solid var(--border); background: var(--bg-input);
-      color: var(--text-main); font-size: 0.88rem; font-weight: 600; cursor: pointer; user-select: none;
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--bg-input);
+      color: var(--text-main); font-size: 0.88rem; font-weight: 500; cursor: pointer; user-select: none;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .anim-toggle-pill input { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+    .anim-toggle-pill:hover { transform: translateY(-2px) scale(1.015); border-color: var(--text-muted); box-shadow: 0 6px 14px var(--hover-shadow); }
+    .anim-toggle-pill input { accent-color: var(--primary); width: 15px; height: 15px; cursor: pointer; }
 
-    /* Subject Mode Pills */
+    /* Subject Mode Pills with Hover Lift + Corner Indicator */
     .subject-pills { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
     .sub-pill {
-      flex: 1; min-width: 130px; padding: 12px 16px; border-radius: 10px; border: 2px solid var(--border);
+      position: relative; flex: 1; min-width: 130px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border);
       background: var(--bg-input); color: var(--text-muted); cursor: pointer; text-align: center;
-      font-weight: 700; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 600; font-size: 0.92rem;
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
     }
-    .sub-pill.active[data-sub="Math"] { border-color: var(--primary); background: rgba(99, 102, 241, 0.16); color: var(--text-main); }
-    .sub-pill.active[data-sub="Physics"] { border-color: var(--physics); background: rgba(6, 182, 212, 0.16); color: var(--text-main); }
-    .sub-pill.active[data-sub="Chemistry"] { border-color: var(--chem); background: rgba(168, 85, 247, 0.16); color: var(--text-main); }
+    .sub-pill:hover {
+      transform: translateY(-3px) scale(1.015);
+      border-color: var(--text-muted);
+      color: var(--text-main);
+      box-shadow: 0 8px 18px var(--hover-shadow);
+    }
+    .sub-pill::after {
+      content: "•••"; position: absolute; top: 6px; right: 9px; font-size: 0.65rem; letter-spacing: 0.05em;
+      color: var(--text-muted); opacity: 0; transform: translateY(2px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .sub-pill:hover::after, .sub-pill.active::after { opacity: 0.7; transform: translateY(0); }
+    .sub-pill.active { border-color: var(--text-main); background: var(--bg-card); color: var(--text-main); box-shadow: 0 4px 12px var(--shadow); }
+    .sub-pill.active[data-sub="Math"] { border-bottom: 3px solid var(--primary); }
+    .sub-pill.active[data-sub="Physics"] { border-bottom: 3px solid var(--physics); }
+    .sub-pill.active[data-sub="Chemistry"] { border-bottom: 3px solid var(--chem); }
 
     /* Mode Switcher */
     .toggle-group { display: flex; gap: 12px; margin-bottom: 18px; }
     .toggle-btn {
-      flex: 1; padding: 14px; border-radius: 10px; border: 2px solid var(--border);
+      position: relative; flex: 1; padding: 14px; border-radius: 12px; border: 1px solid var(--border);
       background: var(--bg-input); color: var(--text-muted); cursor: pointer; text-align: center; font-weight: 600;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
     }
-    .toggle-btn.selected { border-color: var(--primary); background: rgba(99, 102, 241, 0.15); color: var(--text-main); }
+    .toggle-btn:hover { transform: translateY(-2px) scale(1.01); border-color: var(--text-muted); color: var(--text-main); box-shadow: 0 6px 14px var(--hover-shadow); }
+    .toggle-btn.selected { border-color: var(--primary); background: var(--bg-card); color: var(--text-main); box-shadow: 0 4px 12px var(--shadow); }
 
+    /* Buttons with Tactile Hover Lift */
     .btn {
-      background-color: var(--primary); color: #fff; border: none; padding: 11px 20px;
-      border-radius: 8px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
-      transition: 0.2s; font-size: 0.92rem; text-decoration: none;
+      background-color: var(--primary); color: #ffffff; border: 1px solid transparent; padding: 10px 18px;
+      border-radius: 999px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      font-size: 0.9rem; text-decoration: none;
     }
-    .btn:hover { background-color: var(--primary-hover); }
-    .btn-accent { background-color: var(--accent); color: #fff; }
-    .btn-accent:hover { opacity: 0.92; }
-    .btn-physics { background-color: var(--physics); color: #083344; }
-    .btn-physics:hover { opacity: 0.9; }
-    .btn-pdf { background-color: #e11d48; color: #fff; }
-    .btn-pdf:hover { background-color: #be123c; }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
-    .btn-outline:hover { border-color: var(--primary); background: rgba(99, 102, 241, 0.1); }
+    .btn:hover { background-color: var(--primary-hover); transform: translateY(-2px) scale(1.015); box-shadow: 0 6px 16px var(--hover-shadow); }
+    .btn:active { transform: translateY(0) scale(0.99); }
+    .btn-accent { background-color: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); }
+    .btn-accent:hover { background-color: var(--bg-input); border-color: var(--text-muted); }
+    .btn-physics { background-color: var(--physics); color: #ffffff; }
+    .btn-physics:hover { opacity: 0.94; }
+    .btn-pdf { background-color: #dc2626; color: #ffffff; }
+    .btn-pdf:hover { background-color: #b91c1c; }
+    .btn-outline { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); }
+    .btn-outline:hover { border-color: var(--text-muted); background: var(--bg-input); }
 
     /* Symbol Toolbar */
     .symbol-bar {
       display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; background: var(--bg-input);
-      padding: 8px; border-radius: 8px; border: 1px solid var(--border);
+      padding: 8px; border-radius: 10px; border: 1px solid var(--border);
     }
     .sym-btn {
       background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);
-      padding: 5px 10px; border-radius: 6px; cursor: pointer; font-family: 'JetBrains Mono', monospace;
-      font-size: 0.84rem; transition: 0.15s;
+      padding: 5px 10px; border-radius: 8px; cursor: pointer; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem; transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
-    .sym-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .sym-btn:hover { transform: translateY(-2px); border-color: var(--text-muted); box-shadow: 0 4px 10px var(--shadow); }
 
     /* Output Action Bar */
     .output-toolbar {
       display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
       background: var(--bg-card); border: 1px solid var(--border); padding: 12px 18px;
-      border-radius: 12px 12px 0 0; margin-top: 22px; border-bottom: none;
+      border-radius: 14px 14px 0 0; margin-top: 22px; border-bottom: none;
     }
 
     /* TEXTBOOK PAPER PREVIEW */
     .latex-paper {
-      background-color: #ffffff; color: #111827; border: 1px solid #cbd5e1;
-      border-radius: 0 0 12px 12px; padding: 40px 48px; line-height: 1.75; font-size: 1.08rem;
-      display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      background-color: #ffffff; color: #111827; border: 1px solid #e5e3dd;
+      border-radius: 0 0 14px 14px; padding: 40px 48px; line-height: 1.75; font-size: 1.08rem;
+      display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.06);
       font-family: 'Crimson Pro', Georgia, 'Times New Roman', serif;
     }
     .latex-paper * { font-family: 'Crimson Pro', Georgia, 'Times New Roman', serif; }
@@ -189,59 +226,71 @@
 
     /* RK4 Physics Canvas */
     .rk4-canvas {
-      width: 100%; height: 360px; background: #090d16; border: 1px solid var(--border);
-      border-radius: 10px; display: block; margin-bottom: 14px;
+      width: 100%; height: 360px; background: #0b0f17; border: 1px solid var(--border);
+      border-radius: 12px; display: block; margin-bottom: 14px;
     }
 
     /* Flashcards & Quiz */
     .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 16px; }
     .flashcard {
-      background: var(--bg-input); border: 2px solid var(--border); border-radius: 12px;
-      padding: 22px; min-height: 160px; cursor: pointer; transition: 0.25s;
+      position: relative; background: var(--bg-input); border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px; min-height: 160px; cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
       display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
     }
-    .flashcard:hover { border-color: var(--primary); transform: translateY(-2px); }
-    .flashcard.flipped { background: rgba(99, 102, 241, 0.18); border-color: var(--primary); }
+    .flashcard:hover { border-color: var(--text-muted); transform: translateY(-3px) scale(1.015); box-shadow: 0 8px 18px var(--hover-shadow); }
+    .flashcard::after {
+      content: "↻"; position: absolute; top: 10px; right: 12px; font-size: 0.85rem; color: var(--text-muted);
+      opacity: 0; transition: opacity 0.16s ease;
+    }
+    .flashcard:hover::after { opacity: 0.8; }
+    .flashcard.flipped { background: var(--bg-card); border-color: var(--primary); }
 
-    .quiz-question { background: var(--bg-input); border: 1px solid var(--border); padding: 18px; border-radius: 10px; margin-bottom: 16px; }
+    .quiz-question { background: var(--bg-input); border: 1px solid var(--border); padding: 18px; border-radius: 12px; margin-bottom: 16px; }
     .quiz-option {
       display: block; background: var(--bg-card); border: 1px solid var(--border);
-      padding: 10px 14px; border-radius: 8px; margin-top: 8px; cursor: pointer; transition: 0.2s;
+      padding: 10px 14px; border-radius: 10px; margin-top: 8px; cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .quiz-option:hover { border-color: var(--primary); }
-    .quiz-option.correct { background: rgba(16, 185, 129, 0.25); border-color: var(--accent); }
-    .quiz-option.wrong { background: rgba(239, 68, 68, 0.25); border-color: #ef4444; }
+    .quiz-option:hover { border-color: var(--text-muted); transform: translateX(2px); }
+    .quiz-option.correct { background: rgba(22, 163, 74, 0.14); border-color: var(--primary); }
+    .quiz-option.wrong { background: rgba(220, 38, 38, 0.12); border-color: #dc2626; }
 
     /* Video & Binder */
     .video-box {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
-      background: linear-gradient(135deg, #1e1b4b, #312e81); color: #fff;
-      border: 1px solid #4338ca; padding: 18px; border-radius: 12px; margin-top: 18px;
+      background: var(--bg-input); color: var(--text-main);
+      border: 1px solid var(--border); padding: 18px 20px; border-radius: 14px; margin-top: 18px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
+    .video-box:hover { transform: translateY(-2px); box-shadow: 0 6px 14px var(--shadow); }
     .binder-item {
-      background: var(--bg-input); border: 1px solid var(--border); padding: 16px; border-radius: 10px;
+      position: relative; background: var(--bg-input); border: 1px solid var(--border); padding: 16px 18px; border-radius: 12px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
+    .binder-item:hover { transform: translateY(-2px) scale(1.008); border-color: var(--text-muted); box-shadow: 0 6px 16px var(--hover-shadow); }
 
     /* Loader & Dropzone */
-    .loader { display: none; align-items: center; gap: 12px; color: var(--primary); font-weight: 600; margin: 18px 0; }
+    .loader { display: none; align-items: center; gap: 12px; color: var(--text-muted); font-weight: 500; margin: 18px 0; }
     .spinner {
-      width: 22px; height: 22px; border: 3px solid rgba(99, 102, 241, 0.3);
+      width: 20px; height: 20px; border: 2px solid var(--border);
       border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .file-drop {
-      border: 2px dashed var(--border); border-radius: 10px; padding: 14px; text-align: center;
-      cursor: pointer; transition: 0.2s; margin-bottom: 12px; background: var(--bg-input); font-size: 0.9rem;
+      border: 1px dashed var(--text-muted); border-radius: 12px; padding: 15px; text-align: center;
+      cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+      margin-bottom: 12px; background: var(--bg-input); font-size: 0.9rem; color: var(--text-muted);
     }
-    .file-drop:hover { border-color: var(--primary); }
+    .file-drop:hover { border-color: var(--text-main); transform: translateY(-1px); }
 
     /* Status Toast */
     .status-toast {
       position: fixed; bottom: 20px; right: 20px; background: var(--bg-card); color: var(--text-main);
-      border: 1px solid var(--primary); padding: 12px 18px; border-radius: 10px;
-      box-shadow: 0 8px 24px var(--shadow); z-index: 1000; display: none; font-size: 0.9rem; font-weight: 600;
+      border: 1px solid var(--border); padding: 12px 18px; border-radius: 12px;
+      box-shadow: 0 8px 24px var(--hover-shadow); z-index: 1000; display: none; font-size: 0.9rem; font-weight: 500;
     }
 
     /* Footer & Modal */
@@ -250,22 +299,27 @@
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
       color: var(--text-muted); font-size: 0.85rem;
     }
-    footer a { color: var(--primary); text-decoration: none; cursor: pointer; margin-left: 14px; }
+    footer a { color: var(--text-main); text-decoration: none; cursor: pointer; margin-left: 14px; }
     footer a:hover { text-decoration: underline; }
 
     .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 999;
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 999;
       justify-content: center; align-items: center; padding: 20px;
     }
     .modal-box {
-      background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 14px;
+      background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 16px;
       max-width: 650px; width: 100%; padding: 28px; max-height: 85vh; overflow-y: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
 
     @media (max-width: 850px) {
       .sidebar { width: 70px; padding: 16px 8px; }
-      .sidebar span, .badge-free { display: none; }
+      .sidebar span, .nav-badge, .badge-free { display: none; }
       .main-content { margin-left: 70px; padding: 20px; }
+      h1 { font-size: 1.8rem; }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .latex-paper { padding: 24px 18px; }
     }
@@ -282,36 +336,42 @@
     <div class="nav-item active" data-tab="studio">
       <i class="fa-solid fa-graduation-cap"></i>
       <span>STEM Academy Studio</span>
+      <span class="nav-badge">•••</span>
     </div>
     <div class="nav-item" data-tab="homework">
       <i class="fa-solid fa-camera-retro"></i>
       <span>Homework Solver</span>
+      <span class="nav-badge">•••</span>
     </div>
     <div class="nav-item" data-tab="graph">
       <i class="fa-solid fa-chart-line"></i>
       <span>Graphing Calculator</span>
+      <span class="nav-badge">•••</span>
     </div>
     <div class="nav-item" data-tab="studypath">
       <i class="fa-solid fa-route"></i>
       <span>Study Path, Quiz & Cards</span>
+      <span class="nav-badge">•••</span>
     </div>
     <div class="nav-item" data-tab="binder">
       <i class="fa-solid fa-folder-open"></i>
       <span>My Saved Binder</span>
+      <span class="nav-badge">•••</span>
     </div>
     <div class="nav-item" data-tab="videos">
       <i class="fa-brands fa-youtube"></i>
       <span>@Mathtutor1 Hub</span>
+      <span class="nav-badge">•••</span>
     </div>
 
     <div class="sidebar-footer">
       <button type="button" class="theme-btn" id="btn-theme-toggle">
-        <i class="fa-solid fa-sun" id="theme-icon"></i>
-        <span id="theme-label">Light Mode</span>
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
+        <span id="theme-label">Dark Mode</span>
       </button>
       <div class="badge-free">
-        <i class="fa-solid fa-check-circle"></i> Math • Physics • Chemistry<br>
-        <span style="font-size:0.7rem; opacity:0.85;">RK4 Chaos Engine + Desmos</span>
+        Math • Physics • Chemistry<br>
+        <span style="font-size:0.7rem; opacity:0.85;">Interactive Labs & Desmos</span>
       </div>
     </div>
   </div>
@@ -321,11 +381,13 @@
 
     <!-- TAB 1: STEM ACADEMY STUDIO -->
     <div id="sec-studio" class="section active">
-      <h1>Sigma Atom STEM Academy Studio</h1>
-      <p class="subtitle">Pick Math, Physics, or Chemistry, describe what you want, and toggle animations on or off as needed.</p>
+      <div class="hero-header">
+        <h1>Your interactive lab for <em class="serif-accent">STEM</em></h1>
+        <p class="subtitle">Pick Math, Physics, or Chemistry, describe what you want to explore, and toggle animations on whenever a visual helps.</p>
+      </div>
 
       <div class="card">
-        <label>1. Choose Subject:</label>
+        <label>1. Choose Subject</label>
         <div class="subject-pills">
           <div class="sub-pill active" data-sub="Math"><i class="fa-solid fa-square-root-variable"></i> Math</div>
           <div class="sub-pill" data-sub="Physics"><i class="fa-solid fa-rocket"></i> Physics</div>
@@ -338,7 +400,7 @@
         <label>2. What Do You Want to Learn, Solve, or Simulate?</label>
         <textarea id="studio-input" rows="5" placeholder="Describe any Math, Physics, or Chemistry topic, question, or simulation (e.g., 'Derivative tangent line animation', 'Double pendulum', 'Stoichiometry limiting reactant')..."></textarea>
 
-        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
           <button type="button" class="btn" id="btn-lesson">
             <i class="fa-solid fa-chalkboard-user"></i> Teach Lesson
           </button>
@@ -357,28 +419,28 @@
 
         <div class="video-box" id="lesson-video-box" style="display:none;">
           <div>
-            <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:1px; color:#a5b4fc; font-weight:700;">Recommended Video Lesson</div>
-            <h3 id="video-topic-title" style="margin:4px 0;">Watch @Mathtutor1</h3>
+            <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); font-weight:600;">Recommended Video Lesson</div>
+            <h3 id="video-topic-title" style="margin:4px 0; font-size:1rem;">Watch @Mathtutor1</h3>
           </div>
-          <a id="yt-direct-link" href="https://www.youtube.com/@Mathtutor1" target="_blank" class="btn" style="background:#ef4444;">
+          <a id="yt-direct-link" href="https://www.youtube.com/@Mathtutor1" target="_blank" class="btn" style="background:#dc2626;">
             <i class="fa-brands fa-youtube"></i> Watch Video
           </a>
         </div>
 
         <div class="loader" id="loader-studio">
           <div class="spinner"></div>
-          <span>Building lesson & typesetting complete LaTeX handout...</span>
+          <span>Building lesson and typesetting handout...</span>
         </div>
 
         <!-- CORRELATED VISUAL SIMULATION CARD -->
-        <div id="correlated-sim-card" style="display:none; margin-top:22px; background:var(--bg-input); border:2px solid var(--physics); border-radius:12px; padding:18px;">
+        <div id="correlated-sim-card" style="display:none; margin-top:22px; background:var(--bg-input); border:1px solid var(--border); border-radius:14px; padding:18px;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
             <div>
-              <span style="background:var(--physics); color:#083344; padding:2px 8px; border-radius:4px; font-size:0.74rem; font-weight:700;">CORRELATED VISUAL SIMULATION</span>
-              <h3 id="sim-matched-title" style="margin-top:6px; color:var(--text-main);">Interactive Model</h3>
+              <span style="background:var(--bg-card); border:1px solid var(--border); color:var(--physics); padding:3px 9px; border-radius:999px; font-size:0.72rem; font-weight:600;">VISUAL SIMULATION</span>
+              <h3 id="sim-matched-title" style="margin-top:8px; color:var(--text-main); font-size:1.1rem;">Interactive Model</h3>
             </div>
             <div style="display:flex; gap:8px; align-items:center;">
-              <select id="sim-engine-mode" style="width:auto; margin-bottom:0; padding:7px 10px; font-size:0.85rem;">
+              <select id="sim-engine-mode" style="width:auto; margin-bottom:0; padding:7px 12px; font-size:0.85rem;">
                 <option value="rk4-pendulum">RK4 Multi-Pendulum (1–4 Links)</option>
                 <option value="rk4-orbit">RK4 3-Body Orbit</option>
                 <option value="desmos">Editable Desmos Animation</option>
@@ -412,7 +474,7 @@
 
           <!-- DESMOS WRAPPER -->
           <div id="desmos-wrapper" style="display:none;">
-            <div id="desmos-studio-calc" style="width: 100%; height: 420px; border-radius: 10px; overflow: hidden;"></div>
+            <div id="desmos-studio-calc" style="width: 100%; height: 420px; border-radius: 12px; overflow: hidden;"></div>
           </div>
         </div>
 
@@ -431,25 +493,27 @@
 
     <!-- TAB 2: DEDICATED HOMEWORK SOLVER -->
     <div id="sec-homework" class="section">
-      <h1>Smart STEM Homework Solver</h1>
-      <p class="subtitle">Upload a photo/screenshot of your Math, Physics, or Chemistry homework, PDF, Word doc, or type any problem.</p>
+      <div class="hero-header">
+        <h1>Smart <em class="serif-accent">homework</em> solver</h1>
+        <p class="subtitle">Upload a photo or screenshot of your Math, Physics, or Chemistry work, attach a PDF or Word doc, or type a problem directly.</p>
+      </div>
 
       <div class="card">
-        <label>1. Choose Your Learning Mode:</label>
+        <label>1. Choose Learning Mode</label>
         <div class="toggle-group">
           <div class="toggle-btn selected" id="mode-step">
             <i class="fa-solid fa-shoe-prints"></i> Step-by-Step Tutor Mode<br>
-            <span style="font-size:0.78rem; font-weight:400;">Explains every rule so you actually learn it</span>
+            <span style="font-size:0.78rem; font-weight:400;">Walks through each step clearly</span>
           </div>
           <div class="toggle-btn" id="mode-simple">
             <i class="fa-solid fa-bolt"></i> Simple Answer Mode<br>
-            <span style="font-size:0.78rem; font-weight:400;">Fast, direct final answer to check your work</span>
+            <span style="font-size:0.78rem; font-weight:400;">Direct final result for checking work</span>
           </div>
         </div>
 
-        <label>2. Upload Homework (Image, PDF, Word .docx, or .txt) OR Type Below:</label>
+        <label>2. Upload Homework (Image, PDF, Word .docx, or .txt) OR Type Below</label>
         <div class="file-drop" id="hw-dropzone">
-          <i class="fa-solid fa-cloud-arrow-up" style="color:var(--primary);"></i>
+          <i class="fa-solid fa-cloud-arrow-up"></i>
           <span id="hw-file-label"> Click to upload Image (.png, .jpg), PDF (.pdf), Word (.docx), or Text (.txt)</span>
           <input type="file" id="hw-file" accept="image/*,.pdf,.docx,.txt,.md,.csv" style="display:none">
         </div>
@@ -477,7 +541,7 @@
 
         <div class="loader" id="loader-hw">
           <div class="spinner"></div>
-          <span>Solving equations & typesetting LaTeX solution...</span>
+          <span>Solving equations and typesetting solution...</span>
         </div>
 
         <div class="output-toolbar" id="toolbar-hw">
@@ -494,29 +558,33 @@
 
     <!-- TAB 3: FULL GRAPHING CALCULATOR -->
     <div id="sec-graph" class="section">
-      <h1>Interactive Desmos Graphing Calculator</h1>
-      <p class="subtitle">Plot equations, derivatives, trig waves, parametric motion, and interactive sliders.</p>
+      <div class="hero-header">
+        <h1>Interactive <em class="serif-accent">graphing</em> calculator</h1>
+        <p class="subtitle">Plot equations, derivatives, trig waves, parametric motion, and sliders.</p>
+      </div>
       <div class="card" style="padding:12px;">
-        <div id="desmos-full-calc" style="width: 100%; height: 550px; border-radius: 10px; overflow: hidden;"></div>
+        <div id="desmos-full-calc" style="width: 100%; height: 550px; border-radius: 12px; overflow: hidden;"></div>
       </div>
     </div>
 
     <!-- TAB 4: STUDY PATH, QUIZZES & FLASHCARDS -->
     <div id="sec-studypath" class="section">
-      <h1>AI Study Path, Quizzes & Flashcards</h1>
-      <p class="subtitle">Upload your syllabus, lecture PDF, Word doc, or photo of notes to generate a study roadmap, interactive quiz, or flip-flashcards.</p>
+      <div class="hero-header">
+        <h1>Study path, <em class="serif-accent">quizzes</em> & flashcards</h1>
+        <p class="subtitle">Upload a syllabus, lecture PDF, Word doc, or photo of notes to build a roadmap, practice quiz, or flip cards.</p>
+      </div>
 
       <div class="card">
         <div class="file-drop" id="study-dropzone">
-          <i class="fa-solid fa-file-lines" style="color:var(--accent);"></i>
+          <i class="fa-solid fa-file-lines"></i>
           <span id="study-file-label"> Upload Syllabus, Notes, PDF, Word (.docx), or Photo (.png, .jpg)</span>
           <input type="file" id="study-file" accept="image/*,.pdf,.docx,.txt,.md,.csv" style="display:none">
         </div>
 
-        <label>Extracted / Pasted Study Material:</label>
+        <label>Extracted / Pasted Study Material</label>
         <textarea id="study-notes" rows="5" placeholder="Uploaded PDF/DOCX/Image text will appear here automatically, or paste your chapters/syllabus..."></textarea>
 
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" class="btn" id="btn-gen-path"><i class="fa-solid fa-map-location-dot"></i> Generate Study Path</button>
           <button type="button" class="btn btn-accent" id="btn-gen-quiz"><i class="fa-solid fa-list-check"></i> Generate Interactive Quiz</button>
           <button type="button" class="btn btn-outline" id="btn-gen-cards"><i class="fa-solid fa-clone"></i> Generate Flip Flashcards</button>
@@ -524,7 +592,7 @@
 
         <div class="loader" id="loader-study">
           <div class="spinner"></div>
-          <span>Building your personalized study tools...</span>
+          <span>Building your study tools...</span>
         </div>
 
         <div class="output-toolbar" id="toolbar-path">
@@ -542,12 +610,12 @@
 
     <!-- TAB 5: MY SAVED BINDER -->
     <div id="sec-binder" class="section">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
         <div>
-          <h1>My Saved Study Binder</h1>
-          <p class="subtitle" style="margin-bottom:0;">Your saved lessons and homework solutions stored privately in your browser.</p>
+          <h1>My saved <em class="serif-accent">binder</em></h1>
+          <p class="subtitle" style="margin-bottom:0;">Lessons and solutions saved locally in your browser.</p>
         </div>
-        <button type="button" class="btn btn-outline" id="btn-clear-binder" style="border-color:#ef4444; color:#ef4444;">
+        <button type="button" class="btn btn-outline" id="btn-clear-binder" style="border-color:#dc2626; color:#dc2626;">
           <i class="fa-solid fa-trash-can"></i> Clear All Saved Items
         </button>
       </div>
@@ -558,14 +626,16 @@
 
     <!-- TAB 6: @MATHTUTOR1 VIDEO HUB -->
     <div id="sec-videos" class="section">
-      <h1>@Mathtutor1 Educational Video Hub</h1>
-      <p class="subtitle">Search for any Math, Physics, or Chemistry concept and jump directly to @Mathtutor1's lessons (plus supplemental STEM videos).</p>
+      <div class="hero-header">
+        <h1>@Mathtutor1 <em class="serif-accent">video</em> hub</h1>
+        <p class="subtitle">Search for a Math, Physics, or Chemistry topic and jump to @Mathtutor1 lessons or supplemental lectures.</p>
+      </div>
 
       <div class="card">
         <label>What topic do you want to watch a video on?</label>
         <div style="display:flex; gap:12px;">
           <input type="text" id="video-search-input" placeholder="e.g., Double pendulum, Derivative tangent line, Stoichiometry..." style="margin-bottom:0;">
-          <button type="button" class="btn" style="background:#ef4444; white-space:nowrap;" id="btn-search-videos">
+          <button type="button" class="btn" style="background:#dc2626; white-space:nowrap;" id="btn-search-videos">
             <i class="fa-brands fa-youtube"></i> Find Videos
           </button>
         </div>
@@ -573,16 +643,16 @@
         <div id="video-results-area" style="margin-top:24px;">
           <div class="grid-2">
             <div class="card" style="background:var(--bg-input); margin-bottom:0;">
-              <h3 style="color:#ef4444;"><i class="fa-brands fa-youtube"></i> Primary Partner: @Mathtutor1</h3>
-              <p style="color:var(--text-muted); font-size:0.9rem; margin:10px 0 16px;">
-                Authorized educational channel feed. Click below to open @Mathtutor1's channel directly or search specific lessons.
+              <h3 style="font-size:1.05rem; margin-bottom:6px;"><i class="fa-brands fa-youtube" style="color:#dc2626;"></i> Primary Partner: @Mathtutor1</h3>
+              <p style="color:var(--text-muted); font-size:0.9rem; margin:8px 0 16px;">
+                Open @Mathtutor1's channel directly or search specific topic tutorials.
               </p>
               <a href="https://www.youtube.com/@Mathtutor1" target="_blank" class="btn btn-outline">Visit @Mathtutor1 Channel</a>
             </div>
             <div class="card" style="background:var(--bg-input); margin-bottom:0;">
-              <h3 style="color:var(--primary);"><i class="fa-solid fa-atom"></i> Supplemental STEM Lectures</h3>
-              <p style="color:var(--text-muted); font-size:0.9rem; margin:10px 0 16px;">
-                Educational video supplement across top math, physics, and chemistry educators for specialized topics.
+              <h3 style="font-size:1.05rem; margin-bottom:6px;"><i class="fa-solid fa-atom" style="color:var(--primary);"></i> Supplemental STEM Lectures</h3>
+              <p style="color:var(--text-muted); font-size:0.9rem; margin:8px 0 16px;">
+                Browse broader math, physics, and chemistry video walkthroughs.
               </p>
               <a href="https://www.youtube.com/results?search_query=mathematics+physics+chemistry+lecture" target="_blank" class="btn btn-outline">Browse STEM Lectures</a>
             </div>
@@ -645,26 +715,26 @@
     }
 
     document.addEventListener("DOMContentLoaded", function() {
-      // LIGHT / DARK MODE TOGGLE
+      // LIGHT (DEFAULT) / DARK MODE TOGGLE
       const themeBtn = document.getElementById('btn-theme-toggle');
       const themeIcon = document.getElementById('theme-icon');
       const themeLabel = document.getElementById('theme-label');
 
       function applyTheme(mode) {
-        if (mode === 'light') {
-          document.body.classList.add('light-mode');
-          themeIcon.className = 'fa-solid fa-moon';
-          themeLabel.textContent = 'Dark Mode';
-        } else {
-          document.body.classList.remove('light-mode');
+        if (mode === 'dark') {
+          document.body.classList.add('dark-mode');
           themeIcon.className = 'fa-solid fa-sun';
           themeLabel.textContent = 'Light Mode';
+        } else {
+          document.body.classList.remove('dark-mode');
+          themeIcon.className = 'fa-solid fa-moon';
+          themeLabel.textContent = 'Dark Mode';
         }
         localStorage.setItem('sigmaatom_theme', mode);
       }
-      applyTheme(localStorage.getItem('sigmaatom_theme') || 'dark');
+      applyTheme(localStorage.getItem('sigmaatom_theme') || 'light');
       themeBtn.addEventListener('click', () => {
-        applyTheme(document.body.classList.contains('light-mode') ? 'dark' : 'light');
+        applyTheme(document.body.classList.contains('dark-mode') ? 'light' : 'dark');
       });
 
       // SUBJECT MODE & PRESETS
@@ -764,7 +834,7 @@
         bodies = [
           { x: -120, y: 0, vx: 0, vy: -1.35, m: 1200, color: "#38bdf8", trail: [] },
           { x: 120, y: 0, vx: 0, vy: 1.35, m: 1200, color: "#f43f5e", trail: [] },
-          { x: 0, y: -180, vx: 1.6, vy: 0, m: 350, color: "#10b981", trail: [] }
+          { x: 0, y: -180, vx: 1.6, vy: 0, m: 350, color: "#22c55e", trail: [] }
         ];
       }
 
@@ -859,7 +929,7 @@
       function animateRK4() {
         if (!rk4Paused && simCard.style.display !== 'none' && simModeSelect.value !== 'desmos') {
           const mode = simModeSelect.value;
-          rk4Ctx.fillStyle = 'rgba(9, 13, 22, 0.32)';
+          rk4Ctx.fillStyle = 'rgba(11, 15, 23, 0.32)';
           rk4Ctx.fillRect(0, 0, rk4Canvas.width, rk4Canvas.height);
 
           if (mode === 'rk4-pendulum') {
@@ -895,7 +965,7 @@
             for (let i = 1; i < pts.length; i++) rk4Ctx.lineTo(pts[i].x, pts[i].y);
             rk4Ctx.stroke();
 
-            const colors = ['#94a3b8', '#6366f1', '#ec4899', '#10b981', '#f59e0b'];
+            const colors = ['#94a3b8', '#22c55e', '#ec4899', '#38bdf8', '#f59e0b'];
             pts.forEach((p, idx) => {
               rk4Ctx.fillStyle = colors[idx % colors.length];
               rk4Ctx.beginPath();
@@ -1038,8 +1108,8 @@
           setDesmosExprs([
             { latex: 'f(x) = x^2' },
             { latex: 't = 1', sliderBounds: { min: -3, max: 3, step: 0.05 }, playing: true },
-            { latex: 'y = f(t) + f\'(t)(x - t)', color: '#ef4444' },
-            { latex: '(t, f(t))', color: '#38bdf8' }
+            { latex: 'y = f(t) + f\'(t)(x - t)', color: '#dc2626' },
+            { latex: '(t, f(t))', color: '#0284c7' }
           ], { left: -4, right: 4, bottom: -3, top: 9 });
           return true;
         }
@@ -1049,8 +1119,8 @@
             { latex: 'v_0 = 32', sliderBounds: { min: 5, max: 60, step: 1 } },
             { latex: 'a = 45', sliderBounds: { min: 5, max: 85, step: 1 } },
             { latex: 't = 0', sliderBounds: { min: 0, max: 6, step: 0.05 }, playing: true },
-            { latex: 'y = x\\tan(a\\pi/180) - \\frac{9.8 x^2}{2(v_0\\cos(a\\pi/180))^2} \\{y \\ge 0\\}', color: '#38bdf8' },
-            { latex: '(v_0\\cos(a\\pi/180)t, v_0\\sin(a\\pi/180)t - 4.9t^2)', color: '#ef4444' }
+            { latex: 'y = x\\tan(a\\pi/180) - \\frac{9.8 x^2}{2(v_0\\cos(a\\pi/180))^2} \\{y \\ge 0\\}', color: '#0284c7' },
+            { latex: '(v_0\\cos(a\\pi/180)t, v_0\\sin(a\\pi/180)t - 4.9t^2)', color: '#dc2626' }
           ], { left: -5, right: 115, bottom: -8, top: 65 });
           return true;
         }
@@ -1060,7 +1130,7 @@
             { latex: 'f_1 = 2.0', sliderBounds: { min: 0.5, max: 5, step: 0.1 } },
             { latex: 'f_2 = 2.4', sliderBounds: { min: 0.5, max: 5, step: 0.1 } },
             { latex: 't = 0', sliderBounds: { min: 0, max: 20, step: 0.05 }, playing: true },
-            { latex: 'y = \\sin(f_1 x - 3t) + \\sin(f_2 x - 3t)', color: '#10b981' }
+            { latex: 'y = \\sin(f_1 x - 3t) + \\sin(f_2 x - 3t)', color: '#16a34a' }
           ], { left: 0, right: 18, bottom: -3.5, top: 3.5 });
           return true;
         }
@@ -1068,8 +1138,8 @@
           switchVisualEngine('desmos', 'Acid–Base Titration Curve');
           setDesmosExprs([
             { latex: 'V_e = 25', sliderBounds: { min: 10, max: 40, step: 1 } },
-            { latex: 'y = 7 + \\frac{14}{\\pi}\\arctan(0.6(x - V_e)) \\{0 \\le x \\le 50\\}', color: '#a855f7' },
-            { latex: '(V_e, 7)', color: '#10b981' }
+            { latex: 'y = 7 + \\frac{14}{\\pi}\\arctan(0.6(x - V_e)) \\{0 \\le x \\le 50\\}', color: '#4338ca' },
+            { latex: '(V_e, 7)', color: '#16a34a' }
           ], { left: -2, right: 55, bottom: -1, top: 15 });
           return true;
         }
@@ -1078,8 +1148,8 @@
           setDesmosExprs([
             { latex: 'k = 0.45', sliderBounds: { min: 0.1, max: 1.5, step: 0.05 } },
             { latex: 't = 0', sliderBounds: { min: 0, max: 10, step: 0.05 }, playing: true },
-            { latex: 'y = e^{-kx} \\{x \\ge 0\\}', color: '#a855f7' },
-            { latex: '(t, e^{-kt})', color: '#38bdf8' }
+            { latex: 'y = e^{-kx} \\{x \\ge 0\\}', color: '#4338ca' },
+            { latex: '(t, e^{-kt})', color: '#0284c7' }
           ], { left: -0.5, right: 10, bottom: -0.1, top: 1.2 });
           return true;
         }
@@ -1159,12 +1229,12 @@
           const fileName = file.name.toLowerCase();
           try {
             if (file.type.startsWith('image/')) {
-              label.innerHTML = ' <strong style="color:#f59e0b;">Scanning image (' + file.name + ')...</strong>';
+              label.innerHTML = ' <strong style="color:#d97706;">Scanning image (' + file.name + ')...</strong>';
               const res = await Tesseract.recognize(file, 'eng');
               textarea.value = res.data.text.trim();
-              label.innerHTML = ' <strong style="color:#10b981;">Image Scanned: ' + file.name + '</strong>';
+              label.innerHTML = ' <strong style="color:#15803d;">Image Scanned: ' + file.name + '</strong>';
             } else if (fileName.endsWith('.pdf')) {
-              label.innerHTML = ' <strong style="color:#f59e0b;">Extracting PDF (' + file.name + ')...</strong>';
+              label.innerHTML = ' <strong style="color:#d97706;">Extracting PDF (' + file.name + ')...</strong>';
               pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
               const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
               let fullText = '';
@@ -1174,22 +1244,22 @@
                 fullText += content.items.map(i => i.str).join(' ') + '\n\n';
               }
               textarea.value = fullText.trim();
-              label.innerHTML = ' <strong style="color:#10b981;">PDF Loaded: ' + file.name + '</strong>';
+              label.innerHTML = ' <strong style="color:#15803d;">PDF Loaded: ' + file.name + '</strong>';
             } else if (fileName.endsWith('.docx')) {
-              label.innerHTML = ' <strong style="color:#f59e0b;">Reading Word Doc (' + file.name + ')...</strong>';
+              label.innerHTML = ' <strong style="color:#d97706;">Reading Word Doc (' + file.name + ')...</strong>';
               const res = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
               textarea.value = res.value.trim();
-              label.innerHTML = ' <strong style="color:#10b981;">Word Doc Loaded: ' + file.name + '</strong>';
+              label.innerHTML = ' <strong style="color:#15803d;">Word Doc Loaded: ' + file.name + '</strong>';
             } else {
               const reader = new FileReader();
               reader.onload = e => {
                 textarea.value = e.target.result;
-                label.innerHTML = ' <strong style="color:#10b981;">File Loaded: ' + file.name + '</strong>';
+                label.innerHTML = ' <strong style="color:#15803d;">File Loaded: ' + file.name + '</strong>';
               };
               reader.readAsText(file);
             }
           } catch (err) {
-            label.innerHTML = ' <strong style="color:#ef4444;">Error: ' + err.message + '</strong>';
+            label.innerHTML = ' <strong style="color:#dc2626;">Error: ' + err.message + '</strong>';
           }
         });
       }
@@ -1280,7 +1350,7 @@
               onSuccess(data.data);
               return;
             }
-            showToast(data && data.error ? data.error : "Sigma Atom backend returned an error.");
+            showToast(data && data.error ? data.error : "AI tutor is temporarily busy—please try again in a few seconds.");
             return;
           } catch (err) {
             // Fall through to Apps Script iframe or browser fallback
@@ -1325,7 +1395,7 @@
           }
         } catch (e) {}
         loader.style.display = 'none';
-        showToast("AI server momentarily busy—please try again in a few seconds!");
+        showToast("AI tutor is temporarily busy—please try again in a few seconds.");
       }
 
       const desmosPromptAddon =
@@ -1334,7 +1404,7 @@
       // TAB 1: ACADEMY LESSON & PRACTICE
       function handleAcademy(type) {
         const topic = studioInput.value.trim();
-        if (!topic) return showToast("Please enter a Math, Physics, or Chemistry topic first!");
+        if (!topic) return showToast("Please enter a Math, Physics, or Chemistry topic first.");
 
         const wantsAnimation = !!(animToggle && animToggle.checked);
         if (wantsAnimation) {
@@ -1374,7 +1444,7 @@
       // TAB 2: HOMEWORK SOLVER
       document.getElementById('btn-solve-hw').addEventListener('click', () => {
         const problem = hwInput.value.trim();
-        if (!problem) return showToast("Please enter or upload a Math, Physics, or Chemistry homework problem!");
+        if (!problem) return showToast("Please enter or upload a Math, Physics, or Chemistry homework problem.");
 
         document.getElementById('output-hw').style.display = 'none';
         document.getElementById('toolbar-hw').style.display = 'none';
@@ -1392,7 +1462,7 @@
       // PDF, .TEX & BINDER
       function exportCleanPDF(elementId, filename) {
         const el = document.getElementById(elementId);
-        if (!el || el.style.display === 'none') return showToast("Generate a document first!");
+        if (!el || el.style.display === 'none') return showToast("Generate a document first.");
         html2pdf().set({
           margin: [0.65, 0.65, 0.65, 0.65],
           filename: filename.replace(/[^a-z0-9]/gi, '_').toLowerCase() + '.pdf',
@@ -1404,7 +1474,7 @@
 
       function downloadTex(key, filename) {
         const item = rawStore[key];
-        if (!item || !item.content) return showToast("Generate a document first!");
+        if (!item || !item.content) return showToast("Generate a document first.");
         const blob = new Blob([item.content], { type: 'application/x-tex' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -1418,14 +1488,14 @@
         const binder = JSON.parse(localStorage.getItem('sigmaatom_binder') || '[]');
         binder.unshift({ id: Date.now(), date: new Date().toLocaleDateString(), ...item });
         localStorage.setItem('sigmaatom_binder', JSON.stringify(binder.slice(0, 30)));
-        showToast("Saved to My Saved Binder!");
+        showToast("Saved to My Saved Binder.");
       }
 
       function renderBinder() {
         const binder = JSON.parse(localStorage.getItem('sigmaatom_binder') || '[]');
         const container = document.getElementById('binder-list');
         if (binder.length === 0) {
-          container.innerHTML = '<p style="color:var(--text-muted);">No saved items yet. Click "Save to Binder" on any generated lesson or homework solution!</p>';
+          container.innerHTML = '<p style="color:var(--text-muted);">No saved items yet. Click "Save to Binder" on any generated lesson or homework solution.</p>';
           return;
         }
         container.innerHTML = '';
@@ -1475,7 +1545,7 @@
       // STUDY PATH, QUIZ & FLASHCARDS
       document.getElementById('btn-gen-path').addEventListener('click', () => {
         const notes = document.getElementById('study-notes').value.trim();
-        if (!notes) return showToast("Please upload a file or paste notes first!");
+        if (!notes) return showToast("Please upload a file or paste notes first.");
         runAI("Create a structured STEM Study Path with ## headings and pure ASCII LaTeX ($...$).", "Build a study path from:\n\n" + notes, 'loader-study', reply => {
           renderDocument('path', 'Personalized STEM Study Roadmap', 'Generated from Course Notes', reply, null, false);
         });
@@ -1483,7 +1553,7 @@
 
       document.getElementById('btn-gen-quiz').addEventListener('click', () => {
         const notes = document.getElementById('study-notes').value.trim();
-        if (!notes) return showToast("Please upload a file or paste notes first!");
+        if (!notes) return showToast("Please upload a file or paste notes first.");
         const box = document.getElementById('interactive-quiz-container');
         box.innerHTML = '';
         runAI('Return ONLY a raw JSON array of 4 STEM multiple-choice questions: [{"question":"...","options":["A","B","C","D"],"answerIndex":0,"explanation":"..."}]', notes, 'loader-study', raw => {
@@ -1514,13 +1584,13 @@
               qDiv.appendChild(exp);
               box.appendChild(qDiv);
             });
-          } catch (e) { box.innerHTML = '<p style="color:#ef4444;">Click Generate Interactive Quiz once more!</p>'; }
+          } catch (e) { box.innerHTML = '<p style="color:#dc2626;">Click Generate Interactive Quiz once more.</p>'; }
         });
       });
 
       document.getElementById('btn-gen-cards').addEventListener('click', () => {
         const notes = document.getElementById('study-notes').value.trim();
-        if (!notes) return showToast("Please upload a file or paste notes first!");
+        if (!notes) return showToast("Please upload a file or paste notes first.");
         const box = document.getElementById('flashcards-container');
         box.innerHTML = '';
         runAI('Return ONLY a raw JSON array of 6 study flashcards: [{"front":"Term or Formula","back":"Definition or Rule"}]', notes, 'loader-study', raw => {
@@ -1532,27 +1602,27 @@
               const el = document.createElement('div');
               el.className = 'flashcard';
               let front = true;
-              el.innerHTML = '<div style="font-size:0.75rem; color:var(--primary); margin-bottom:6px;">FRONT</div><strong>' + c.front + '</strong>';
+              el.innerHTML = '<div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px;">FRONT</div><strong>' + c.front + '</strong>';
               el.onclick = () => {
                 front = !front;
                 el.classList.toggle('flipped', !front);
                 el.innerHTML = front
-                  ? '<div style="font-size:0.75rem; color:var(--primary); margin-bottom:6px;">FRONT</div><strong>' + c.front + '</strong>'
-                  : '<div style="font-size:0.75rem; color:var(--accent); margin-bottom:6px;">ANSWER</div><div>' + c.back + '</div>';
+                  ? '<div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px;">FRONT</div><strong>' + c.front + '</strong>'
+                  : '<div style="font-size:0.75rem; color:var(--primary); margin-bottom:6px;">ANSWER</div><div>' + c.back + '</div>';
               };
               grid.appendChild(el);
             });
-          } catch (e) { box.innerHTML = '<p style="color:#ef4444;">Click Generate Flip Flashcards once more!</p>'; }
+          } catch (e) { box.innerHTML = '<p style="color:#dc2626;">Click Generate Flip Flashcards once more.</p>'; }
         });
       });
 
       // VIDEO HUB SEARCH
       document.getElementById('btn-search-videos').addEventListener('click', () => {
         const q = document.getElementById('video-search-input').value.trim();
-        if (!q) return showToast("Enter a topic!");
+        if (!q) return showToast("Enter a topic.");
         document.getElementById('video-results-area').innerHTML =
           '<div class="video-box"><div><h3>@Mathtutor1 Search: "' + q + '"</h3></div>' +
-          '<a href="https://www.youtube.com/@Mathtutor1/search?query=' + encodeURIComponent(q) + '" target="_blank" class="btn" style="background:#ef4444;">Open @Mathtutor1 Videos</a></div>' +
+          '<a href="https://www.youtube.com/@Mathtutor1/search?query=' + encodeURIComponent(q) + '" target="_blank" class="btn" style="background:#dc2626;">Open @Mathtutor1 Videos</a></div>' +
           '<div class="video-box" style="background:var(--bg-input); color:var(--text-main); border-color:var(--border);"><div><h3>Broader STEM Videos: "' + q + '"</h3></div>' +
           '<a href="https://www.youtube.com/results?search_query=' + encodeURIComponent(q + ' tutorial') + '" target="_blank" class="btn btn-outline">Search STEM Videos</a></div>';
       });
