@@ -322,12 +322,18 @@
     }
     .video-box:hover { transform: translateY(-2px); box-shadow: 0 6px 14px var(--shadow); }
     .video-cta-btn {
-      background-color: var(--physics);
+      background-color: #dc2626;
       color: #ffffff;
       border: 1px solid transparent;
     }
     .video-cta-btn:hover {
-      opacity: 0.92;
+      background-color: #b91c1c;
+    }
+    .title-highlight {
+      color: var(--primary);
+    }
+    .title-highlight-alt {
+      color: var(--physics);
     }
     .binder-item {
       position: relative; background: var(--bg-input); border: 1px solid var(--border); padding: 16px 18px; border-radius: 12px;
@@ -459,7 +465,7 @@
     <div id="sec-studio" class="section active">
       <div class="workspace-header centered">
         <div class="workspace-kicker">Workspace • Math, Physics & Chemistry</div>
-        <h1>Your interactive studio for <em class="serif-accent">STEM</em></h1>
+        <h1>Your <span class="title-highlight">interactive</span> STEM <em class="serif-accent">Academy</em></h1>
         <p class="subtitle">Pick a subject, work through a topic or derivation, and toggle animations on whenever a visual helps.</p>
       </div>
 
@@ -573,7 +579,7 @@
       <div class="workspace-header">
         <div>
           <div class="workspace-kicker">Problem Check & Walkthrough</div>
-          <h1>Smart <em class="serif-accent">homework</em> solver</h1>
+          <h1>Smart <span class="title-highlight-alt">homework</span> <em class="serif-accent">solver</em></h1>
           <p class="subtitle">Upload a photo or screenshot, attach a PDF or Word doc, or type a problem directly.</p>
         </div>
       </div>
@@ -641,7 +647,7 @@
       <div class="workspace-header">
         <div>
           <div class="workspace-kicker">Desmos Engine</div>
-          <h1>Interactive <em class="serif-accent">graphing</em> calculator</h1>
+          <h1><span class="title-highlight">Interactive</span> graphing <em class="serif-accent">calculator</em></h1>
           <p class="subtitle">Plot functions, derivatives, trig waves, parametric motion, and sliders.</p>
         </div>
       </div>
@@ -654,7 +660,7 @@
     <div id="sec-studypath" class="section">
       <div class="workspace-header centered">
         <div class="workspace-kicker">Notes to Review</div>
-        <h1>Study path, <em class="serif-accent">quizzes</em> & flashcards</h1>
+        <h1>Study path, <span class="title-highlight-alt">quizzes</span> &amp; <em class="serif-accent">flashcards</em></h1>
         <p class="subtitle">Upload a syllabus, lecture PDF, Word doc, or photo of notes to build a roadmap, practice quiz, or flip cards.</p>
       </div>
 
@@ -697,7 +703,7 @@
       <div class="workspace-header">
         <div>
           <div class="workspace-kicker">Local Browser Archive</div>
-          <h1>My saved <em class="serif-accent">binder</em></h1>
+          <h1>My saved <span class="title-highlight">binder</span></h1>
           <p class="subtitle">Lessons and solutions saved on this device.</p>
         </div>
         <button type="button" class="btn btn-outline" id="btn-clear-binder" style="border-color:#dc2626; color:#dc2626;">
@@ -714,7 +720,7 @@
       <div class="workspace-header">
         <div>
           <div class="workspace-kicker">Video Lessons</div>
-          <h1>@Mathtutor1 <em class="serif-accent">video</em> hub</h1>
+          <h1>@Mathtutor1 <span class="title-highlight-alt">video</span> <em class="serif-accent">hub</em></h1>
           <p class="subtitle">Search for a Math, Physics, or Chemistry topic and jump to @Mathtutor1 lessons or supplemental lectures.</p>
         </div>
       </div>
