@@ -117,7 +117,7 @@
       display: flex; flex-direction: column;
     }
     .ad-rail {
-      width: 180px; flex-shrink: 0; padding: 28px 20px 28px 0;
+      width: 220px; flex-shrink: 0; padding: 28px 20px 28px 0;
       display: flex; flex-direction: column; gap: 16px; position: sticky; top: 0;
     }
     .ad-slot {
@@ -151,7 +151,7 @@
       font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; text-transform: uppercase;
       letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px;
     }
-    h1 { font-size: clamp(2.25rem, 3.2vw, 3.15rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 8px; }
+    h1 { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 6px; }
     h1 em.serif-accent { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 600; }
     .subtitle { color: var(--text-muted); margin-bottom: 0; font-size: 0.98rem; line-height: 1.5; max-width: 640px; }
     .workspace-header.centered .subtitle { margin: 0 auto; }
@@ -308,32 +308,32 @@
     /* Video & Binder */
     .video-box {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
-      background: #eef6f4;
-      color: var(--text-main);
-      border: 1px solid #c7e3dc;
-      border-left: 4px solid var(--physics);
+      background: linear-gradient(135deg, #312e81 0%, #2c2972 100%);
+      color: #f8fafc;
+      border: 1.5px solid #4f46e5;
+      border-left: 5px solid #818cf8;
       padding: 18px 22px; border-radius: 14px; margin-top: 18px;
+      box-shadow: 0 6px 18px rgba(44, 41, 114, 0.22);
       transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
+    .video-box > div > div { color: #c7d2fe !important; }
+    .video-box h3 { color: #ffffff !important; }
     body.dark-mode .video-box {
-      background: #162422;
-      border-color: #25423e;
-      border-left-color: var(--physics);
+      background: linear-gradient(135deg, #2c2972 0%, #252261 100%);
+      color: #f8fafc;
+      border-color: rgba(129, 140, 248, 0.45);
+      border-left: 5px solid #a5b4fc;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
     }
-    .video-box:hover { transform: translateY(-2px); box-shadow: 0 6px 14px var(--shadow); }
+    .video-box:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(44, 41, 114, 0.3); }
     .video-cta-btn {
-      background-color: #dc2626;
-      color: #ffffff;
-      border: 1px solid transparent;
+      background-color: #ef4444 !important;
+      color: #ffffff !important;
+      border: 1px solid #f87171 !important;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.32);
     }
     .video-cta-btn:hover {
-      background-color: #b91c1c;
-    }
-    .title-highlight {
-      color: var(--primary);
-    }
-    .title-highlight-alt {
-      color: var(--physics);
+      background-color: #dc2626 !important;
     }
     .binder-item {
       position: relative; background: var(--bg-input); border: 1px solid var(--border); padding: 16px 18px; border-radius: 12px;
@@ -366,7 +366,7 @@
 
     /* Footer & Modal */
     footer {
-      margin-top: auto; padding: 20px 32px 24px; border-top: 1px solid var(--border);
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
       color: var(--text-muted); font-size: 0.85rem;
     }
@@ -391,17 +391,13 @@
       .ad-banner-mobile { display: block; }
       .main-content { padding: 24px 28px; }
     }
-    @media (max-width: 1120px) and (min-width: 851px) {
-      h1 { font-size: clamp(2.15rem, 3.4vw, 2.75rem); }
-    }
-
     @media (max-width: 850px) {
       .sidebar { width: 70px; padding: 16px 8px; }
       .sidebar span, .nav-count, .badge-free { display: none; }
       .workspace-shell { margin-left: 70px; width: calc(100% - 70px); }
       .ad-banner-mobile { margin: 0 16px 12px; }
       .main-content { padding: 18px 16px; }
-      h1 { font-size: clamp(1.95rem, 6.2vw, 2.35rem); }
+      h1 { font-size: 1.8rem; }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .latex-paper { padding: 24px 18px; }
     }
@@ -469,7 +465,7 @@
     <div id="sec-studio" class="section active">
       <div class="workspace-header centered">
         <div class="workspace-kicker">Workspace • Math, Physics & Chemistry</div>
-        <h1>Your <span class="title-highlight">interactive</span> STEM <em class="serif-accent">Academy</em></h1>
+        <h1>Your interactive studio for <em class="serif-accent">STEM</em></h1>
         <p class="subtitle">Pick a subject, work through a topic or derivation, and toggle animations on whenever a visual helps.</p>
       </div>
 
@@ -484,8 +480,8 @@
         <label>Topic Quick-Fill (Optional)</label>
         <select id="topic-presets"></select>
 
-        <label for="studio-input">2. Type Your Topic, Question, or Simulation Here</label>
-        <textarea id="studio-input" rows="7" placeholder="Click here and type anything you want to learn, solve, or simulate (or pick an optional starter topic above)..."></textarea>
+        <label>2. What Do You Want to Learn, Solve, or Simulate?</label>
+        <textarea id="studio-input" rows="7" placeholder="Describe any Math, Physics, or Chemistry topic, question, or simulation (e.g., 'Derivative tangent line animation', 'Double pendulum', 'Stoichiometry limiting reactant')..."></textarea>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
           <button type="button" class="btn" id="btn-lesson">
@@ -583,7 +579,7 @@
       <div class="workspace-header">
         <div>
           <div class="workspace-kicker">Problem Check & Walkthrough</div>
-          <h1>Smart <span class="title-highlight-alt">homework</span> <em class="serif-accent">solver</em></h1>
+          <h1>Smart <em class="serif-accent">homework</em> solver</h1>
           <p class="subtitle">Upload a photo or screenshot, attach a PDF or Word doc, or type a problem directly.</p>
         </div>
       </div>
@@ -651,7 +647,7 @@
       <div class="workspace-header">
         <div>
           <div class="workspace-kicker">Desmos Engine</div>
-          <h1><span class="title-highlight">Interactive</span> graphing <em class="serif-accent">calculator</em></h1>
+          <h1>Interactive <em class="serif-accent">graphing</em> calculator</h1>
           <p class="subtitle">Plot functions, derivatives, trig waves, parametric motion, and sliders.</p>
         </div>
       </div>
@@ -664,7 +660,7 @@
     <div id="sec-studypath" class="section">
       <div class="workspace-header centered">
         <div class="workspace-kicker">Notes to Review</div>
-        <h1>Study path, <span class="title-highlight-alt">quizzes</span> &amp; <em class="serif-accent">flashcards</em></h1>
+        <h1>Study path, <em class="serif-accent">quizzes</em> & flashcards</h1>
         <p class="subtitle">Upload a syllabus, lecture PDF, Word doc, or photo of notes to build a roadmap, practice quiz, or flip cards.</p>
       </div>
 
@@ -707,7 +703,7 @@
       <div class="workspace-header">
         <div>
           <div class="workspace-kicker">Local Browser Archive</div>
-          <h1>My saved <span class="title-highlight">binder</span></h1>
+          <h1>My saved <em class="serif-accent">binder</em></h1>
           <p class="subtitle">Lessons and solutions saved on this device.</p>
         </div>
         <button type="button" class="btn btn-outline" id="btn-clear-binder" style="border-color:#dc2626; color:#dc2626;">
@@ -724,7 +720,7 @@
       <div class="workspace-header">
         <div>
           <div class="workspace-kicker">Video Lessons</div>
-          <h1>@Mathtutor1 <span class="title-highlight-alt">video</span> <em class="serif-accent">hub</em></h1>
+          <h1>@Mathtutor1 <em class="serif-accent">video</em> hub</h1>
           <p class="subtitle">Search for a Math, Physics, or Chemistry topic and jump to @Mathtutor1 lessons or supplemental lectures.</p>
         </div>
       </div>
@@ -764,7 +760,7 @@
       <div class="ad-slot" id="sigma-ad-rail-1">
         <span class="ad-slot-label">Advertisement</span>
         <strong>Ad Slot Ready</strong>
-        <span>160x600 / responsive slot</span>
+        <span>Place 160x600 or responsive display ad code here.</span>
       </div>
     </aside>
     </div>
@@ -776,10 +772,10 @@
     <!-- FOOTER -->
     <footer>
       <div>&copy; 2026 Sigma Atom Education • Video Partner: <strong>@Mathtutor1</strong></div>
-      <div style="display:flex; flex-wrap:wrap; gap:14px;">
-        <a style="margin-left:0;" onclick="openPolicyModal('about')">About</a>
-        <a style="margin-left:0;" onclick="openPolicyModal('privacy')">Privacy Policy</a>
-        <a style="margin-left:0;" onclick="openPolicyModal('terms')">Terms of Use</a>
+      <div>
+        <a onclick="openPolicyModal('about')">About</a>
+        <a onclick="openPolicyModal('privacy')">Privacy Policy</a>
+        <a onclick="openPolicyModal('terms')">Terms of Use</a>
       </div>
     </footer>
   </div>
@@ -894,21 +890,16 @@
       const studioInput = document.getElementById('studio-input');
       const animToggle = document.getElementById('toggle-animation');
 
-      function populatePresets(clearInput) {
+      function populatePresets() {
         const list = presetsBySubject[currentSubject] || [];
         topicSelect.innerHTML = '';
-        const placeholderOpt = document.createElement('option');
-        placeholderOpt.value = '';
-        placeholderOpt.textContent = '-- Pick a starter topic or type your own below --';
-        topicSelect.appendChild(placeholderOpt);
         list.forEach(t => {
           const opt = document.createElement('option');
           opt.value = t;
           opt.textContent = t;
           topicSelect.appendChild(opt);
         });
-        topicSelect.value = '';
-        if (clearInput) studioInput.value = '';
+        if (list.length > 0) studioInput.value = list[0];
       }
 
       document.querySelectorAll('.sub-pill').forEach(pill => {
@@ -916,14 +907,12 @@
           document.querySelectorAll('.sub-pill').forEach(p => p.classList.remove('active'));
           pill.classList.add('active');
           currentSubject = pill.getAttribute('data-sub');
-          populatePresets(false);
+          populatePresets();
         });
       });
 
-      topicSelect.addEventListener('change', () => {
-        if (topicSelect.value) studioInput.value = topicSelect.value;
-      });
-      populatePresets(true);
+      topicSelect.addEventListener('change', () => studioInput.value = topicSelect.value);
+      populatePresets();
 
       // GENERALIZED N-PENDULUM (N = 1..4) & 3-BODY ORBIT RK4 PHYSICS ENGINE
       const rk4Canvas = document.getElementById('rk4-canvas');
@@ -1764,7 +1753,7 @@
         const q = document.getElementById('video-search-input').value.trim();
         if (!q) return showToast("Enter a topic.");
         document.getElementById('video-results-area').innerHTML =
-          '<div class="video-box" style="margin-top:0; margin-bottom:14px; background:var(--bg-input);"><div><h3>@Mathtutor1 Search: "' + q + '"</h3></div>' +
+          '<div class="video-box" style="margin-top:0; margin-bottom:14px;"><div><h3>@Mathtutor1 Search: "' + q + '"</h3></div>' +
           '<a href="https://www.youtube.com/@Mathtutor1/search?query=' + encodeURIComponent(q) + '" target="_blank" class="btn video-cta-btn">Open @Mathtutor1 Videos</a></div>' +
           '<div class="video-box" style="background:var(--bg-input); color:var(--text-main); border-color:var(--border);"><div><h3>Broader STEM Videos: "' + q + '"</h3></div>' +
           '<a href="https://www.youtube.com/results?search_query=' + encodeURIComponent(q + ' tutorial') + '" target="_blank" class="btn btn-outline">Search STEM Videos</a></div>';
