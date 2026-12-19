@@ -151,7 +151,7 @@
       font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; text-transform: uppercase;
       letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px;
     }
-    h1 { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 6px; }
+    h1 { font-size: clamp(2.25rem, 3.2vw, 3.15rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 8px; }
     h1 em.serif-accent { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 600; }
     .subtitle { color: var(--text-muted); margin-bottom: 0; font-size: 0.98rem; line-height: 1.5; max-width: 640px; }
     .workspace-header.centered .subtitle { margin: 0 auto; }
@@ -391,13 +391,17 @@
       .ad-banner-mobile { display: block; }
       .main-content { padding: 24px 28px; }
     }
+    @media (max-width: 1120px) and (min-width: 851px) {
+      h1 { font-size: clamp(2.15rem, 3.4vw, 2.75rem); }
+    }
+
     @media (max-width: 850px) {
       .sidebar { width: 70px; padding: 16px 8px; }
       .sidebar span, .nav-count, .badge-free { display: none; }
       .workspace-shell { margin-left: 70px; width: calc(100% - 70px); }
       .ad-banner-mobile { margin: 0 16px 12px; }
       .main-content { padding: 18px 16px; }
-      h1 { font-size: 1.8rem; }
+      h1 { font-size: clamp(1.95rem, 6.2vw, 2.35rem); }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .latex-paper { padding: 24px 18px; }
     }
