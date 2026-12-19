@@ -117,7 +117,7 @@
       display: flex; flex-direction: column;
     }
     .ad-rail {
-      width: 220px; flex-shrink: 0; padding: 28px 20px 28px 0;
+      width: 180px; flex-shrink: 0; padding: 28px 20px 28px 0;
       display: flex; flex-direction: column; gap: 16px; position: sticky; top: 0;
     }
     .ad-slot {
@@ -308,20 +308,26 @@
     /* Video & Binder */
     .video-box {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
-      background: var(--bg-input);
+      background: #eef6f4;
       color: var(--text-main);
-      border: 1px solid var(--border);
+      border: 1px solid #c7e3dc;
+      border-left: 4px solid var(--physics);
       padding: 18px 22px; border-radius: 14px; margin-top: 18px;
       transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
-    .video-box:hover { transform: translateY(-2px); box-shadow: 0 6px 14px var(--shadow); border-color: var(--text-muted); }
+    body.dark-mode .video-box {
+      background: #162422;
+      border-color: #25423e;
+      border-left-color: var(--physics);
+    }
+    .video-box:hover { transform: translateY(-2px); box-shadow: 0 6px 14px var(--shadow); }
     .video-cta-btn {
-      background-color: var(--text-main);
-      color: var(--bg-card);
+      background-color: var(--physics);
+      color: #ffffff;
       border: 1px solid transparent;
     }
     .video-cta-btn:hover {
-      opacity: 0.9;
+      opacity: 0.92;
     }
     .binder-item {
       position: relative; background: var(--bg-input); border: 1px solid var(--border); padding: 16px 18px; border-radius: 12px;
@@ -354,7 +360,7 @@
 
     /* Footer & Modal */
     footer {
-      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      margin-top: auto; padding: 20px 32px 24px; border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
       color: var(--text-muted); font-size: 0.85rem;
     }
@@ -748,7 +754,7 @@
       <div class="ad-slot" id="sigma-ad-rail-1">
         <span class="ad-slot-label">Advertisement</span>
         <strong>Ad Slot Ready</strong>
-        <span>Place 160x600 or responsive display ad code here.</span>
+        <span>160x600 / responsive slot</span>
       </div>
     </aside>
     </div>
@@ -760,10 +766,10 @@
     <!-- FOOTER -->
     <footer>
       <div>&copy; 2026 Sigma Atom Education • Video Partner: <strong>@Mathtutor1</strong></div>
-      <div>
-        <a onclick="openPolicyModal('about')">About</a>
-        <a onclick="openPolicyModal('privacy')">Privacy Policy</a>
-        <a onclick="openPolicyModal('terms')">Terms of Use</a>
+      <div style="display:flex; flex-wrap:wrap; gap:14px;">
+        <a style="margin-left:0;" onclick="openPolicyModal('about')">About</a>
+        <a style="margin-left:0;" onclick="openPolicyModal('privacy')">Privacy Policy</a>
+        <a style="margin-left:0;" onclick="openPolicyModal('terms')">Terms of Use</a>
       </div>
     </footer>
   </div>
