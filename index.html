@@ -480,8 +480,8 @@
         <label>Topic Quick-Fill (Optional)</label>
         <select id="topic-presets"></select>
 
-        <label>2. What Do You Want to Learn, Solve, or Simulate?</label>
-        <textarea id="studio-input" rows="7" placeholder="Describe any Math, Physics, or Chemistry topic, question, or simulation (e.g., 'Derivative tangent line animation', 'Double pendulum', 'Stoichiometry limiting reactant')..."></textarea>
+        <label for="studio-input">2. Type Your Topic, Question, or Simulation Here</label>
+        <textarea id="studio-input" rows="7" placeholder="Click here and type anything you want to learn, solve, or simulate (or pick an optional starter topic above)..."></textarea>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
           <button type="button" class="btn" id="btn-lesson">
@@ -890,16 +890,21 @@
       const studioInput = document.getElementById('studio-input');
       const animToggle = document.getElementById('toggle-animation');
 
-      function populatePresets() {
+      function populatePresets(clearInput) {
         const list = presetsBySubject[currentSubject] || [];
         topicSelect.innerHTML = '';
+        const placeholderOpt = document.createElement('option');
+        placeholderOpt.value = '';
+        placeholderOpt.textContent = '-- Pick a starter topic or type your own below --';
+        topicSelect.appendChild(placeholderOpt);
         list.forEach(t => {
           const opt = document.createElement('option');
           opt.value = t;
           opt.textContent = t;
           topicSelect.appendChild(opt);
         });
-        if (list.length > 0) studioInput.value = list[0];
+        topicSelect.value = '';
+        if (clearInput) studioInput.value = '';
       }
 
       document.querySelectorAll('.sub-pill').forEach(pill => {
@@ -907,12 +912,14 @@
           document.querySelectorAll('.sub-pill').forEach(p => p.classList.remove('active'));
           pill.classList.add('active');
           currentSubject = pill.getAttribute('data-sub');
-          populatePresets();
+          populatePresets(false);
         });
       });
 
-      topicSelect.addEventListener('change', () => studioInput.value = topicSelect.value);
-      populatePresets();
+      topicSelect.addEventListener('change', () => {
+        if (topicSelect.value) studioInput.value = topicSelect.value;
+      });
+      populatePresets(true);
 
       // GENERALIZED N-PENDULUM (N = 1..4) & 3-BODY ORBIT RK4 PHYSICS ENGINE
       const rk4Canvas = document.getElementById('rk4-canvas');
