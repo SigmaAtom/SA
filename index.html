@@ -105,7 +105,36 @@
     }
 
     /* Main Content */
-    .main-content { margin-left: 256px; flex: 1; padding: 36px 48px; max-width: 1180px; display: flex; flex-direction: column; min-height: 100vh; }
+    .workspace-shell {
+      margin-left: 256px; flex: 1; display: flex; flex-direction: column; min-height: 100vh;
+      width: calc(100% - 256px); max-width: none;
+    }
+    .workspace-body {
+      display: flex; flex: 1; width: 100%; align-items: flex-start;
+    }
+    .main-content {
+      flex: 1; min-width: 0; padding: 28px 32px; max-width: none;
+      display: flex; flex-direction: column;
+    }
+    .ad-rail {
+      width: 220px; flex-shrink: 0; padding: 28px 20px 28px 0;
+      display: flex; flex-direction: column; gap: 16px; position: sticky; top: 0;
+    }
+    .ad-slot {
+      background: var(--bg-input); border: 1px dashed var(--border); border-radius: 14px;
+      padding: 16px 14px; text-align: center; color: var(--text-muted); min-height: 240px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      font-size: 0.78rem;
+    }
+    .ad-slot-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; text-transform: uppercase;
+      letter-spacing: 0.08em; opacity: 0.75;
+    }
+    .ad-banner-mobile {
+      display: none; margin: 0 20px 16px; padding: 12px 16px; border-radius: 12px;
+      background: var(--bg-input); border: 1px dashed var(--border); color: var(--text-muted);
+      font-size: 0.78rem; text-align: center;
+    }
     .section { display: none; flex: 1; }
     .section.active { display: block; }
 
@@ -146,7 +175,7 @@
       color: var(--text-main); padding: 11px 14px; border-radius: 10px; font-size: 0.94rem; margin-bottom: 14px; outline: none;
       transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    textarea { min-height: 135px; resize: vertical; line-height: 1.5; }
+    textarea { min-height: 190px; resize: vertical; line-height: 1.55; }
     select:focus, input:focus, textarea:focus { border-color: var(--text-muted); box-shadow: 0 0 0 3px var(--shadow); }
 
     .anim-toggle-pill {
@@ -279,11 +308,21 @@
     /* Video & Binder */
     .video-box {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
-      background: var(--bg-input); color: var(--text-main);
-      border: 1px solid var(--border); padding: 18px 20px; border-radius: 14px; margin-top: 18px;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 18px 22px; border-radius: 14px; margin-top: 18px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
-    .video-box:hover { transform: translateY(-2px); box-shadow: 0 6px 14px var(--shadow); }
+    .video-box:hover { transform: translateY(-2px); box-shadow: 0 6px 14px var(--shadow); border-color: var(--text-muted); }
+    .video-cta-btn {
+      background-color: var(--text-main);
+      color: var(--bg-card);
+      border: 1px solid transparent;
+    }
+    .video-cta-btn:hover {
+      opacity: 0.9;
+    }
     .binder-item {
       position: relative; background: var(--bg-input); border: 1px solid var(--border); padding: 16px 18px; border-radius: 12px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;
@@ -335,10 +374,17 @@
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
 
+    @media (max-width: 1120px) {
+      .ad-rail { display: none; }
+      .ad-banner-mobile { display: block; }
+      .main-content { padding: 24px 28px; }
+    }
     @media (max-width: 850px) {
       .sidebar { width: 70px; padding: 16px 8px; }
       .sidebar span, .nav-count, .badge-free { display: none; }
-      .main-content { margin-left: 70px; padding: 20px; }
+      .workspace-shell { margin-left: 70px; width: calc(100% - 70px); }
+      .ad-banner-mobile { margin: 0 16px 12px; }
+      .main-content { padding: 18px 16px; }
       h1 { font-size: 1.8rem; }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .latex-paper { padding: 24px 18px; }
@@ -399,7 +445,9 @@
   </div>
 
   <!-- MAIN CONTENT -->
-  <div class="main-content">
+  <div class="workspace-shell">
+    <div class="workspace-body">
+    <div class="main-content">
 
     <!-- TAB 1: STEM ACADEMY STUDIO -->
     <div id="sec-studio" class="section active">
@@ -421,7 +469,7 @@
         <select id="topic-presets"></select>
 
         <label>2. What Do You Want to Learn, Solve, or Simulate?</label>
-        <textarea id="studio-input" rows="5" placeholder="Describe any Math, Physics, or Chemistry topic, question, or simulation (e.g., 'Derivative tangent line animation', 'Double pendulum', 'Stoichiometry limiting reactant')..."></textarea>
+        <textarea id="studio-input" rows="7" placeholder="Describe any Math, Physics, or Chemistry topic, question, or simulation (e.g., 'Derivative tangent line animation', 'Double pendulum', 'Stoichiometry limiting reactant')..."></textarea>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
           <button type="button" class="btn" id="btn-lesson">
@@ -445,7 +493,7 @@
             <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); font-weight:600;">Recommended Video Lesson</div>
             <h3 id="video-topic-title" style="margin:4px 0; font-size:1rem;">Watch @Mathtutor1</h3>
           </div>
-          <a id="yt-direct-link" href="https://www.youtube.com/@Mathtutor1" target="_blank" class="btn" style="background:#dc2626;">
+          <a id="yt-direct-link" href="https://www.youtube.com/@Mathtutor1" target="_blank" class="btn video-cta-btn">
             <i class="fa-brands fa-youtube"></i> Watch Video
           </a>
         </div>
@@ -559,7 +607,7 @@
           <button type="button" class="sym-btn" data-ins="\pi">π</button>
         </div>
 
-        <textarea id="hw-input" rows="5" placeholder="Paste or type your Math, Physics, or Chemistry homework problem here..."></textarea>
+        <textarea id="hw-input" rows="7" placeholder="Paste or type your Math, Physics, or Chemistry homework problem here..."></textarea>
 
         <button type="button" class="btn" id="btn-solve-hw">
           <i class="fa-solid fa-wand-magic-sparkles"></i> Solve Homework
@@ -612,7 +660,7 @@
         </div>
 
         <label>Extracted / Pasted Study Material</label>
-        <textarea id="study-notes" rows="5" placeholder="Uploaded PDF/DOCX/Image text will appear here automatically, or paste your chapters/syllabus..."></textarea>
+        <textarea id="study-notes" rows="7" placeholder="Uploaded PDF/DOCX/Image text will appear here automatically, or paste your chapters/syllabus..."></textarea>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" class="btn" id="btn-gen-path"><i class="fa-solid fa-map-location-dot"></i> Generate Study Path</button>
@@ -693,6 +741,20 @@
           </div>
         </div>
       </div>
+    </div>
+
+    </div>
+    <aside class="ad-rail" aria-label="Sponsored Placements">
+      <div class="ad-slot" id="sigma-ad-rail-1">
+        <span class="ad-slot-label">Advertisement</span>
+        <strong>Ad Slot Ready</strong>
+        <span>Place 160x600 or responsive display ad code here.</span>
+      </div>
+    </aside>
+    </div>
+
+    <div class="ad-banner-mobile" id="sigma-ad-mobile" aria-label="Sponsored Banner">
+      <span class="ad-slot-label">Advertisement</span> • Responsive ad slot ready for mobile &amp; compact screens
     </div>
 
     <!-- FOOTER -->
@@ -1679,8 +1741,8 @@
         const q = document.getElementById('video-search-input').value.trim();
         if (!q) return showToast("Enter a topic.");
         document.getElementById('video-results-area').innerHTML =
-          '<div class="video-box"><div><h3>@Mathtutor1 Search: "' + q + '"</h3></div>' +
-          '<a href="https://www.youtube.com/@Mathtutor1/search?query=' + encodeURIComponent(q) + '" target="_blank" class="btn" style="background:#dc2626;">Open @Mathtutor1 Videos</a></div>' +
+          '<div class="video-box" style="margin-top:0; margin-bottom:14px; background:var(--bg-input);"><div><h3>@Mathtutor1 Search: "' + q + '"</h3></div>' +
+          '<a href="https://www.youtube.com/@Mathtutor1/search?query=' + encodeURIComponent(q) + '" target="_blank" class="btn video-cta-btn">Open @Mathtutor1 Videos</a></div>' +
           '<div class="video-box" style="background:var(--bg-input); color:var(--text-main); border-color:var(--border);"><div><h3>Broader STEM Videos: "' + q + '"</h3></div>' +
           '<a href="https://www.youtube.com/results?search_query=' + encodeURIComponent(q + ' tutorial') + '" target="_blank" class="btn btn-outline">Search STEM Videos</a></div>';
       });
