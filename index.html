@@ -1636,17 +1636,59 @@
       const clearImgBtn = document.getElementById('btn-clear-hw-image');
       if (clearImgBtn) clearImgBtn.addEventListener('click', clearHwImage);
 
-      function readFileAsBase64(file) {
-        return new Promise((resolve, reject) => {
+      async function prepareImageForBackend(file, maxDimension = 1280, jpegQuality = 0.75) {
+        if (!file || !file.type || !file.type.startsWith("image/")) {
+          throw new Error("Please select a valid image file.");
+        }
+
+        const dataUrl = await new Promise((resolve, reject) => {
           const reader = new FileReader();
-          reader.onload = () => {
-            const result = String(reader.result || '');
-            const base64 = result.includes(',') ? result.split(',')[1] : result;
-            resolve({ dataUrl: result, base64, mimeType: file.type || 'image/jpeg' });
-          };
-          reader.onerror = () => reject(new Error('Could not read image file.'));
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.onerror = () => reject(new Error("Could not read image file."));
           reader.readAsDataURL(file);
         });
+
+        const img = await new Promise((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = () => reject(new Error("Could not decode image."));
+          el.src = dataUrl;
+        });
+
+        let width = img.naturalWidth || img.width || 1;
+        let height = img.naturalHeight || img.height || 1;
+
+        if (width > maxDimension || height > maxDimension) {
+          if (width >= height) {
+            height = Math.max(1, Math.round((height * maxDimension) / width));
+            width = maxDimension;
+          } else {
+            width = Math.max(1, Math.round((width * maxDimension) / height));
+            height = maxDimension;
+          }
+        }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const compressedDataUrl = canvas.toDataURL("image/jpeg", jpegQuality);
+        const commaIndex = compressedDataUrl.indexOf(",");
+        const base64 = commaIndex >= 0 ? compressedDataUrl.slice(commaIndex + 1) : "";
+
+        return {
+          dataUrl: compressedDataUrl,
+          base64,
+          mimeType: "image/jpeg",
+          fileName: file.name,
+          width,
+          height
+        };
       }
 
       function bindUniversalUpload(dropId, inputId, textareaId, labelId, isHomework) {
@@ -1663,17 +1705,25 @@
           try {
             if (file.type.startsWith('image/')) {
               if (isHomework) {
-                label.innerHTML = ' <strong style="color:#d97706;">Attaching photo (' + file.name + ')...</strong>';
-                const { dataUrl, base64, mimeType } = await readFileAsBase64(file);
-                hwImagePayload = { base64, mimeType, fileName: file.name };
+                label.innerHTML = ' <strong style="color:#d97706;">Resizing &amp; compressing photo (' + file.name + ')...</strong>';
+                const prepared = await prepareImageForBackend(file, 1280, 0.75);
+                hwImagePayload = {
+                  base64: prepared.base64,
+                  mimeType: prepared.mimeType,
+                  fileName: prepared.fileName,
+                  width: prepared.width,
+                  height: prepared.height
+                };
 
                 const preview = document.getElementById('hw-image-preview');
                 const imgEl = document.getElementById('hw-preview-img');
                 const nameEl = document.getElementById('hw-preview-name');
-                if (imgEl) imgEl.src = dataUrl;
-                if (nameEl) nameEl.textContent = file.name + ' ready for Vision reading';
+                if (imgEl) imgEl.src = prepared.dataUrl;
+                if (nameEl) {
+                  nameEl.textContent = prepared.fileName + ' (' + prepared.width + 'x' + prepared.height + ' JPEG) ready for Vision';
+                }
                 if (preview) preview.style.display = 'flex';
-                label.innerHTML = ' <strong style="color:#15803d;">Photo attached: ' + file.name + '</strong>';
+                label.innerHTML = ' <strong style="color:#15803d;">Photo compressed: ' + prepared.fileName + ' (' + prepared.width + 'x' + prepared.height + ')</strong>';
               } else {
                 label.innerHTML = ' <strong style="color:#d97706;">Scanning image (' + file.name + ')...</strong>';
                 const res = await Tesseract.recognize(file, 'eng');
@@ -1926,7 +1976,7 @@
       }
 
       const desmosPromptAddon =
-        "\nBecause the user requested an animation, include a [DESMOS]...[/DESMOS] block at the very end containing 2–4 valid Desmos expressions with an animated parameter t (e.g., t = 0) or slider variable so the graph moves visually. Do NOT use $ signs or backticks inside [DESMOS].";
+        "\nInclude [DESMOS]...[/DESMOS] at the end with 2–4 expressions and an animated parameter t (e.g., t = 0). No $ or backticks inside [DESMOS].";
 
       // TAB 1: ACADEMY LESSON & PRACTICE
       async function handleAcademy(type) {
@@ -1963,17 +2013,16 @@
         document.getElementById('toolbar-studio').style.display = 'none';
 
         const animInstruction = wantsAnimation
-          ? " Also include a short ## Visual Animation Guide section explaining what changes as the parameter animates." + desmosPromptAddon
-          : " Do NOT include a [DESMOS] block or visual animation guide.";
+          ? " Include a brief ## Visual Animation Guide." + desmosPromptAddon
+          : " Omit [DESMOS].";
 
         const sysPrompt =
-          "You are an expert " + currentSubject + " educator. Start clear and intuitive, adapting depth to match the user's request. " +
-          "Write a COMPLETE, thorough, un-truncated textbook handout using pure ASCII LaTeX ($...$ for inline, $$...$$ for display, \\ce{...} for chemistry—NEVER Unicode subscripts). " +
-          "For advanced mechanics like double or triple pendulums, derive the full Lagrangian $\\mathcal{L} = T - V$ and the coupled Euler-Lagrange equations of motion clearly. Use ## for headings." + animInstruction;
+          "Expert " + currentSubject + " educator. Write a clear, concise textbook handout using ASCII LaTeX ($...$, $$...$$, \\ce{...} for chemistry; no Unicode subscripts). " +
+          "Use ## headings." + animInstruction;
 
         const userPrompt = type === 'lesson'
-          ? 'Teach a clear, thorough lesson & derivation on "' + topic + '" in ' + currentSubject + '. Include ## Concept & Intuition, ## Governing Equations, ## Worked Examples, and ## Key Takeaways.'
-          : 'Create 5 practice problems on "' + topic + '" in ' + currentSubject + ', followed by ## Complete Step-by-Step Answer Key.';
+          ? 'Lesson on "' + topic + '" in ' + currentSubject + ': ## Concept & Intuition, ## Governing Equations, ## Worked Examples, ## Key Takeaways.'
+          : '5 practice problems on "' + topic + '" in ' + currentSubject + ' with ## Complete Step-by-Step Answer Key.';
 
         runAI(sysPrompt, userPrompt, 'loader-studio', (reply, imageObj, imageSearched, fromCache) => {
           const title = (type === 'lesson' ? currentSubject + ' Lesson: ' : currentSubject + ' Practice: ') + topic.slice(0, 48);
@@ -2011,12 +2060,12 @@
         document.getElementById('toolbar-hw').style.display = 'none';
 
         const sysPrompt = (hwMode === 'step'
-          ? "You are an expert Math, Physics, and Chemistry professor. First, write ## Problem Transcription (if an image is attached, carefully transcribe the handwritten equations, fractions, exponents, and units—flag anything unclear instead of guessing). Next, write ## Given & Unknowns. Then write ## Step-by-Step Solution showing every algebraic or unit-conversion step clearly in pure ASCII LaTeX ($...$ and $$...$$, \\ce{...} for chemistry—NEVER Unicode subscripts). Finally, write ## Final Answer with the result in \\boxed{...} and do a quick sanity check."
-          : "You are a fast STEM answer engine. If an image is attached, transcribe the problem in one short line first, then provide ONLY the final equations/answers cleanly in LaTeX ($...$ and $$...$$ with \\boxed{...}).");
+          ? "STEM tutor. Use ## Problem Transcription (transcribe attached image accurately; note unclear parts), ## Given & Unknowns, ## Step-by-Step Solution, and ## Final Answer with \\boxed{...}. Use ASCII LaTeX ($...$, $$...$$, \\ce{...})."
+          : "Concise STEM solver. If image attached, transcribe briefly, then give final result in LaTeX with \\boxed{...}.");
 
         const userPrompt = problem
-          ? "Solve this STEM homework problem carefully:\n\n" + problem
-          : "Please transcribe and solve the handwritten STEM problem in the attached image.";
+          ? "Solve clearly:\n\n" + problem
+          : "Transcribe and solve the STEM problem in the attached image.";
 
         runAI(
           sysPrompt,
@@ -2130,7 +2179,7 @@
           const allowed = await checkRepeatPromptGuard(cacheKey);
           if (!allowed) return;
         }
-        runAI("Create a structured STEM Study Path with ## headings and pure ASCII LaTeX ($...$).", "Build a study path from:\n\n" + notes, 'loader-study', (reply, imageObj, imageSearched, fromCache) => {
+        runAI("Concise STEM Study Path with ## headings and ASCII LaTeX ($...$).", "Study path from:\n\n" + notes, 'loader-study', (reply, imageObj, imageSearched, fromCache) => {
           renderDocument('path', 'Personalized STEM Study Roadmap', 'Generated from Course Notes', reply, null, false, imageObj, imageSearched);
           showToast(fromCache ? "Loaded cached study path (0 new tokens used)." : "Study path ready!");
         }, false, cacheKey);
