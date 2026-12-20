@@ -395,6 +395,19 @@
       max-width: 650px; width: 100%; padding: 28px; max-height: 85vh; overflow-y: auto;
     }
 
+    .confirm-modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+      z-index: 1100; justify-content: center; align-items: center; padding: 20px;
+    }
+    .confirm-modal-box {
+      background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);
+      border-radius: 16px; max-width: 440px; width: 100%; padding: 22px 24px;
+      box-shadow: 0 14px 34px var(--hover-shadow);
+    }
+    .confirm-modal-actions {
+      display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
@@ -807,6 +820,21 @@
     </div>
   </div>
 
+  <!-- CUSTOM CONFIRMATION MODAL -->
+  <div class="confirm-modal-backdrop" id="sigma-confirm-modal">
+    <div class="confirm-modal-box" role="dialog" aria-modal="true" aria-labelledby="sigma-confirm-title">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+        <i class="fa-solid fa-circle-info" style="color:var(--physics); font-size:1.1rem;"></i>
+        <h3 id="sigma-confirm-title" style="font-size:1.05rem; margin:0;">Animation Check</h3>
+      </div>
+      <p id="sigma-confirm-message" style="color:var(--text-muted); font-size:0.93rem; line-height:1.55; margin:0;"></p>
+      <div class="confirm-modal-actions">
+        <button type="button" class="btn btn-outline" id="sigma-confirm-cancel">Keep OFF</button>
+        <button type="button" class="btn" id="sigma-confirm-ok">Turn ON Anyway</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // DEPLOYED GOOGLE APPS SCRIPT WEB APP URL:
     const SIGMA_ATOM_API_URL = "https://script.google.com/macros/s/AKfycbz_08Pssvj-GbKk32LwXHwqVwJ-s5dewQpCu80sS_zMdsMgnSRvKz5-LaZ8UXaoPYAnaA/exec";
@@ -906,6 +934,38 @@
         "balancing", "equation", "nomenclature", "empirical formula"
       ];
 
+      function showConfirmModal(message, options) {
+        const opts = options || {};
+        const backdrop = document.getElementById('sigma-confirm-modal');
+        const titleEl = document.getElementById('sigma-confirm-title');
+        const msgEl = document.getElementById('sigma-confirm-message');
+        const okBtn = document.getElementById('sigma-confirm-ok');
+        const cancelBtn = document.getElementById('sigma-confirm-cancel');
+
+        titleEl.textContent = opts.title || 'Animation Check';
+        msgEl.textContent = message;
+        okBtn.textContent = opts.okText || 'Turn ON Anyway';
+        cancelBtn.textContent = opts.cancelText || 'Keep OFF';
+        backdrop.style.display = 'flex';
+
+        return new Promise(resolve => {
+          function cleanup(result) {
+            backdrop.style.display = 'none';
+            okBtn.removeEventListener('click', onOk);
+            cancelBtn.removeEventListener('click', onCancel);
+            backdrop.removeEventListener('click', onBackdrop);
+            resolve(result);
+          }
+          function onOk() { cleanup(true); }
+          function onCancel() { cleanup(false); }
+          function onBackdrop(e) { if (e.target === backdrop) cleanup(false); }
+
+          okBtn.addEventListener('click', onOk);
+          cancelBtn.addEventListener('click', onCancel);
+          backdrop.addEventListener('click', onBackdrop);
+        });
+      }
+
       function looksNonGraphingOrChemistry(subject, text) {
         const combined = ((subject || "") + " " + (text || "")).toLowerCase();
         if ((subject || "").toLowerCase() === "chemistry") return true;
@@ -918,11 +978,11 @@
       if (animToggle) animToggle.checked = false;
 
       if (animToggle) {
-        animToggle.addEventListener('change', () => {
+        animToggle.addEventListener('change', async () => {
           if (!animToggle.checked) return;
           const userText = studioInput.value.trim();
           if (looksNonGraphingOrChemistry(currentSubject, userText)) {
-            const ok = window.confirm(
+            const ok = await showConfirmModal(
               "This looks like a chemistry or non-graphing question and may not have a useful animation. Are you sure you want to turn animations ON?"
             );
             if (!ok) {
@@ -1215,11 +1275,11 @@
       }
       simModeSelect.addEventListener('change', () => switchVisualEngine(simModeSelect.value));
       document.getElementById('btn-close-sim').addEventListener('click', () => { simCard.style.display = 'none'; });
-      document.getElementById('btn-toggle-sim').addEventListener('click', () => {
+      document.getElementById('btn-toggle-sim').addEventListener('click', async () => {
         if (simCard.style.display === 'none') {
           if (animToggle && !animToggle.checked) {
             if (looksNonGraphingOrChemistry(currentSubject, studioInput.value.trim())) {
-              const ok = window.confirm(
+              const ok = await showConfirmModal(
                 "This looks like a chemistry or non-graphing question and may not have a useful animation. Open the visual lab anyway?"
               );
               if (!ok) return;
@@ -1491,7 +1551,6 @@
         const outputEl = document.getElementById('output-' + key);
         const toolbarEl = document.getElementById('toolbar-' + key);
 
-        // Protect math segments before running emphasis replacements so * inside math/text stays clean
         const mathTokens = [];
         let protectedText = rawText.replace(/\$\$([\s\S]*?)\$\$|\\\[([\s\S]*?)\\\]|\$([^$\n]+?)\$|\\\(([^)\n]+?)\\\)/g, (match, d1, d2, i1, i2) => {
           const isDisplay = d1 !== undefined || d2 !== undefined;
@@ -1630,13 +1689,13 @@
         "\nBecause the user requested an animation, include a [DESMOS]...[/DESMOS] block at the very end containing 2–4 valid Desmos expressions with an animated parameter t (e.g., t = 0) or slider variable so the graph moves visually. Do NOT use $ signs or backticks inside [DESMOS].";
 
       // TAB 1: ACADEMY LESSON & PRACTICE
-      function handleAcademy(type) {
+      async function handleAcademy(type) {
         const topic = studioInput.value.trim();
         if (!topic) return showToast("Please enter a Math, Physics, or Chemistry topic first.");
 
         let wantsAnimation = !!(animToggle && animToggle.checked);
         if (wantsAnimation && looksNonGraphingOrChemistry(currentSubject, topic)) {
-          const ok = window.confirm(
+          const ok = await showConfirmModal(
             "This looks like a chemistry or non-graphing question and may not have a useful animation. Continue with animations ON?"
           );
           if (!ok) {
