@@ -361,6 +361,26 @@
     }
     .file-drop:hover { border-color: var(--text-main); transform: translateY(-1px); }
 
+    .hw-image-preview {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hw-image-preview img {
+      max-height: 96px;
+      max-width: 180px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      object-fit: contain;
+    }
+
     .status-toast {
       position: fixed; bottom: 20px; right: 20px; background: var(--bg-card); color: var(--text-main);
       border: 1px solid var(--border); padding: 12px 18px; border-radius: 12px;
@@ -637,6 +657,16 @@
           <i class="fa-solid fa-cloud-arrow-up"></i>
           <span id="hw-file-label"> Click to upload Image (.png, .jpg), PDF (.pdf), Word (.docx), or Text (.txt)</span>
           <input type="file" id="hw-file" accept="image/*,.pdf,.docx,.txt,.md,.csv" style="display:none">
+        </div>
+
+        <div class="hw-image-preview" id="hw-image-preview">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <img id="hw-preview-img" alt="Uploaded homework photo">
+            <span id="hw-preview-name" style="font-size:0.85rem; color:var(--text-muted);">Image attached for Vision reading</span>
+          </div>
+          <button type="button" class="btn btn-outline" id="btn-clear-hw-image" style="padding:5px 10px; font-size:0.8rem;">
+            Remove Photo
+          </button>
         </div>
 
         <div class="symbol-bar" id="symbol-bar">
@@ -959,6 +989,7 @@
 
       let currentSubject = "Math";
       let hwMode = "step";
+      let hwImagePayload = null;
       let isRequestInFlight = false;
       let lastSentSig = "";
       let lastSentAt = 0;
@@ -1590,7 +1621,35 @@
         });
       });
 
-      function bindUniversalUpload(dropId, inputId, textareaId, labelId) {
+      function clearHwImage() {
+        hwImagePayload = null;
+        const preview = document.getElementById('hw-image-preview');
+        const imgEl = document.getElementById('hw-preview-img');
+        const label = document.getElementById('hw-file-label');
+        const input = document.getElementById('hw-file');
+        if (preview) preview.style.display = 'none';
+        if (imgEl) imgEl.removeAttribute('src');
+        if (input) input.value = '';
+        if (label) label.textContent = ' Click to upload Image (.png, .jpg), PDF (.pdf), Word (.docx), or Text (.txt)';
+      }
+
+      const clearImgBtn = document.getElementById('btn-clear-hw-image');
+      if (clearImgBtn) clearImgBtn.addEventListener('click', clearHwImage);
+
+      function readFileAsBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const result = String(reader.result || '');
+            const base64 = result.includes(',') ? result.split(',')[1] : result;
+            resolve({ dataUrl: result, base64, mimeType: file.type || 'image/jpeg' });
+          };
+          reader.onerror = () => reject(new Error('Could not read image file.'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function bindUniversalUpload(dropId, inputId, textareaId, labelId, isHomework) {
         const drop = document.getElementById(dropId);
         const input = document.getElementById(inputId);
         const label = document.getElementById(labelId);
@@ -1603,10 +1662,24 @@
           const fileName = file.name.toLowerCase();
           try {
             if (file.type.startsWith('image/')) {
-              label.innerHTML = ' <strong style="color:#d97706;">Scanning image (' + file.name + ')...</strong>';
-              const res = await Tesseract.recognize(file, 'eng');
-              textarea.value = res.data.text.trim();
-              label.innerHTML = ' <strong style="color:#15803d;">Image Scanned: ' + file.name + '</strong>';
+              if (isHomework) {
+                label.innerHTML = ' <strong style="color:#d97706;">Attaching photo (' + file.name + ')...</strong>';
+                const { dataUrl, base64, mimeType } = await readFileAsBase64(file);
+                hwImagePayload = { base64, mimeType, fileName: file.name };
+
+                const preview = document.getElementById('hw-image-preview');
+                const imgEl = document.getElementById('hw-preview-img');
+                const nameEl = document.getElementById('hw-preview-name');
+                if (imgEl) imgEl.src = dataUrl;
+                if (nameEl) nameEl.textContent = file.name + ' ready for Vision reading';
+                if (preview) preview.style.display = 'flex';
+                label.innerHTML = ' <strong style="color:#15803d;">Photo attached: ' + file.name + '</strong>';
+              } else {
+                label.innerHTML = ' <strong style="color:#d97706;">Scanning image (' + file.name + ')...</strong>';
+                const res = await Tesseract.recognize(file, 'eng');
+                textarea.value = res.data.text.trim();
+                label.innerHTML = ' <strong style="color:#15803d;">Image Scanned: ' + file.name + '</strong>';
+              }
             } else if (fileName.endsWith('.pdf')) {
               label.innerHTML = ' <strong style="color:#d97706;">Extracting PDF (' + file.name + ')...</strong>';
               pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -1637,8 +1710,8 @@
           }
         });
       }
-      bindUniversalUpload('hw-dropzone', 'hw-file', 'hw-input', 'hw-file-label');
-      bindUniversalUpload('study-dropzone', 'study-file', 'study-notes', 'study-file-label');
+      bindUniversalUpload('hw-dropzone', 'hw-file', 'hw-input', 'hw-file-label', true);
+      bindUniversalUpload('study-dropzone', 'study-file', 'study-notes', 'study-file-label', false);
 
       function normalizeLatexString(str) {
         return String(str || '').replace(/\\\\(?=[a-zA-Z0-9{}\[\]()^_])/g, '\\');
@@ -1753,7 +1826,7 @@
         }
       }
 
-      async function runAI(systemPrompt, userPrompt, loaderId, onSuccess, includeImage, cacheKey) {
+      async function runAI(systemPrompt, userPrompt, loaderId, onSuccess, includeImage, cacheKey, imageData) {
         const wantsImg = Boolean(includeImage);
 
         if (cacheKey) {
@@ -1783,15 +1856,20 @@
 
         if (SIGMA_ATOM_API_URL && SIGMA_ATOM_API_URL.startsWith("https://script.google.com/")) {
           try {
+            const payload = {
+              systemPrompt,
+              userPrompt,
+              includeImage: wantsImg
+            };
+            if (imageData && imageData.base64) {
+              payload.imageBase64 = imageData.base64;
+              payload.imageMimeType = imageData.mimeType || 'image/jpeg';
+            }
             const res = await fetch(SIGMA_ATOM_API_URL, {
               method: "POST",
               redirect: "follow",
               headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify({
-                systemPrompt,
-                userPrompt,
-                includeImage: wantsImg
-              })
+              body: JSON.stringify(payload)
             });
             const data = await res.json();
             if (data && data.success && data.data) {
@@ -1917,9 +1995,12 @@
       // TAB 2: HOMEWORK SOLVER
       document.getElementById('btn-solve-hw').addEventListener('click', async () => {
         const problem = hwInput.value.trim();
-        if (!problem) return showToast("Please enter or upload a Math, Physics, or Chemistry homework problem.");
+        if (!problem && !hwImagePayload) {
+          return showToast("Please upload a photo or type a Math, Physics, or Chemistry problem.");
+        }
 
-        const cacheKey = normalizePromptKey(["hw", hwMode, problem]);
+        const cacheSeed = problem + (hwImagePayload ? "::img::" + hwImagePayload.fileName + "::" + hwImagePayload.base64.slice(0, 64) : "");
+        const cacheKey = normalizePromptKey(["hw", hwMode, cacheSeed]);
         const cached = readPromptCache(cacheKey);
         if (!cached) {
           const allowed = await checkRepeatPromptGuard(cacheKey);
@@ -1930,14 +2011,26 @@
         document.getElementById('toolbar-hw').style.display = 'none';
 
         const sysPrompt = (hwMode === 'step'
-          ? "You are an expert Math, Physics, and Chemistry professor writing a complete LaTeX solution sheet. Use pure ASCII LaTeX ($...$ and $$...$$, \\ce{...} for chemistry—NEVER Unicode subscripts). Box key results with \\boxed{...}."
-          : "You are a fast STEM answer engine. Provide ONLY the final equations/answers formatted cleanly in LaTeX ($...$ and $$...$$ with \\boxed{...}).");
+          ? "You are an expert Math, Physics, and Chemistry professor. First, write ## Problem Transcription (if an image is attached, carefully transcribe the handwritten equations, fractions, exponents, and units—flag anything unclear instead of guessing). Next, write ## Given & Unknowns. Then write ## Step-by-Step Solution showing every algebraic or unit-conversion step clearly in pure ASCII LaTeX ($...$ and $$...$$, \\ce{...} for chemistry—NEVER Unicode subscripts). Finally, write ## Final Answer with the result in \\boxed{...} and do a quick sanity check."
+          : "You are a fast STEM answer engine. If an image is attached, transcribe the problem in one short line first, then provide ONLY the final equations/answers cleanly in LaTeX ($...$ and $$...$$ with \\boxed{...}).");
 
-        runAI(sysPrompt, "Solve this STEM homework problem:\n\n" + problem, 'loader-hw', (reply, imageObj, imageSearched, fromCache) => {
-          const label = hwMode === 'step' ? 'Step-by-Step Derivation & Solution' : 'Quick Answer Check';
-          renderDocument('hw', 'Sigma Atom Homework Solution Sheet', label, reply, null, false, imageObj, imageSearched);
-          showToast(fromCache ? "Loaded cached solution (0 new tokens used)." : "Homework solution ready!");
-        }, true, cacheKey);
+        const userPrompt = problem
+          ? "Solve this STEM homework problem carefully:\n\n" + problem
+          : "Please transcribe and solve the handwritten STEM problem in the attached image.";
+
+        runAI(
+          sysPrompt,
+          userPrompt,
+          'loader-hw',
+          (reply, imageObj, imageSearched, fromCache) => {
+            const label = hwMode === 'step' ? 'Step-by-Step Derivation & Solution' : 'Quick Answer Check';
+            renderDocument('hw', 'Sigma Atom Homework Solution Sheet', label, reply, null, false, imageObj, imageSearched);
+            showToast(fromCache ? "Loaded cached solution (0 new tokens used)." : "Homework solution ready!");
+          },
+          true,
+          cacheKey,
+          hwImagePayload
+        );
       });
 
       function exportCleanPDF(elementId, filename) {
