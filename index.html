@@ -278,8 +278,8 @@
       margin: 0 0 22px; padding-bottom: 18px; border-bottom: 1px solid #e5e7eb;
     }
     .commons-media-box img {
-      max-width: 100%; max-height: 360px; width: auto; height: auto;
-      border-radius: 8px; display: block; margin: 0 auto 10px;
+      max-width: 100%; max-height: 400px; width: auto; height: auto;
+      border-radius: 8px; display: block; margin: 0 auto 10px; border: 1px solid #e5e7eb;
     }
     .commons-credit-text {
       font-size: 0.9rem; color: #374151; text-align: center;
@@ -574,7 +574,7 @@
 
         <div class="loader" id="loader-studio">
           <div class="spinner"></div>
-          <span>Building lesson and typesetting handout...</span>
+          <span>Building lesson, generating diagram, and typesetting handout...</span>
         </div>
 
         <!-- CORRELATED VISUAL SIMULATION CARD -->
@@ -901,7 +901,7 @@
     const SIGMA_ATOM_API_URL = "https://script.google.com/macros/s/AKfycbz_08Pssvj-GbKk32LwXHwqVwJ-s5dewQpCu80sS_zMdsMgnSRvKz5-LaZ8UXaoPYAnaA/exec";
 
     const ANIMATION_WARNING_TEXT = "This question may not have a useful animation. Are you sure you want to turn animations ON?";
-    const PROMPT_CACHE_KEY = "sigmaatom_prompt_cache_v3";
+    const PROMPT_CACHE_KEY = "sigmaatom_prompt_cache_v4";
     const PROMPT_CACHE_MAX = 25;
 
     function showToast(msg) {
@@ -964,6 +964,18 @@
       }
     }
 
+    function buildDiagramGenerationPrompt(topicText, subject) {
+      const cleanTopic = String(topicText || "").trim();
+      const cleanSub = String(subject || "STEM").trim();
+      return (
+        "Clean, high-resolution educational diagram on a solid white background for a " +
+        cleanSub +
+        " handout illustrating: " +
+        cleanTopic +
+        ". Use crisp dark lines, clear high-contrast labels, accurate scientific/mathematical structure, and no cluttered background."
+      );
+    }
+
     document.addEventListener("DOMContentLoaded", function() {
       try {
       const themeBtn = document.getElementById('btn-theme-toggle');
@@ -1013,7 +1025,6 @@
         actionButtons.forEach(btn => { btn.disabled = busy; });
       }
 
-      // Returns true for 2-button dialogs, or "reload" | "recreate" | "cancel" when extraText is passed
       function showConfirmModal(message, options) {
         const opts = options || {};
         const backdrop = document.getElementById('sigma-confirm-modal');
@@ -1071,7 +1082,7 @@
         }
 
         const choice = await showConfirmModal(
-          "You already generated this " + (itemLabel || "item") + " earlier. Did the previous one load properly with clean math/LaTeX, or would you like to recreate it?",
+          "You already generated this " + (itemLabel || "item") + " earlier. Did the previous one load properly with clean math/LaTeX and diagram, or would you like to recreate it?",
           {
             title: "Saved Result Found",
             cancelText: "Cancel",
@@ -1827,191 +1838,32 @@
         }
       }
 
-      function hexVertices(cx, cy, r) {
-        return Array.from({ length: 6 }, (_, i) => {
-          const angle = (-90 + i * 60) * (Math.PI / 180);
-          return [
-            (cx + r * Math.cos(angle)).toFixed(1),
-            (cy + r * Math.sin(angle)).toFixed(1)
-          ];
-        });
-      }
-
-      function buildBenzeHexSvg(cx, cy, r, altBonds) {
-        const v = hexVertices(cx, cy, r);
-        const poly = v.map(pt => pt.join(",")).join(" ");
-        let bonds = "";
-        for (let i = 0; i < 6; i++) {
-          const [x1, y1] = v[i].map(Number);
-          const [x2, y2] = v[(i + 1) % 6].map(Number);
-          if (i % 2 === (altBonds ? 1 : 0)) {
-            const dx = x2 - x1;
-            const dy = y2 - y1;
-            const len = Math.hypot(dx, dy) || 1;
-            const nx = -dy / len;
-            const ny = dx / len;
-            const cxMid = (x1 + x2) / 2;
-            const cyMid = (y1 + y2) / 2;
-            const sign = ((cxMid - cx) * nx + (cyMid - cy) * ny) < 0 ? 1 : -1;
-            const offset = 5.5 * sign;
-            const trim = 0.14;
-            const ax = x1 + dx * trim + nx * offset;
-            const ay = y1 + dy * trim + ny * offset;
-            const bx = x2 - dx * trim + nx * offset;
-            const by = y2 - dy * trim + ny * offset;
-            bonds += '<line x1="' + ax.toFixed(1) + '" y1="' + ay.toFixed(1) + '" x2="' + bx.toFixed(1) + '" y2="' + by.toFixed(1) + '" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>';
-          }
-        }
-        return (
-          '<polygon points="' + poly + '" fill="#ffffff" stroke="#111827" stroke-width="3.2" stroke-linejoin="round"/>' +
-          bonds
-        );
-      }
-
-      function buildLocalStemDiagram(topicText, subject) {
-        const q = String(topicText || "").toLowerCase();
-        const sub = String(subject || "").toLowerCase();
-
-        if (q.includes("benzene") || q.includes("resonance") || q.includes("aromatic") || q.includes("kekule")) {
-          const hybridPoly = hexVertices(462, 108, 44).map(p => p.join(",")).join(" ");
-          return (
-            '<div class="commons-media-box">' +
-            '<svg viewBox="0 0 560 195" width="100%" style="max-width:600px; display:block; margin:0 auto 8px; background:#ffffff; border:1px solid #e5e7eb; border-radius:8px;">' +
-            '<text x="210" y="34" text-anchor="middle" font-size="16" fill="#111827" font-weight="500">Kekule structures</text>' +
-            buildBenzeHexSvg(102, 108, 44, false) +
-            '<line x1="158" y1="108" x2="196" y2="108" stroke="#111827" stroke-width="2.4"/>' +
-            '<polyline points="165,102 158,108 165,114" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
-            '<polyline points="189,102 196,108 189,114" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
-            buildBenzeHexSvg(254, 108, 44, true) +
-            '<text x="178" y="175" text-anchor="middle" font-size="12.5" fill="#111827">Two equivalent resonating structures of benzene.</text>' +
-            '<line x1="330" y1="98" x2="366" y2="98" stroke="#111827" stroke-width="2.6"/>' +
-            '<line x1="330" y1="108" x2="366" y2="108" stroke="#111827" stroke-width="2.6"/>' +
-            '<line x1="330" y1="118" x2="366" y2="118" stroke="#111827" stroke-width="2.6"/>' +
-            '<polygon points="' + hybridPoly + '" fill="#ffffff" stroke="#111827" stroke-width="3.2" stroke-linejoin="round"/>' +
-            '<circle cx="462" cy="108" r="20" fill="none" stroke="#111827" stroke-width="3"/>' +
-            '<text x="462" y="175" text-anchor="middle" font-size="12.5" fill="#111827">Resonance hybrid</text>' +
-            '</svg>' +
-            '<div class="commons-note-text">Zero-token local benzene resonance diagram generated in browser.</div>' +
-            '</div>'
-          );
-        }
-
-        if (q.includes("h2o") || q.includes("water molecule") || q.includes("bent geometry") || q.includes("vsepr")) {
-          return (
-            '<div class="commons-media-box">' +
-            '<svg viewBox="0 0 420 185" width="100%" style="max-width:460px; display:block; margin:0 auto 8px; background:#ffffff; border:1px solid #e5e7eb; border-radius:8px;">' +
-            '<line x1="210" y1="68" x2="125" y2="135" stroke="#111827" stroke-width="3"/>' +
-            '<line x1="210" y1="68" x2="295" y2="135" stroke="#111827" stroke-width="3"/>' +
-            '<circle cx="210" cy="68" r="22" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>' +
-            '<text x="210" y="72" text-anchor="middle" font-size="13" fill="#991b1b" font-weight="bold">O</text>' +
-            '<circle cx="122" cy="138" r="17" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>' +
-            '<text x="122" y="142" text-anchor="middle" font-size="12" fill="#1e3a8a" font-weight="bold">H</text>' +
-            '<circle cx="298" cy="138" r="17" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>' +
-            '<text x="298" y="142" text-anchor="middle" font-size="12" fill="#1e3a8a" font-weight="bold">H</text>' +
-            '<text x="210" y="168" text-anchor="middle" font-size="11.5" fill="#374151">Bent molecular shape (~104.5° bond angle)</text>' +
-            '</svg>' +
-            '<div class="commons-note-text">Zero-token local molecular geometry diagram generated in browser.</div>' +
-            '</div>'
-          );
-        }
-
-        if (q.includes("titration") || q.includes("ph") || q.includes("acid") || q.includes("base") || q.includes("buffer")) {
-          return (
-            '<div class="commons-media-box">' +
-            '<svg viewBox="0 0 420 210" width="100%" style="max-width:460px; display:block; margin:0 auto 8px; background:#ffffff; border:1px solid #e5e7eb; border-radius:8px;">' +
-            '<line x1="55" y1="175" x2="385" y2="175" stroke="#374151" stroke-width="2"/>' +
-            '<line x1="55" y1="25" x2="55" y2="175" stroke="#374151" stroke-width="2"/>' +
-            '<path d="M 65 148 Q 185 142, 215 100 T 370 38" fill="none" stroke="#4338ca" stroke-width="3"/>' +
-            '<line x1="215" y1="100" x2="215" y2="175" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 4"/>' +
-            '<text x="220" y="193" font-size="11" fill="#374151">Volume Added (mL)</text>' +
-            '<text x="14" y="105" font-size="11" fill="#374151" transform="rotate(-90 14 105)">pH</text>' +
-            '<text x="224" y="96" font-size="11" fill="#16a34a" font-weight="bold">Equivalence</text>' +
-            '</svg>' +
-            '<div class="commons-note-text">Zero-token local titration &amp; pH curve diagram generated in browser.</div>' +
-            '</div>'
-          );
-        }
-
-        if (q.includes("force") || q.includes("incline") || q.includes("gravity") || q.includes("pendulum") || q.includes("friction")) {
-          return (
-            '<div class="commons-media-box">' +
-            '<svg viewBox="0 0 420 210" width="100%" style="max-width:460px; display:block; margin:0 auto 8px; background:#ffffff; border:1px solid #e5e7eb; border-radius:8px;">' +
-            '<polygon points="50,170 340,170 340,65" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>' +
-            '<rect x="175" y="96" width="44" height="44" transform="rotate(-20 197 118)" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>' +
-            '<line x1="197" y1="118" x2="197" y2="182" stroke="#dc2626" stroke-width="2.5"/>' +
-            '<text x="204" y="178" font-size="11" fill="#dc2626" font-weight="bold">mg (Gravity)</text>' +
-            '<line x1="197" y1="118" x2="177" y2="64" stroke="#0f766e" stroke-width="2.5"/>' +
-            '<text x="92" y="72" font-size="11" fill="#0f766e" font-weight="bold">Normal Force (N)</text>' +
-            '</svg>' +
-            '<div class="commons-note-text">Zero-token local force &amp; incline diagram generated in browser.</div>' +
-            '</div>'
-          );
-        }
-
-        if (q.includes("wave") || q.includes("wavelength") || q.includes("frequency") || q.includes("harmonic")) {
-          return (
-            '<div class="commons-media-box">' +
-            '<svg viewBox="0 0 440 180" width="100%" style="max-width:480px; display:block; margin:0 auto 8px; background:#ffffff; border:1px solid #e5e7eb; border-radius:8px;">' +
-            '<line x1="30" y1="90" x2="410" y2="90" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4 4"/>' +
-            '<path d="M 35 90 Q 82 25, 130 90 T 225 90 T 320 90 T 405 90" fill="none" stroke="#0f766e" stroke-width="2.8"/>' +
-            '<line x1="130" y1="36" x2="320" y2="36" stroke="#dc2626" stroke-width="1.8"/>' +
-            '<text x="225" y="28" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="bold">Wavelength (λ)</text>' +
-            '<text x="82" y="54" text-anchor="middle" font-size="10" fill="#0f766e">Crest (+A)</text>' +
-            '<text x="177" y="138" text-anchor="middle" font-size="10" fill="#0f766e">Trough (-A)</text>' +
-            '</svg>' +
-            '<div class="commons-note-text">Zero-token local wave diagram generated in browser.</div>' +
-            '</div>'
-          );
-        }
-
-        if (sub === "chemistry" || q.includes("stoichiometry") || q.includes("mole") || q.includes("reaction") || q.includes("bond")) {
-          return (
-            '<div class="commons-media-box">' +
-            '<svg viewBox="0 0 420 175" width="100%" style="max-width:460px; display:block; margin:0 auto 8px; background:#ffffff; border:1px solid #e5e7eb; border-radius:8px;">' +
-            '<rect x="25" y="55" width="110" height="56" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.8"/>' +
-            '<text x="80" y="80" text-anchor="middle" font-size="11" fill="#1e1b4b" font-weight="bold">Reactants</text>' +
-            '<text x="80" y="97" text-anchor="middle" font-size="10" fill="#4338ca">Moles / Mass</text>' +
-            '<line x1="142" y1="83" x2="176" y2="83" stroke="#374151" stroke-width="2"/>' +
-            '<rect x="182" y="55" width="106" height="56" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"/>' +
-            '<text x="235" y="80" text-anchor="middle" font-size="11" fill="#064e3b" font-weight="bold">Mole Ratio</text>' +
-            '<text x="235" y="97" text-anchor="middle" font-size="10" fill="#16a34a">Balanced Eq.</text>' +
-            '<line x1="294" y1="83" x2="324" y2="83" stroke="#374151" stroke-width="2"/>' +
-            '<rect x="330" y="55" width="72" height="56" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>' +
-            '<text x="366" y="80" text-anchor="middle" font-size="11" fill="#78350f" font-weight="bold">Product</text>' +
-            '<text x="366" y="97" text-anchor="middle" font-size="10" fill="#b45309">Yield</text>' +
-            '</svg>' +
-            '<div class="commons-note-text">Zero-token local reaction &amp; mole flow diagram generated in browser.</div>' +
-            '</div>'
-          );
-        }
-
-        return "";
-      }
-
-      function buildCommonsMediaHtml(imageObj, imageSearched, fallbackTopic, fallbackSubject) {
-        if (!imageObj || !imageObj.url || !imageObj.sourceUrl) {
-          const localDiagram = buildLocalStemDiagram(fallbackTopic, fallbackSubject);
-          if (localDiagram) return localDiagram;
+      function buildGeneratedImageHtml(imageObj, imageSearched) {
+        if (!imageObj || !imageObj.url) {
           if (!imageSearched) return '';
           return (
             '<div class="commons-media-box">' +
-            '<div class="commons-note-text">No external image matched this topic—try enabling visual lab or animation if helpful.</div>' +
+            '<div class="commons-note-text">Diagram generation did not return an image for this run—connect image generation in your backend or try Recreate.</div>' +
             '</div>'
           );
         }
+
         const safeUrl = String(imageObj.url).replace(/"/g, '&quot;');
-        const safeSource = String(imageObj.sourceUrl).replace(/"/g, '&quot;');
-        const safeTitle = String(imageObj.title || 'Educational reference image').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        const safeArtist = String(imageObj.artist || 'Wikimedia Commons contributor').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        const safeLicense = String(imageObj.license || 'Open License').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const safeTitle = String(imageObj.title || 'Generated STEM diagram').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const safeArtist = String(imageObj.artist || 'Generated Diagram').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const safeSource = imageObj.sourceUrl ? String(imageObj.sourceUrl).replace(/"/g, '&quot;') : '';
+
+        const creditLink = safeSource
+          ? ' • <a href="' + safeSource + '" target="_blank" rel="noopener noreferrer">Source</a>'
+          : '';
 
         return (
           '<div class="commons-media-box">' +
           '<img src="' + safeUrl + '" alt="' + safeTitle + '">' +
           '<div class="commons-credit-text">' +
-          '<strong>Creator:</strong> ' + safeArtist + ' • ' +
-          '<strong>License:</strong> ' + safeLicense + ' • ' +
-          '<a href="' + safeSource + '" target="_blank" rel="noopener noreferrer">Source on Wikimedia Commons</a>' +
+          '<strong>Diagram:</strong> ' + safeTitle + ' • ' +
+          '<strong>By:</strong> ' + safeArtist +
+          creditLink +
           '</div>' +
           '</div>'
         );
@@ -2045,7 +1897,6 @@
           return token;
         });
 
-        // Clean any stray unpaired $ signs so they never leak raw into prose
         protectedText = protectedText.replace(/\$/g, '');
 
         let safeText = protectedText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -2071,7 +1922,7 @@
         outputEl.innerHTML =
           '<h1 class="doc-title">' + docTitle + '</h1>' +
           '<div class="doc-meta">' + subtitleText + '</div>' +
-          buildCommonsMediaHtml(imageObj, imageSearched, originalQuery || docTitle, currentSubject) +
+          buildGeneratedImageHtml(imageObj, imageSearched) +
           formattedBlocks;
 
         toolbarEl.style.display = 'flex';
@@ -2083,6 +1934,7 @@
         const opts = options || {};
         const forceRecreate = Boolean(opts.forceRecreate);
         const preloadedEntry = opts.preloadedEntry || null;
+        const diagramPrompt = opts.diagramPrompt || "";
 
         if (!forceRecreate && preloadedEntry && preloadedEntry.data) {
           onSuccess(preloadedEntry.data, preloadedEntry.image || null, Boolean(preloadedEntry.imageSearched), true);
@@ -2119,7 +1971,9 @@
             const payload = {
               systemPrompt,
               userPrompt,
-              includeImage: wantsImg
+              includeImage: wantsImg,
+              generateImage: wantsImg,
+              diagramPrompt: diagramPrompt
             };
             if (imageData && imageData.base64) {
               payload.imageBase64 = imageData.base64;
@@ -2230,6 +2084,8 @@
           ? 'Lesson on "' + topic + '" in ' + currentSubject + ': ## Concept & Intuition, ## Governing Equations, ## Worked Examples, ## Key Takeaways.'
           : '5 practice problems on "' + topic + '" in ' + currentSubject + ' with ## Complete Step-by-Step Answer Key.';
 
+        const diagramPrompt = buildDiagramGenerationPrompt(topic, currentSubject);
+
         runAI(
           sysPrompt,
           userPrompt,
@@ -2252,7 +2108,8 @@
           null,
           {
             forceRecreate: decision.action === "recreate",
-            preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null
+            preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null,
+            diagramPrompt: diagramPrompt
           }
         );
       }
@@ -2290,7 +2147,7 @@
             renderDocument('hw', 'Sigma Atom Homework Solution Sheet', label, reply, problem || null, false, imageObj, imageSearched);
             showToast(fromCache ? "Loaded saved solution (0 new tokens used)." : "Fresh homework solution ready!");
           },
-          true,
+          false,
           cacheKey,
           hwImagePayload,
           {
