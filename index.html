@@ -285,6 +285,9 @@
       font-size: 0.9rem; color: #374151; text-align: center;
     }
     .commons-credit-text a { color: #1d4ed8; text-decoration: underline; }
+    .commons-note-text {
+      font-size: 0.86rem; color: #6b7280; text-align: center; font-style: italic;
+    }
 
     /* RK4 Physics Canvas */
     .rk4-canvas {
@@ -374,10 +377,10 @@
     .status-toast {
       position: fixed; bottom: 20px; right: 20px; background: var(--bg-card); color: var(--text-main);
       border: 1px solid var(--border); padding: 12px 18px; border-radius: 12px;
-      box-shadow: 0 8px 24px var(--hover-shadow); z-index: 1000; display: none; font-size: 0.9rem; font-weight: 500;
+      box-shadow: 0 8px 24px var(--hover-shadow); z-index: 1200; display: none; font-size: 0.9rem; font-weight: 500;
     }
 
-    /* Footer & Modal */
+    /* Footer & Modals */
     footer {
       margin-top: auto; padding: 20px 32px 24px; border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
@@ -408,6 +411,24 @@
       display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;
     }
 
+    /* Fullscreen Handout / PDF Reader Modal */
+    .fullscreen-doc-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85);
+      z-index: 1150; flex-direction: column; padding: 14px;
+    }
+    .fullscreen-doc-topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);
+      border-radius: 14px 14px 0 0; padding: 12px 18px;
+    }
+    .fullscreen-doc-scroll {
+      flex: 1; overflow-y: auto; background: #e5e7eb; padding: 18px;
+      border-radius: 0 0 14px 14px;
+    }
+    .fullscreen-doc-scroll .latex-paper {
+      display: block !important; border-radius: 12px; max-width: 960px; margin: 0 auto;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
@@ -426,6 +447,8 @@
       h1 { font-size: 1.8rem; }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .latex-paper { padding: 24px 18px; }
+      .fullscreen-doc-backdrop { padding: 6px; }
+      .fullscreen-doc-scroll { padding: 10px; }
     }
   </style>
 </head>
@@ -591,6 +614,7 @@
         <div class="output-toolbar" id="toolbar-studio">
           <span style="font-weight:600;"><i class="fa-solid fa-file-lines"></i> Typeset Textbook Handout</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" id="btn-fs-studio"><i class="fa-solid fa-expand"></i> Full Screen</button>
             <button type="button" class="btn btn-outline" id="btn-save-studio"><i class="fa-solid fa-bookmark"></i> Save to Binder</button>
             <button type="button" class="btn btn-pdf" id="btn-pdf-studio"><i class="fa-solid fa-file-pdf"></i> Clean PDF</button>
             <button type="button" class="btn btn-outline" id="btn-tex-studio"><i class="fa-solid fa-code"></i> .tex</button>
@@ -659,6 +683,7 @@
         <div class="output-toolbar" id="toolbar-hw">
           <span style="font-weight:600;"><i class="fa-solid fa-file-lines"></i> Typeset Homework Solution</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" id="btn-fs-hw"><i class="fa-solid fa-expand"></i> Full Screen</button>
             <button type="button" class="btn btn-outline" id="btn-save-hw"><i class="fa-solid fa-bookmark"></i> Save to Binder</button>
             <button type="button" class="btn btn-pdf" id="btn-pdf-hw"><i class="fa-solid fa-file-pdf"></i> Clean PDF</button>
             <button type="button" class="btn btn-outline" id="btn-tex-hw"><i class="fa-solid fa-code"></i> .tex</button>
@@ -714,6 +739,7 @@
         <div class="output-toolbar" id="toolbar-path">
           <span style="font-weight:600;"><i class="fa-solid fa-file-lines"></i> Personalized Study Path</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" id="btn-fs-path"><i class="fa-solid fa-expand"></i> Full Screen</button>
             <button type="button" class="btn btn-outline" id="btn-save-path"><i class="fa-solid fa-bookmark"></i> Save to Binder</button>
             <button type="button" class="btn btn-pdf" id="btn-pdf-path"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
           </div>
@@ -835,16 +861,30 @@
     </div>
   </div>
 
+  <!-- FULLSCREEN DOCUMENT / PDF READER MODAL -->
+  <div class="fullscreen-doc-backdrop" id="sigma-fullscreen-modal">
+    <div class="fullscreen-doc-topbar">
+      <span id="sigma-fs-title" style="font-weight:600;"><i class="fa-solid fa-expand"></i> Full Screen View</span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-pdf" id="sigma-fs-download-pdf"><i class="fa-solid fa-file-pdf"></i> Clean PDF</button>
+        <button type="button" class="btn btn-outline" id="sigma-fs-close"><i class="fa-solid fa-xmark"></i> Close</button>
+      </div>
+    </div>
+    <div class="fullscreen-doc-scroll" id="sigma-fs-body"></div>
+  </div>
+
   <script>
     // DEPLOYED GOOGLE APPS SCRIPT WEB APP URL:
     const SIGMA_ATOM_API_URL = "https://script.google.com/macros/s/AKfycbz_08Pssvj-GbKk32LwXHwqVwJ-s5dewQpCu80sS_zMdsMgnSRvKz5-LaZ8UXaoPYAnaA/exec";
+
+    const ANIMATION_WARNING_TEXT = "This question you have may not have a useful animation. Are you sure you want to turn animations ON?";
 
     function showToast(msg) {
       const toast = document.getElementById('status-toast');
       toast.textContent = msg;
       toast.style.display = 'block';
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 3500);
+      window._toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 3800);
     }
 
     function openPolicyModal(type) {
@@ -898,9 +938,9 @@
       let currentSubject = "Math";
       let hwMode = "step";
       const rawStore = {
-        studio: { title: "Sigma Atom Handout", subtitle: "", content: "", image: null },
-        hw: { title: "Homework Solution", subtitle: "", content: "", image: null },
-        path: { title: "Study Path", subtitle: "", content: "", image: null }
+        studio: { title: "Sigma Atom Handout", subtitle: "", content: "", image: null, imageSearched: false },
+        hw: { title: "Homework Solution", subtitle: "", content: "", image: null, imageSearched: false },
+        path: { title: "Study Path", subtitle: "", content: "", image: null, imageSearched: false }
       };
 
       const presetsBySubject = {
@@ -966,6 +1006,38 @@
         });
       }
 
+      // FULLSCREEN DOCUMENT VIEWER
+      let activeFsElementId = null;
+      let activeFsFilename = 'SigmaAtom_Handout';
+      const fsBackdrop = document.getElementById('sigma-fullscreen-modal');
+      const fsBody = document.getElementById('sigma-fs-body');
+      const fsTitle = document.getElementById('sigma-fs-title');
+
+      function openFullscreenDoc(elementId, docTitle, filename) {
+        const el = document.getElementById(elementId);
+        if (!el || el.style.display === 'none') return showToast("Generate a lesson or solution first.");
+        activeFsElementId = elementId;
+        activeFsFilename = filename || docTitle || 'SigmaAtom_Handout';
+        fsTitle.innerHTML = '<i class="fa-solid fa-expand"></i> ' + (docTitle || 'Full Screen Handout');
+        fsBody.innerHTML = '';
+        const clone = el.cloneNode(true);
+        clone.style.display = 'block';
+        fsBody.appendChild(clone);
+        fsBackdrop.style.display = 'flex';
+      }
+
+      function closeFullscreenDoc() {
+        fsBackdrop.style.display = 'none';
+        fsBody.innerHTML = '';
+        activeFsElementId = null;
+      }
+
+      document.getElementById('sigma-fs-close').addEventListener('click', closeFullscreenDoc);
+      fsBackdrop.addEventListener('click', e => { if (e.target === fsBackdrop) closeFullscreenDoc(); });
+      document.getElementById('sigma-fs-download-pdf').addEventListener('click', () => {
+        if (activeFsElementId) exportCleanPDF(activeFsElementId, activeFsFilename);
+      });
+
       function looksNonGraphingOrChemistry(subject, text) {
         const combined = ((subject || "") + " " + (text || "")).toLowerCase();
         if ((subject || "").toLowerCase() === "chemistry") return true;
@@ -982,9 +1054,7 @@
           if (!animToggle.checked) return;
           const userText = studioInput.value.trim();
           if (looksNonGraphingOrChemistry(currentSubject, userText)) {
-            const ok = await showConfirmModal(
-              "This looks like a chemistry or non-graphing question and may not have a useful animation. Are you sure you want to turn animations ON?"
-            );
+            const ok = await showConfirmModal(ANIMATION_WARNING_TEXT);
             if (!ok) {
               animToggle.checked = false;
             }
@@ -1279,9 +1349,7 @@
         if (simCard.style.display === 'none') {
           if (animToggle && !animToggle.checked) {
             if (looksNonGraphingOrChemistry(currentSubject, studioInput.value.trim())) {
-              const ok = await showConfirmModal(
-                "This looks like a chemistry or non-graphing question and may not have a useful animation. Open the visual lab anyway?"
-              );
+              const ok = await showConfirmModal(ANIMATION_WARNING_TEXT);
               if (!ok) return;
             }
             animToggle.checked = true;
@@ -1517,8 +1585,15 @@
         return String(str || '').replace(/\\\\(?=[a-zA-Z0-9{}\[\]()^_])/g, '\\');
       }
 
-      function buildCommonsMediaHtml(imageObj) {
-        if (!imageObj || !imageObj.url || !imageObj.sourceUrl) return '';
+      function buildCommonsMediaHtml(imageObj, imageSearched) {
+        if (!imageObj || !imageObj.url || !imageObj.sourceUrl) {
+          if (!imageSearched) return '';
+          return (
+            '<div class="commons-media-box">' +
+            '<div class="commons-note-text">No openly credited Wikimedia Commons image was matched for this exact topic.</div>' +
+            '</div>'
+          );
+        }
         const safeUrl = String(imageObj.url).replace(/"/g, '&quot;');
         const safeSource = String(imageObj.sourceUrl).replace(/"/g, '&quot;');
         const safeTitle = String(imageObj.title || 'Educational reference image').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1538,7 +1613,7 @@
       }
 
       // RENDER LATEX DOCUMENT
-      function renderDocument(key, docTitle, subtitleText, rawText, originalQuery, allowSim, imageObj) {
+      function renderDocument(key, docTitle, subtitleText, rawText, originalQuery, allowSim, imageObj, imageSearched) {
         if (allowSim && originalQuery) {
           maybeShowSimulation(originalQuery, rawText);
         }
@@ -1547,7 +1622,13 @@
         const displayMatches = rawText.match(/\$\$/g);
         if (displayMatches && displayMatches.length % 2 !== 0) rawText += "\n$$";
 
-        rawStore[key] = { title: docTitle, subtitle: subtitleText, content: rawText, image: imageObj || null };
+        rawStore[key] = {
+          title: docTitle,
+          subtitle: subtitleText,
+          content: rawText,
+          image: imageObj || null,
+          imageSearched: Boolean(imageSearched)
+        };
         const outputEl = document.getElementById('output-' + key);
         const toolbarEl = document.getElementById('toolbar-' + key);
 
@@ -1601,7 +1682,7 @@
           '<h1 class="doc-title">' + docTitle + '</h1>' +
           '<div class="doc-meta">' + subtitleText + '</div>' +
           formattedBlocks +
-          buildCommonsMediaHtml(imageObj);
+          buildCommonsMediaHtml(imageObj, imageSearched);
 
         toolbarEl.style.display = 'flex';
         outputEl.style.display = 'block';
@@ -1618,6 +1699,7 @@
       async function runAI(systemPrompt, userPrompt, loaderId, onSuccess, includeImage) {
         const loader = document.getElementById(loaderId);
         loader.style.display = 'flex';
+        const wantsImg = Boolean(includeImage);
 
         if (SIGMA_ATOM_API_URL && SIGMA_ATOM_API_URL.startsWith("https://script.google.com/")) {
           try {
@@ -1628,13 +1710,13 @@
               body: JSON.stringify({
                 systemPrompt,
                 userPrompt,
-                includeImage: Boolean(includeImage)
+                includeImage: wantsImg
               })
             });
             const data = await res.json();
             loader.style.display = 'none';
             if (data && data.success && data.data) {
-              onSuccess(data.data, data.image || null);
+              onSuccess(data.data, data.image || null, wantsImg);
               return;
             }
             showToast(data && data.error ? data.error : "AI tutor is temporarily busy—please try again in a few seconds.");
@@ -1649,21 +1731,21 @@
             .withSuccessHandler(async res => {
               if (res && res.success) {
                 loader.style.display = 'none';
-                onSuccess(res.data, res.image || null);
+                onSuccess(res.data, res.image || null, wantsImg);
               } else {
-                await fallbackBrowserAI(systemPrompt, userPrompt, loader, onSuccess);
+                await fallbackBrowserAI(systemPrompt, userPrompt, loader, onSuccess, wantsImg);
               }
             })
             .withFailureHandler(async () => {
-              await fallbackBrowserAI(systemPrompt, userPrompt, loader, onSuccess);
+              await fallbackBrowserAI(systemPrompt, userPrompt, loader, onSuccess, wantsImg);
             })
             .askAI(systemPrompt, userPrompt);
         } else {
-          await fallbackBrowserAI(systemPrompt, userPrompt, loader, onSuccess);
+          await fallbackBrowserAI(systemPrompt, userPrompt, loader, onSuccess, wantsImg);
         }
       }
 
-      async function fallbackBrowserAI(systemPrompt, userPrompt, loader, onSuccess) {
+      async function fallbackBrowserAI(systemPrompt, userPrompt, loader, onSuccess, wantsImg) {
         try {
           const res = await fetch("https://text.pollinations.ai/", {
             method: "POST",
@@ -1677,7 +1759,7 @@
           if (res.ok) {
             const text = await res.text();
             loader.style.display = 'none';
-            onSuccess(text, null);
+            onSuccess(text, null, Boolean(wantsImg));
             return;
           }
         } catch (e) {}
@@ -1695,9 +1777,7 @@
 
         let wantsAnimation = !!(animToggle && animToggle.checked);
         if (wantsAnimation && looksNonGraphingOrChemistry(currentSubject, topic)) {
-          const ok = await showConfirmModal(
-            "This looks like a chemistry or non-graphing question and may not have a useful animation. Continue with animations ON?"
-          );
+          const ok = await showConfirmModal(ANIMATION_WARNING_TEXT);
           if (!ok) {
             wantsAnimation = false;
             if (animToggle) animToggle.checked = false;
@@ -1730,12 +1810,15 @@
           ? 'Teach a clear, thorough lesson & derivation on "' + topic + '" in ' + currentSubject + '. Include ## Concept & Intuition, ## Governing Equations, ## Worked Examples, and ## Key Takeaways.'
           : 'Create 5 practice problems on "' + topic + '" in ' + currentSubject + ', followed by ## Complete Step-by-Step Answer Key.';
 
-        const shouldFetchCommonsImage = currentSubject === 'Chemistry' || looksNonGraphingOrChemistry(currentSubject, topic);
-
-        runAI(sysPrompt, userPrompt, 'loader-studio', (reply, imageObj) => {
+        runAI(sysPrompt, userPrompt, 'loader-studio', (reply, imageObj, imageSearched) => {
           const title = (type === 'lesson' ? currentSubject + ' Lesson: ' : currentSubject + ' Practice: ') + topic.slice(0, 48);
-          renderDocument('studio', title, currentSubject + ' Studio', reply, topic, wantsAnimation, imageObj);
-        }, shouldFetchCommonsImage);
+          renderDocument('studio', title, currentSubject + ' Studio', reply, topic, wantsAnimation, imageObj, imageSearched);
+          showToast(type === 'lesson' ? "Lesson ready! Scroll down to view your handout." : "Practice problems ready! Scroll down to view.");
+          const toolbarEl = document.getElementById('toolbar-studio');
+          if (window.innerWidth <= 850 && toolbarEl) {
+            toolbarEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }, true);
       }
       document.getElementById('btn-lesson').addEventListener('click', () => handleAcademy('lesson'));
       document.getElementById('btn-practice').addEventListener('click', () => handleAcademy('practice'));
@@ -1752,12 +1835,11 @@
           ? "You are an expert Math, Physics, and Chemistry professor writing a complete LaTeX solution sheet. Use pure ASCII LaTeX ($...$ and $$...$$, \\ce{...} for chemistry—NEVER Unicode subscripts). Box key results with \\boxed{...}."
           : "You are a fast STEM answer engine. Provide ONLY the final equations/answers formatted cleanly in LaTeX ($...$ and $$...$$ with \\boxed{...}).");
 
-        const fetchChemVisual = looksNonGraphingOrChemistry("", problem);
-
-        runAI(sysPrompt, "Solve this STEM homework problem:\n\n" + problem, 'loader-hw', (reply, imageObj) => {
+        runAI(sysPrompt, "Solve this STEM homework problem:\n\n" + problem, 'loader-hw', (reply, imageObj, imageSearched) => {
           const label = hwMode === 'step' ? 'Step-by-Step Derivation & Solution' : 'Quick Answer Check';
-          renderDocument('hw', 'Sigma Atom Homework Solution Sheet', label, reply, null, false, imageObj);
-        }, fetchChemVisual);
+          renderDocument('hw', 'Sigma Atom Homework Solution Sheet', label, reply, null, false, imageObj, imageSearched);
+          showToast("Homework solution ready!");
+        }, true);
       });
 
       // PDF, .TEX & BINDER
@@ -1813,7 +1895,7 @@
           openBtn.className = 'btn'; openBtn.textContent = 'Open';
           openBtn.onclick = () => {
             document.querySelector('[data-tab="studio"]').click();
-            renderDocument('studio', entry.title, entry.subtitle, entry.content, entry.title, false, entry.image || null);
+            renderDocument('studio', entry.title, entry.subtitle, entry.content, entry.title, false, entry.image || null, Boolean(entry.imageSearched));
           };
 
           const delBtn = document.createElement('button');
@@ -1834,14 +1916,17 @@
         showToast("Cleared all saved items from this browser.");
       });
 
+      document.getElementById('btn-fs-studio').addEventListener('click', () => openFullscreenDoc('output-studio', rawStore.studio.title, rawStore.studio.title));
       document.getElementById('btn-save-studio').addEventListener('click', () => saveToBinder('studio'));
       document.getElementById('btn-pdf-studio').addEventListener('click', () => exportCleanPDF('output-studio', rawStore.studio.title));
       document.getElementById('btn-tex-studio').addEventListener('click', () => downloadTex('studio', 'SigmaAtom_Lesson.tex'));
 
+      document.getElementById('btn-fs-hw').addEventListener('click', () => openFullscreenDoc('output-hw', rawStore.hw.title, 'SigmaAtom_Homework'));
       document.getElementById('btn-save-hw').addEventListener('click', () => saveToBinder('hw'));
       document.getElementById('btn-pdf-hw').addEventListener('click', () => exportCleanPDF('output-hw', 'SigmaAtom_Homework'));
       document.getElementById('btn-tex-hw').addEventListener('click', () => downloadTex('hw', 'SigmaAtom_Homework.tex'));
 
+      document.getElementById('btn-fs-path').addEventListener('click', () => openFullscreenDoc('output-path', rawStore.path.title, 'SigmaAtom_Study_Path'));
       document.getElementById('btn-save-path').addEventListener('click', () => saveToBinder('path'));
       document.getElementById('btn-pdf-path').addEventListener('click', () => exportCleanPDF('output-path', 'SigmaAtom_Study_Path'));
 
@@ -1849,8 +1934,9 @@
       document.getElementById('btn-gen-path').addEventListener('click', () => {
         const notes = document.getElementById('study-notes').value.trim();
         if (!notes) return showToast("Please upload a file or paste notes first.");
-        runAI("Create a structured STEM Study Path with ## headings and pure ASCII LaTeX ($...$).", "Build a study path from:\n\n" + notes, 'loader-study', (reply, imageObj) => {
-          renderDocument('path', 'Personalized STEM Study Roadmap', 'Generated from Course Notes', reply, null, false, imageObj);
+        runAI("Create a structured STEM Study Path with ## headings and pure ASCII LaTeX ($...$).", "Build a study path from:\n\n" + notes, 'loader-study', (reply, imageObj, imageSearched) => {
+          renderDocument('path', 'Personalized STEM Study Roadmap', 'Generated from Course Notes', reply, null, false, imageObj, imageSearched);
+          showToast("Study path ready!");
         }, false);
       });
 
