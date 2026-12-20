@@ -256,6 +256,14 @@
     }
     .latex-paper * { font-family: 'Crimson Pro', Georgia, 'Times New Roman', serif; }
     .latex-paper .katex, .latex-paper .katex * { font-family: KaTeX_Main, 'Times New Roman', serif !important; }
+    .latex-paper .katex-error {
+      color: #111827 !important;
+      background: #fef3c7;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 0.88em;
+    }
     .latex-paper h1.doc-title { font-size: 1.85rem; text-align: center; font-weight: 700; color: #000; margin-bottom: 6px; }
     .latex-paper .doc-meta {
       text-align: center; font-size: 0.95rem; color: #4b5563; margin-bottom: 20px;
@@ -410,11 +418,11 @@
     }
     .confirm-modal-box {
       background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);
-      border-radius: 16px; max-width: 440px; width: 100%; padding: 22px 24px;
+      border-radius: 16px; max-width: 460px; width: 100%; padding: 22px 24px;
       box-shadow: 0 14px 34px var(--hover-shadow);
     }
     .confirm-modal-actions {
-      display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;
+      display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 18px;
     }
 
     .fullscreen-doc-backdrop {
@@ -861,7 +869,7 @@
     </div>
   </div>
 
-  <!-- CUSTOM CONFIRMATION MODAL -->
+  <!-- CUSTOM CONFIRMATION / CACHE CHOICE MODAL -->
   <div class="confirm-modal-backdrop" id="sigma-confirm-modal">
     <div class="confirm-modal-box" role="dialog" aria-modal="true" aria-labelledby="sigma-confirm-title">
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
@@ -871,6 +879,7 @@
       <p id="sigma-confirm-message" style="color:var(--text-muted); font-size:0.93rem; line-height:1.55; margin:0;"></p>
       <div class="confirm-modal-actions">
         <button type="button" class="btn btn-outline" id="sigma-confirm-cancel">Keep OFF</button>
+        <button type="button" class="btn btn-outline" id="sigma-confirm-extra" style="display:none;">Reload Old</button>
         <button type="button" class="btn" id="sigma-confirm-ok">Turn ON Anyway</button>
       </div>
     </div>
@@ -894,7 +903,6 @@
     const ANIMATION_WARNING_TEXT = "This question may not have a useful animation. Are you sure you want to turn animations ON?";
     const PROMPT_CACHE_KEY = "sigmaatom_prompt_cache_v3";
     const PROMPT_CACHE_MAX = 25;
-    const REPEAT_COOLDOWN_MS = 10000;
 
     function showToast(msg) {
       const toast = document.getElementById('status-toast');
@@ -990,8 +998,6 @@
       let hwMode = "step";
       let hwImagePayload = null;
       let isRequestInFlight = false;
-      let lastSentSig = "";
-      let lastSentAt = 0;
 
       const actionButtons = [
         document.getElementById('btn-lesson'),
@@ -1007,29 +1013,80 @@
         actionButtons.forEach(btn => { btn.disabled = busy; });
       }
 
-      async function checkRepeatPromptGuard(signature) {
+      // Returns true for 2-button dialogs, or "reload" | "recreate" | "cancel" when extraText is passed
+      function showConfirmModal(message, options) {
+        const opts = options || {};
+        const backdrop = document.getElementById('sigma-confirm-modal');
+        const titleEl = document.getElementById('sigma-confirm-title');
+        const msgEl = document.getElementById('sigma-confirm-message');
+        const okBtn = document.getElementById('sigma-confirm-ok');
+        const cancelBtn = document.getElementById('sigma-confirm-cancel');
+        const extraBtn = document.getElementById('sigma-confirm-extra');
+        const hasThreeChoices = Boolean(opts.extraText);
+
+        titleEl.textContent = opts.title || 'Animation Check';
+        msgEl.textContent = message;
+        cancelBtn.textContent = opts.cancelText || 'Keep OFF';
+        okBtn.textContent = opts.okText || 'Turn ON Anyway';
+
+        if (hasThreeChoices) {
+          extraBtn.style.display = 'inline-flex';
+          extraBtn.textContent = opts.extraText;
+        } else {
+          extraBtn.style.display = 'none';
+        }
+
+        backdrop.style.display = 'flex';
+
+        return new Promise(resolve => {
+          function cleanup(result) {
+            backdrop.style.display = 'none';
+            extraBtn.style.display = 'none';
+            okBtn.removeEventListener('click', onOk);
+            cancelBtn.removeEventListener('click', onCancel);
+            extraBtn.removeEventListener('click', onExtra);
+            backdrop.removeEventListener('click', onBackdrop);
+            resolve(result);
+          }
+          function onOk() { cleanup(hasThreeChoices ? 'recreate' : true); }
+          function onExtra() { cleanup('reload'); }
+          function onCancel() { cleanup(hasThreeChoices ? 'cancel' : false); }
+          function onBackdrop(e) { if (e.target === backdrop) cleanup(hasThreeChoices ? 'cancel' : false); }
+
+          okBtn.addEventListener('click', onOk);
+          cancelBtn.addEventListener('click', onCancel);
+          extraBtn.addEventListener('click', onExtra);
+          backdrop.addEventListener('click', onBackdrop);
+        });
+      }
+
+      async function resolveCachedOrFresh(cacheKey, itemLabel) {
         if (isRequestInFlight) {
           showToast("A request is already running—please wait a moment.");
-          return false;
+          return { action: "busy" };
         }
-        const now = Date.now();
-        if (signature && signature === lastSentSig && (now - lastSentAt) < REPEAT_COOLDOWN_MS) {
-          const ok = await showConfirmModal(
-            "You just sent this exact prompt a moment ago. Send it again to the API anyway?",
-            {
-              title: "Repeated Prompt Check",
-              okText: "Send Again",
-              cancelText: "Skip Repeat"
-            }
-          );
-          if (!ok) {
-            showToast("Skipped duplicate prompt to save tokens.");
-            return false;
+        const hit = cacheKey ? readPromptCache(cacheKey) : null;
+        if (!hit || !hit.data) {
+          return { action: "fresh", cachedEntry: null };
+        }
+
+        const choice = await showConfirmModal(
+          "You already generated this " + (itemLabel || "item") + " earlier. Did the previous one load properly with clean math/LaTeX, or would you like to recreate it?",
+          {
+            title: "Saved Result Found",
+            cancelText: "Cancel",
+            extraText: "Reload Old",
+            okText: "Recreate"
           }
+        );
+
+        if (choice === "cancel") {
+          return { action: "cancel" };
         }
-        lastSentSig = signature;
-        lastSentAt = Date.now();
-        return true;
+        if (choice === "reload") {
+          return { action: "reload", cachedEntry: hit };
+        }
+        return { action: "recreate", cachedEntry: hit };
       }
 
       const rawStore = {
@@ -1068,38 +1125,6 @@
         "acid", "base", "ph", "reaction", "electron", "orbital", "isotope",
         "balancing", "equation", "nomenclature", "empirical formula", "resonance", "benzene", "vsepr"
       ];
-
-      function showConfirmModal(message, options) {
-        const opts = options || {};
-        const backdrop = document.getElementById('sigma-confirm-modal');
-        const titleEl = document.getElementById('sigma-confirm-title');
-        const msgEl = document.getElementById('sigma-confirm-message');
-        const okBtn = document.getElementById('sigma-confirm-ok');
-        const cancelBtn = document.getElementById('sigma-confirm-cancel');
-
-        titleEl.textContent = opts.title || 'Animation Check';
-        msgEl.textContent = message;
-        okBtn.textContent = opts.okText || 'Turn ON Anyway';
-        cancelBtn.textContent = opts.cancelText || 'Keep OFF';
-        backdrop.style.display = 'flex';
-
-        return new Promise(resolve => {
-          function cleanup(result) {
-            backdrop.style.display = 'none';
-            okBtn.removeEventListener('click', onOk);
-            cancelBtn.removeEventListener('click', onCancel);
-            backdrop.removeEventListener('click', onBackdrop);
-            resolve(result);
-          }
-          function onOk() { cleanup(true); }
-          function onCancel() { cleanup(false); }
-          function onBackdrop(e) { if (e.target === backdrop) cleanup(false); }
-
-          okBtn.addEventListener('click', onOk);
-          cancelBtn.addEventListener('click', onCancel);
-          backdrop.addEventListener('click', onBackdrop);
-        });
-      }
 
       let activeFsElementId = null;
       let activeFsFilename = 'SigmaAtom_Handout';
@@ -1763,7 +1788,43 @@
       bindUniversalUpload('study-dropzone', 'study-file', 'study-notes', 'study-file-label', false);
 
       function normalizeLatexString(str) {
-        return String(str || '').replace(/\\\\(?=[a-zA-Z0-9{}\[\]()^_])/g, '\\');
+        return String(str || '')
+          .replace(/\\\\(?=[a-zA-Z0-9{}\[\]()^_])/g, '\\')
+          .replace(/\\ce\{([^{}]+)\}/g, (match, inner) => {
+            if (window.katex && window.katex.__mhchemLoaded) return match;
+            return inner
+              .replace(/->/g, ' \\rightarrow ')
+              .replace(/<=>|<->/g, ' \\rightleftharpoons ')
+              .replace(/([A-Za-z)\]])(\d+)/g, '$1_{$2}');
+          });
+      }
+
+      function safeRenderKatex(tex, displayMode) {
+        const cleanTex = String(tex || '').trim();
+        if (!cleanTex) return '';
+        if (!window.katex) {
+          return displayMode
+            ? '<div class="katex-display">' + cleanTex + '</div>'
+            : cleanTex;
+        }
+        try {
+          const out = katex.renderToString(cleanTex, {
+            displayMode: Boolean(displayMode),
+            throwOnError: true,
+            strict: false
+          });
+          return displayMode ? '<div class="katex-display">' + out + '</div>' : out;
+        } catch (err) {
+          const fallbackTex = cleanTex
+            .replace(/\\ce\{([^{}]+)\}/g, '$1')
+            .replace(/\\text\{([^{}]+)\}/g, '$1')
+            .replace(/\\mathrm\{([^{}]+)\}/g, '$1')
+            .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1)/($2)')
+            .replace(/\\/g, '');
+          return displayMode
+            ? '<div class="katex-display"><span>' + fallbackTex + '</span></div>'
+            : '<span>' + fallbackTex + '</span>';
+        }
       }
 
       function hexVertices(cx, cy, r) {
@@ -1984,6 +2045,9 @@
           return token;
         });
 
+        // Clean any stray unpaired $ signs so they never leak raw into prose
+        protectedText = protectedText.replace(/\$/g, '');
+
         let safeText = protectedText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         let html = safeText
           .replace(/^### (.*$)/gim, '<h3>$1</h3>')
@@ -2000,24 +2064,7 @@
         }).join('');
 
         mathTokens.forEach(item => {
-          let rendered = "";
-          if (item.isDisplay) {
-            try {
-              rendered = window.katex
-                ? '<div class="katex-display">' + katex.renderToString(item.tex, { displayMode: true, throwOnError: false }) + '</div>'
-                : '<div class="katex-display">$$' + item.tex + '$$</div>';
-            } catch (e) {
-              rendered = '<div class="katex-display">$$' + item.tex + '$$</div>';
-            }
-          } else {
-            try {
-              rendered = window.katex
-                ? katex.renderToString(item.tex, { displayMode: false, throwOnError: false })
-                : '$' + item.tex + '$';
-            } catch (e) {
-              rendered = '$' + item.tex + '$';
-            }
-          }
+          const rendered = safeRenderKatex(item.tex, item.isDisplay);
           formattedBlocks = formattedBlocks.split(item.token).join(rendered);
         });
 
@@ -2029,19 +2076,20 @@
 
         toolbarEl.style.display = 'flex';
         outputEl.style.display = 'block';
-
-        if (window.renderMathInElement) {
-          renderMathInElement(outputEl, {
-            delimiters: [{ left: "$", right: "$", display: false }, { left: "\\(", right: "\\)", display: false }],
-            throwOnError: false
-          });
-        }
       }
 
-      async function runAI(systemPrompt, userPrompt, loaderId, onSuccess, includeImage, cacheKey, imageData) {
+      async function runAI(systemPrompt, userPrompt, loaderId, onSuccess, includeImage, cacheKey, imageData, options) {
         const wantsImg = Boolean(includeImage);
+        const opts = options || {};
+        const forceRecreate = Boolean(opts.forceRecreate);
+        const preloadedEntry = opts.preloadedEntry || null;
 
-        if (cacheKey) {
+        if (!forceRecreate && preloadedEntry && preloadedEntry.data) {
+          onSuccess(preloadedEntry.data, preloadedEntry.image || null, Boolean(preloadedEntry.imageSearched), true);
+          return;
+        }
+
+        if (!forceRecreate && cacheKey) {
           const hit = readPromptCache(cacheKey);
           if (hit && hit.data) {
             onSuccess(hit.data, hit.image || null, Boolean(hit.imageSearched), true);
@@ -2154,11 +2202,8 @@
         }
 
         const cacheKey = normalizePromptKey(["academy", currentSubject, type, topic, wantsAnimation ? "anim1" : "anim0"]);
-        const cached = readPromptCache(cacheKey);
-        if (!cached) {
-          const allowed = await checkRepeatPromptGuard(cacheKey);
-          if (!allowed) return;
-        }
+        const decision = await resolveCachedOrFresh(cacheKey, type === 'lesson' ? "lesson" : "practice set");
+        if (decision.action === "cancel" || decision.action === "busy") return;
 
         if (wantsAnimation) {
           matchPresetSimulation(topic);
@@ -2178,26 +2223,38 @@
           : " Omit [DESMOS].";
 
         const sysPrompt =
-          "Expert " + currentSubject + " educator. Write a clear, concise textbook handout using ASCII LaTeX ($...$, $$...$$, \\ce{...} for chemistry; no Unicode subscripts). " +
+          "Expert " + currentSubject + " educator. Write a clear, concise textbook handout using ASCII LaTeX ($...$, $$...$$; no Unicode subscripts). " +
           "Use ## headings." + animInstruction;
 
         const userPrompt = type === 'lesson'
           ? 'Lesson on "' + topic + '" in ' + currentSubject + ': ## Concept & Intuition, ## Governing Equations, ## Worked Examples, ## Key Takeaways.'
           : '5 practice problems on "' + topic + '" in ' + currentSubject + ' with ## Complete Step-by-Step Answer Key.';
 
-        runAI(sysPrompt, userPrompt, 'loader-studio', (reply, imageObj, imageSearched, fromCache) => {
-          const title = (type === 'lesson' ? currentSubject + ' Lesson: ' : currentSubject + ' Practice: ') + topic.slice(0, 48);
-          renderDocument('studio', title, currentSubject + ' Studio', reply, topic, wantsAnimation, imageObj, imageSearched);
-          if (fromCache) {
-            showToast("Loaded cached handout (0 new tokens used).");
-          } else {
-            showToast(type === 'lesson' ? "Lesson ready! Scroll down to view your handout." : "Practice problems ready! Scroll down to view.");
+        runAI(
+          sysPrompt,
+          userPrompt,
+          'loader-studio',
+          (reply, imageObj, imageSearched, fromCache) => {
+            const title = (type === 'lesson' ? currentSubject + ' Lesson: ' : currentSubject + ' Practice: ') + topic.slice(0, 48);
+            renderDocument('studio', title, currentSubject + ' Studio', reply, topic, wantsAnimation, imageObj, imageSearched);
+            if (fromCache) {
+              showToast("Loaded saved handout (0 new tokens used).");
+            } else {
+              showToast(type === 'lesson' ? "Fresh lesson ready!" : "Fresh practice problems ready!");
+            }
+            const toolbarEl = document.getElementById('toolbar-studio');
+            if (window.innerWidth <= 850 && toolbarEl) {
+              toolbarEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          },
+          true,
+          cacheKey,
+          null,
+          {
+            forceRecreate: decision.action === "recreate",
+            preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null
           }
-          const toolbarEl = document.getElementById('toolbar-studio');
-          if (window.innerWidth <= 850 && toolbarEl) {
-            toolbarEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          }
-        }, true, cacheKey);
+        );
       }
       document.getElementById('btn-lesson').addEventListener('click', () => handleAcademy('lesson'));
       document.getElementById('btn-practice').addEventListener('click', () => handleAcademy('practice'));
@@ -2210,17 +2267,14 @@
 
         const cacheSeed = problem + (hwImagePayload ? "::img::" + hwImagePayload.fileName + "::" + hwImagePayload.base64.slice(0, 64) : "");
         const cacheKey = normalizePromptKey(["hw", hwMode, cacheSeed]);
-        const cached = readPromptCache(cacheKey);
-        if (!cached) {
-          const allowed = await checkRepeatPromptGuard(cacheKey);
-          if (!allowed) return;
-        }
+        const decision = await resolveCachedOrFresh(cacheKey, "homework solution");
+        if (decision.action === "cancel" || decision.action === "busy") return;
 
         document.getElementById('output-hw').style.display = 'none';
         document.getElementById('toolbar-hw').style.display = 'none';
 
         const sysPrompt = (hwMode === 'step'
-          ? "STEM tutor. Use ## Problem Transcription (transcribe attached image accurately; note unclear parts), ## Given & Unknowns, ## Step-by-Step Solution, and ## Final Answer with \\boxed{...}. Use ASCII LaTeX ($...$, $$...$$, \\ce{...})."
+          ? "STEM tutor. Use ## Problem Transcription (transcribe attached image accurately; note unclear parts), ## Given & Unknowns, ## Step-by-Step Solution, and ## Final Answer with \\boxed{...}. Use ASCII LaTeX ($...$, $$...$$)."
           : "Concise STEM solver. If image attached, transcribe briefly, then give final result in LaTeX with \\boxed{...}.");
 
         const userPrompt = problem
@@ -2234,11 +2288,15 @@
           (reply, imageObj, imageSearched, fromCache) => {
             const label = hwMode === 'step' ? 'Step-by-Step Derivation & Solution' : 'Quick Answer Check';
             renderDocument('hw', 'Sigma Atom Homework Solution Sheet', label, reply, problem || null, false, imageObj, imageSearched);
-            showToast(fromCache ? "Loaded cached solution (0 new tokens used)." : "Homework solution ready!");
+            showToast(fromCache ? "Loaded saved solution (0 new tokens used)." : "Fresh homework solution ready!");
           },
           true,
           cacheKey,
-          hwImagePayload
+          hwImagePayload,
+          {
+            forceRecreate: decision.action === "recreate",
+            preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null
+          }
         );
       });
 
@@ -2333,94 +2391,121 @@
         const notes = document.getElementById('study-notes').value.trim();
         if (!notes) return showToast("Please upload a file or paste notes first.");
         const cacheKey = normalizePromptKey(["path", notes]);
-        const cached = readPromptCache(cacheKey);
-        if (!cached) {
-          const allowed = await checkRepeatPromptGuard(cacheKey);
-          if (!allowed) return;
-        }
-        runAI("Concise STEM Study Path with ## headings and ASCII LaTeX ($...$).", "Study path from:\n\n" + notes, 'loader-study', (reply, imageObj, imageSearched, fromCache) => {
-          renderDocument('path', 'Personalized STEM Study Roadmap', 'Generated from Course Notes', reply, null, false, imageObj, imageSearched);
-          showToast(fromCache ? "Loaded cached study path (0 new tokens used)." : "Study path ready!");
-        }, false, cacheKey);
+        const decision = await resolveCachedOrFresh(cacheKey, "study path");
+        if (decision.action === "cancel" || decision.action === "busy") return;
+        runAI(
+          "Concise STEM Study Path with ## headings and ASCII LaTeX ($...$).",
+          "Study path from:\n\n" + notes,
+          'loader-study',
+          (reply, imageObj, imageSearched, fromCache) => {
+            renderDocument('path', 'Personalized STEM Study Roadmap', 'Generated from Course Notes', reply, null, false, imageObj, imageSearched);
+            showToast(fromCache ? "Loaded saved study path (0 new tokens used)." : "Fresh study path ready!");
+          },
+          false,
+          cacheKey,
+          null,
+          {
+            forceRecreate: decision.action === "recreate",
+            preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null
+          }
+        );
       });
 
       document.getElementById('btn-gen-quiz').addEventListener('click', async () => {
         const notes = document.getElementById('study-notes').value.trim();
         if (!notes) return showToast("Please upload a file or paste notes first.");
         const cacheKey = normalizePromptKey(["quiz", notes]);
-        const cached = readPromptCache(cacheKey);
-        if (!cached) {
-          const allowed = await checkRepeatPromptGuard(cacheKey);
-          if (!allowed) return;
-        }
+        const decision = await resolveCachedOrFresh(cacheKey, "quiz");
+        if (decision.action === "cancel" || decision.action === "busy") return;
         const box = document.getElementById('interactive-quiz-container');
         box.innerHTML = '';
-        runAI('Return ONLY a raw JSON array of 4 STEM multiple-choice questions: [{"question":"...","options":["A","B","C","D"],"answerIndex":0,"explanation":"..."}]', notes, 'loader-study', (raw, _img, _searched, fromCache) => {
-          try {
-            const qs = JSON.parse(raw.replace(/```json|```/g, '').trim());
-            box.innerHTML = '<h3>Interactive Practice Quiz</h3><br>';
-            qs.forEach((q, idx) => {
-              const qDiv = document.createElement('div');
-              qDiv.className = 'quiz-question';
-              qDiv.innerHTML = '<strong>Q' + (idx + 1) + ': ' + q.question + '</strong>';
-              const exp = document.createElement('div');
-              exp.style.cssText = 'display:none; margin-top:10px; font-size:0.9rem; color:var(--primary);';
-              exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanation;
-              const opts = [];
-              q.options.forEach((opt, oIdx) => {
-                const oDiv = document.createElement('div');
-                oDiv.className = 'quiz-option';
-                oDiv.textContent = opt;
-                oDiv.onclick = () => {
-                  opts.forEach(el => el.style.pointerEvents = 'none');
-                  oDiv.classList.add(oIdx === q.answerIndex ? 'correct' : 'wrong');
-                  if (oIdx !== q.answerIndex && opts[q.answerIndex]) opts[q.answerIndex].classList.add('correct');
-                  exp.style.display = 'block';
-                };
-                opts.push(oDiv);
-                qDiv.appendChild(oDiv);
+        runAI(
+          'Return ONLY a raw JSON array of 4 STEM multiple-choice questions: [{"question":"...","options":["A","B","C","D"],"answerIndex":0,"explanation":"..."}]',
+          notes,
+          'loader-study',
+          (raw, _img, _searched, fromCache) => {
+            try {
+              const qs = JSON.parse(raw.replace(/```json|```/g, '').trim());
+              box.innerHTML = '<h3>Interactive Practice Quiz</h3><br>';
+              qs.forEach((q, idx) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'quiz-question';
+                qDiv.innerHTML = '<strong>Q' + (idx + 1) + ': ' + q.question + '</strong>';
+                const exp = document.createElement('div');
+                exp.style.cssText = 'display:none; margin-top:10px; font-size:0.9rem; color:var(--primary);';
+                exp.innerHTML = '<strong>Explanation:</strong> ' + q.explanation;
+                const opts = [];
+                q.options.forEach((opt, oIdx) => {
+                  const oDiv = document.createElement('div');
+                  oDiv.className = 'quiz-option';
+                  oDiv.textContent = opt;
+                  oDiv.onclick = () => {
+                    opts.forEach(el => el.style.pointerEvents = 'none');
+                    oDiv.classList.add(oIdx === q.answerIndex ? 'correct' : 'wrong');
+                    if (oIdx !== q.answerIndex && opts[q.answerIndex]) opts[q.answerIndex].classList.add('correct');
+                    exp.style.display = 'block';
+                  };
+                  opts.push(oDiv);
+                  qDiv.appendChild(oDiv);
+                });
+                qDiv.appendChild(exp);
+                box.appendChild(qDiv);
               });
-              qDiv.appendChild(exp);
-              box.appendChild(qDiv);
-            });
-            if (fromCache) showToast("Loaded cached quiz (0 new tokens used).");
-          } catch (e) { box.innerHTML = '<p style="color:#dc2626;">Click Generate Interactive Quiz once more.</p>'; }
-        }, false, cacheKey);
+              if (fromCache) showToast("Loaded saved quiz (0 new tokens used).");
+            } catch (e) { box.innerHTML = '<p style="color:#dc2626;">Click Generate Interactive Quiz once more.</p>'; }
+          },
+          false,
+          cacheKey,
+          null,
+          {
+            forceRecreate: decision.action === "recreate",
+            preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null
+          }
+        );
       });
 
       document.getElementById('btn-gen-cards').addEventListener('click', async () => {
         const notes = document.getElementById('study-notes').value.trim();
         if (!notes) return showToast("Please upload a file or paste notes first.");
         const cacheKey = normalizePromptKey(["cards", notes]);
-        const cached = readPromptCache(cacheKey);
-        if (!cached) {
-          const allowed = await checkRepeatPromptGuard(cacheKey);
-          if (!allowed) return;
-        }
+        const decision = await resolveCachedOrFresh(cacheKey, "flashcards");
+        if (decision.action === "cancel" || decision.action === "busy") return;
         const box = document.getElementById('flashcards-container');
         box.innerHTML = '';
-        runAI('Return ONLY a raw JSON array of 6 study flashcards: [{"front":"Term or Formula","back":"Definition or Rule"}]', notes, 'loader-study', (raw, _img, _searched, fromCache) => {
-          try {
-            const cards = JSON.parse(raw.replace(/```json|```/g, '').trim());
-            box.innerHTML = '<h3>Flashcards (Click to Flip)</h3><div class="flashcard-grid" id="fc-grid"></div>';
-            const grid = document.getElementById('fc-grid');
-            cards.forEach(c => {
-              const el = document.createElement('div');
-              el.className = 'flashcard';
-              let front = true;
-              el.innerHTML = '<div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px;">FRONT</div><strong>' + c.front + '</strong>';
-              el.onclick = () => {
-                front = !front;
-                el.classList.toggle('flipped', !front);
-                el.innerHTML = front
-                  ? '<div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px;">FRONT</div><strong>' + c.front + '</strong>'
-                  : '<div style="font-size:0.75rem; color:var(--primary); margin-bottom:6px;">ANSWER</div><div>' + c.back + '</div>';
-              };
-              grid.appendChild(el);
-            });
-            if (fromCache) showToast("Loaded cached flashcards (0 new tokens used).");
-          } catch (e) { box.innerHTML = '<p style="color:#dc2626;">Click Generate Flip Flashcards once more.</p>'; }
-        }, false, cacheKey);
+        runAI(
+          'Return ONLY a raw JSON array of 6 study flashcards: [{"front":"Term or Formula","back":"Definition or Rule"}]',
+          notes,
+          'loader-study',
+          (raw, _img, _searched, fromCache) => {
+            try {
+              const cards = JSON.parse(raw.replace(/```json|```/g, '').trim());
+              box.innerHTML = '<h3>Flashcards (Click to Flip)</h3><div class="flashcard-grid" id="fc-grid"></div>';
+              const grid = document.getElementById('fc-grid');
+              cards.forEach(c => {
+                const el = document.createElement('div');
+                el.className = 'flashcard';
+                let front = true;
+                el.innerHTML = '<div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px;">FRONT</div><strong>' + c.front + '</strong>';
+                el.onclick = () => {
+                  front = !front;
+                  el.classList.toggle('flipped', !front);
+                  el.innerHTML = front
+                    ? '<div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px;">FRONT</div><strong>' + c.front + '</strong>'
+                    : '<div style="font-size:0.75rem; color:var(--primary); margin-bottom:6px;">ANSWER</div><div>' + c.back + '</div>';
+                };
+                grid.appendChild(el);
+              });
+              if (fromCache) showToast("Loaded saved flashcards (0 new tokens used).");
+            } catch (e) { box.innerHTML = '<p style="color:#dc2626;">Click Generate Flip Flashcards once more.</p>'; }
+          },
+          false,
+          cacheKey,
+          null,
+          {
+            forceRecreate: decision.action === "recreate",
+            preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null
+          }
+        );
       });
 
       document.getElementById('btn-search-videos').addEventListener('click', () => {
