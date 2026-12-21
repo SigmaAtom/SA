@@ -144,6 +144,108 @@
       100% { transform: translate3d(8vw, -42vh, 0) scale(0.95); }
     }
 
+    /* Navigation Hide / Show Controls */
+    .mobile-topbar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 105;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .mobile-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mobile-nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mobile-drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 11, 16, 0.55);
+      backdrop-filter: blur(2px);
+      z-index: 110;
+    }
+    body.mobile-drawer-open .mobile-drawer-backdrop {
+      display: block;
+    }
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 18px;
+      padding: 2px 4px;
+    }
+    .sidebar-header .logo {
+      margin-bottom: 0;
+      padding: 4px 6px;
+      min-width: 0;
+    }
+    .sidebar-collapse-btn {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sidebar-collapse-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+    .nav-reopen-btn {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 115;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px var(--hover-shadow);
+    }
+    body.nav-collapsed .sidebar {
+      transform: translateX(-100%);
+    }
+    body.nav-collapsed .workspace-shell {
+      margin-left: 0;
+      width: 100%;
+    }
+    body.nav-collapsed .nav-reopen-btn {
+      display: inline-flex;
+    }
+
     /* Sidebar */
     .sidebar {
       width: 264px;
@@ -153,10 +255,12 @@
       display: flex;
       flex-direction: column;
       position: fixed;
+      top: 0;
+      left: 0;
       height: 100vh;
-      z-index: 100;
+      z-index: 120;
       overflow-y: auto;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.22s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .logo {
@@ -1153,9 +1257,12 @@
     }
 
     @media (max-width: 850px) {
-      .sidebar { width: 72px; padding: 16px 8px; }
-      .sidebar span, .nav-count, .badge-free { display: none; }
-      .workspace-shell { margin-left: 72px; width: calc(100% - 72px); }
+      .mobile-topbar { display: flex; }
+      .nav-reopen-btn { display: none !important; }
+      .sidebar { width: 272px; transform: translateX(-100%); box-shadow: 0 18px 44px var(--hover-shadow); }
+      body.mobile-drawer-open .sidebar { transform: translateX(0); }
+      body.nav-collapsed .sidebar { transform: translateX(-100%); }
+      .workspace-shell { margin-left: 0 !important; width: 100% !important; }
       .ad-banner-mobile { margin: 0 16px 12px; }
       .main-content { padding: 18px 16px; }
       h1 { font-size: 1.8rem; }
@@ -1181,18 +1288,28 @@
     <div class="ambient-blob ambient-blob--two"></div>
   </div>
 
+  <button type="button" class="nav-reopen-btn" id="btn-reopen-nav" aria-label="Show navigation menu">
+    <i class="fa-solid fa-bars"></i> <span>Pages</span>
+  </button>
+  <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" aria-hidden="true"></div>
+
   <!-- 7-TAB SIDEBAR + LIGHT/DARK MODE TOGGLE -->
-  <div class="sidebar">
-    <div class="logo">
-      <span class="logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2" y="2" width="32" height="32" rx="9" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.5"/>
-          <ellipse cx="18" cy="18" rx="11.5" ry="5" transform="rotate(-24 18 18)" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45"/>
-          <path d="M23.5 10.5H12.5L18.2 18L12.5 25.5H23.8" stroke="#16a34a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="27.2" cy="12.6" r="2.2" fill="#16a34a"/>
-        </svg>
-      </span>
-      <span>Sigma Atom</span>
+  <div class="sidebar" id="sidebar-nav">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.5"/>
+            <ellipse cx="18" cy="18" rx="11.5" ry="5" transform="rotate(-24 18 18)" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45"/>
+            <path d="M23.5 10.5H12.5L18.2 18L12.5 25.5H23.8" stroke="#16a34a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="27.2" cy="12.6" r="2.2" fill="#16a34a"/>
+          </svg>
+        </span>
+        <span>Sigma Atom</span>
+      </div>
+      <button type="button" class="sidebar-collapse-btn" id="btn-collapse-nav" title="Hide navigation bar" aria-label="Hide navigation bar">
+        <i class="fa-solid fa-angles-left"></i>
+      </button>
     </div>
     <div class="nav-item active" data-tab="studio">
       <i class="fa-solid fa-graduation-cap"></i>
@@ -1238,6 +1355,24 @@
 
   <!-- MAIN CONTENT -->
   <div class="workspace-shell">
+    <header class="mobile-topbar">
+      <div class="logo" style="margin-bottom:0; padding:0; font-size:1.05rem; gap:8px;">
+        <span class="logo-mark" style="width:30px; height:30px;" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:30px; height:30px;">
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.5"/>
+            <ellipse cx="18" cy="18" rx="11.5" ry="5" transform="rotate(-24 18 18)" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.45"/>
+            <path d="M23.5 10.5H12.5L18.2 18L12.5 25.5H23.8" stroke="#16a34a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="27.2" cy="12.6" r="2.2" fill="#16a34a"/>
+          </svg>
+        </span>
+        <span>Sigma Atom</span>
+      </div>
+      <div class="mobile-topbar-actions">
+        <button type="button" class="mobile-nav-toggle" id="btn-mobile-nav" aria-expanded="false" aria-controls="sidebar-nav">
+          <i class="fa-solid fa-bars" id="mobile-nav-icon"></i> <span id="mobile-nav-label">Pages</span>
+        </button>
+      </div>
+    </header>
     <div class="workspace-body">
       <div class="main-content">
 
@@ -1780,6 +1915,34 @@
         themeBtn.addEventListener('click', () => {
           applyTheme(document.body.classList.contains('dark-mode') ? 'light' : 'dark');
         });
+
+        const mobileNavBtn = document.getElementById('btn-mobile-nav');
+        const mobileNavLabel = document.getElementById('mobile-nav-label');
+        const mobileNavIcon = document.getElementById('mobile-nav-icon');
+        const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+        const collapseNavBtn = document.getElementById('btn-collapse-nav');
+        const reopenNavBtn = document.getElementById('btn-reopen-nav');
+
+        function setMobileDrawer(open) {
+          document.body.classList.toggle('mobile-drawer-open', open);
+          if (mobileNavBtn) mobileNavBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (mobileNavLabel) mobileNavLabel.textContent = open ? 'Hide' : 'Pages';
+          if (mobileNavIcon) mobileNavIcon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+        }
+        function setDesktopCollapsed(collapsed) {
+          document.body.classList.toggle('nav-collapsed', collapsed);
+          localStorage.setItem('sigmaatom_nav_collapsed', collapsed ? '1' : '0');
+        }
+        if (window.innerWidth > 850 && localStorage.getItem('sigmaatom_nav_collapsed') === '1') {
+          setDesktopCollapsed(true);
+        }
+        mobileNavBtn?.addEventListener('click', () => setMobileDrawer(!document.body.classList.contains('mobile-drawer-open')));
+        mobileBackdrop?.addEventListener('click', () => setMobileDrawer(false));
+        collapseNavBtn?.addEventListener('click', () => {
+          if (window.innerWidth <= 850) setMobileDrawer(false);
+          else setDesktopCollapsed(true);
+        });
+        reopenNavBtn?.addEventListener('click', () => setDesktopCollapsed(false));
 
         function updateBinderCount() {
           const binder = JSON.parse(localStorage.getItem('sigmaatom_binder') || '[]');
@@ -2425,6 +2588,7 @@
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
             document.getElementById('sec-' + tabId).classList.add('active');
             nav.classList.add('active');
+            setMobileDrawer(false);
 
             if (tabId === 'graph' && !fullCalc && window.Desmos && typeof Desmos.GraphingCalculator === 'function') {
               try {
