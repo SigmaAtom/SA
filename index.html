@@ -19,61 +19,76 @@
 
   <style>
     :root {
-      --bg-dark: #f7f6f2;
-      --bg-card: #ffffff;
-      --bg-sidebar: #fcfbf9;
-      --bg-input: #faf9f6;
+      --bg-dark: #f2f2f7;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-sidebar: rgba(249, 249, 251, 0.78);
+      --bg-input: rgba(118, 118, 128, 0.08);
+      --glass-border: rgba(60, 60, 67, 0.14);
       --primary: #16a34a;
       --primary-hover: #15803d;
-      --accent: #15803d;
-      --physics: #0f766e;
-      --chem: #4338ca;
-      --text-main: #18181b;
-      --text-muted: #52525b;
-      --label-color: #27272a;
-      --border: #e5e3dd;
-      --shadow: rgba(24, 24, 27, 0.04);
-      --hover-shadow: rgba(24, 24, 27, 0.10);
+      --accent: #007aff;
+      --physics: #0d9488;
+      --chem: #5856d6;
+      --text-main: #1d1d1f;
+      --text-muted: #6e6e73;
+      --label-color: #1d1d1f;
+      --border: rgba(60, 60, 67, 0.14);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 28px -12px rgba(0, 0, 0, 0.08);
+      --hover-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 16px 36px -12px rgba(0, 0, 0, 0.12);
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     body.dark-mode {
-      --bg-dark: #111214;
-      --bg-card: #181a1f;
-      --bg-sidebar: #14161a;
-      --bg-input: #111317;
-      --primary: #22c55e;
-      --primary-hover: #16a34a;
-      --accent: #22c55e;
+      --bg-dark: #0b0c0e;
+      --bg-card: rgba(24, 26, 31, 0.84);
+      --bg-sidebar: rgba(18, 20, 24, 0.78);
+      --bg-input: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.10);
+      --primary: #30d158;
+      --primary-hover: #28b94d;
+      --accent: #0a84ff;
       --physics: #2dd4bf;
-      --chem: #a5b4fc;
-      --text-main: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --label-color: #d4d4d8;
-      --border: #272a32;
-      --shadow: rgba(0, 0, 0, 0.25);
-      --hover-shadow: rgba(0, 0, 0, 0.45);
+      --chem: #818cf8;
+      --text-main: #f5f5f7;
+      --text-muted: #98989f;
+      --label-color: #e5e5ea;
+      --border: rgba(255, 255, 255, 0.10);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 34px -14px rgba(0, 0, 0, 0.65);
+      --hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), 0 20px 42px -14px rgba(0, 0, 0, 0.75);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
     }
 
     body {
       background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(ellipse 900px 420px at 50% -80px, rgba(0, 122, 255, 0.06), transparent 70%),
+        radial-gradient(ellipse 700px 360px at 85% 15%, rgba(22, 163, 74, 0.05), transparent 70%);
       color: var(--text-main);
       display: flex;
       min-height: 100vh;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s var(--ease-apple), color 0.25s var(--ease-apple);
     }
 
-    /* Sidebar */
+    body.dark-mode {
+      background-image:
+        radial-gradient(ellipse 900px 420px at 50% -80px, rgba(10, 132, 255, 0.09), transparent 70%),
+        radial-gradient(ellipse 700px 360px at 85% 15%, rgba(48, 209, 88, 0.06), transparent 70%);
+    }
+
+    /* Frosted Sidebar */
     .sidebar {
-      width: 256px;
+      width: 260px;
       background-color: var(--bg-sidebar);
-      border-right: 1px solid var(--border);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-right: 1px solid var(--glass-border);
       padding: 22px 14px;
       display: flex;
       flex-direction: column;
@@ -81,18 +96,18 @@
       height: 100vh;
       z-index: 100;
       overflow-y: auto;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      transition: background-color 0.25s var(--ease-apple), border-color 0.25s var(--ease-apple);
     }
 
     .logo {
       display: flex;
       align-items: center;
       gap: 11px;
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       font-weight: 700;
       color: var(--text-main);
-      margin-bottom: 24px;
-      padding: 4px 8px;
+      margin-bottom: 22px;
+      padding: 4px 10px;
       letter-spacing: -0.025em;
     }
 
@@ -103,69 +118,57 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.2s ease;
+      transition: transform 0.28s var(--ease-apple);
     }
 
-    .logo:hover .logo-mark {
-      transform: rotate(-6deg) scale(1.04);
-    }
-
-    .logo-mark svg {
-      width: 32px;
-      height: 32px;
-      display: block;
-    }
+    .logo:hover .logo-mark { transform: scale(1.04); }
+    .logo-mark svg { width: 32px; height: 32px; display: block; }
 
     .nav-item {
       position: relative;
       display: flex;
       align-items: center;
       gap: 11px;
-      padding: 10px 12px;
-      border-radius: 999px;
+      padding: 9px 12px;
+      border-radius: 10px;
       color: var(--text-muted);
       cursor: pointer;
-      transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      transition: background-color 0.18s var(--ease-apple), color 0.18s var(--ease-apple);
       font-weight: 500;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
       user-select: none;
       font-size: 0.9rem;
+      letter-spacing: -0.01em;
     }
 
     .nav-item:hover {
       background-color: var(--bg-input);
       color: var(--text-main);
-      transform: translateY(-1px) scale(1.01);
-      box-shadow: 0 4px 12px var(--shadow);
     }
 
     .nav-item.active {
-      background-color: var(--text-main);
-      color: var(--bg-card);
+      background-color: rgba(0, 122, 255, 0.12);
+      color: var(--accent);
       font-weight: 600;
+    }
+
+    body.dark-mode .nav-item.active {
+      background-color: rgba(10, 132, 255, 0.18);
+      color: #64d2ff;
     }
 
     .nav-item .nav-count {
       margin-left: auto;
       font-size: 0.72rem;
       font-weight: 600;
+      font-variant-numeric: tabular-nums;
       padding: 1px 7px;
       border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: var(--bg-input);
       color: var(--text-muted);
     }
 
-    .nav-item.active .nav-count {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: transparent;
-      color: inherit;
-    }
-
-    .nav-item i {
-      width: 18px;
-      text-align: center;
-    }
+    .nav-item i { width: 18px; text-align: center; font-size: 0.88rem; }
 
     .sidebar-footer {
       margin-top: auto;
@@ -178,7 +181,7 @@
     .theme-btn {
       width: 100%;
       padding: 9px 14px;
-      border-radius: 999px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text-main);
@@ -189,34 +192,29 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: background-color 0.18s var(--ease-apple), border-color 0.18s var(--ease-apple);
     }
 
-    .theme-btn:hover {
-      border-color: var(--text-muted);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px var(--shadow);
-    }
+    .theme-btn:hover { background: var(--bg-input); }
 
     .badge-free {
       background: var(--bg-input);
-      border: 1px solid var(--border);
       color: var(--text-muted);
       padding: 10px;
       border-radius: 12px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       text-align: center;
+      line-height: 1.45;
     }
 
     /* Main Workspace */
     .workspace-shell {
-      margin-left: 256px;
+      margin-left: 260px;
       flex: 1;
       display: flex;
       flex-direction: column;
       min-height: 100vh;
-      width: calc(100% - 256px);
-      max-width: none;
+      width: calc(100% - 260px);
     }
 
     .workspace-body {
@@ -229,8 +227,7 @@
     .main-content {
       flex: 1;
       min-width: 0;
-      padding: 28px 32px;
-      max-width: none;
+      padding: 32px 36px;
       display: flex;
       flex-direction: column;
     }
@@ -238,7 +235,7 @@
     .ad-rail {
       width: 180px;
       flex-shrink: 0;
-      padding: 28px 20px 28px 0;
+      padding: 32px 20px 32px 0;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -247,48 +244,52 @@
     }
 
     .ad-slot {
-      background: var(--bg-input);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 16px 14px;
       text-align: center;
       color: var(--text-muted);
-      min-height: 240px;
+      min-height: 220px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       font-size: 0.78rem;
+      box-shadow: var(--shadow);
     }
 
+    .ad-slot:empty,
+    .ad-banner-mobile:empty { display: none; }
+
     .ad-slot-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.66rem;
+      font-size: 0.65rem;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      opacity: 0.75;
+      opacity: 0.65;
     }
 
     .ad-banner-mobile {
       display: none;
       margin: 0 20px 16px;
       padding: 12px 16px;
-      border-radius: 12px;
-      background: var(--bg-input);
-      border: 1px dashed var(--border);
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       color: var(--text-muted);
       font-size: 0.78rem;
       text-align: center;
     }
 
-    .section {
-      display: none;
-      flex: 1;
-    }
+    .section { display: none; flex: 1; }
+    .section.active { display: block; animation: panelFade 0.24s var(--ease-apple); }
 
-    .section.active {
-      display: block;
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .workspace-header {
@@ -306,59 +307,59 @@
       display: block;
       text-align: center;
       max-width: 720px;
-      margin: 8px auto 28px;
+      margin: 6px auto 28px;
       padding-bottom: 0;
       border-bottom: none;
     }
 
     .workspace-kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
       color: var(--text-muted);
       margin-bottom: 6px;
     }
 
     h1 {
-      font-size: 2.2rem;
+      font-size: 2.25rem;
       font-weight: 700;
       letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 6px;
+      line-height: 1.12;
+      margin-bottom: 8px;
     }
 
     h1 em.serif-accent {
       font-family: 'Newsreader', Georgia, serif;
       font-style: italic;
-      font-weight: 600;
+      font-weight: 500;
     }
 
     .subtitle {
       color: var(--text-muted);
       margin-bottom: 0;
-      font-size: 0.98rem;
-      line-height: 1.5;
+      font-size: 1rem;
+      line-height: 1.55;
       max-width: 640px;
     }
 
-    .workspace-header.centered .subtitle {
-      margin: 0 auto;
-    }
+    .workspace-header.centered .subtitle { margin: 0 auto; }
 
     .card {
       position: relative;
       background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
       padding: 26px;
-      margin-bottom: 24px;
-      box-shadow: 0 2px 10px var(--shadow);
-      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.22s var(--ease-apple), border-color 0.22s var(--ease-apple), box-shadow 0.22s var(--ease-apple);
     }
 
     .card.flat-sheet {
       background-color: transparent;
+      backdrop-filter: none;
       border: none;
       border-top: 1px solid var(--border);
       border-radius: 0;
@@ -366,23 +367,15 @@
       padding: 22px 0 6px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 14px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
 
     label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      margin-bottom: 7px;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
       color: var(--label-color);
     }
 
@@ -394,166 +387,152 @@
       border: 1px solid var(--border);
       color: var(--text-main);
       padding: 11px 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.94rem;
       margin-bottom: 14px;
       outline: none;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: border-color 0.18s var(--ease-apple), box-shadow 0.18s var(--ease-apple), background-color 0.18s var(--ease-apple);
     }
 
-    textarea {
-      min-height: 190px;
-      resize: vertical;
-      line-height: 1.55;
-    }
+    textarea { min-height: 185px; resize: vertical; line-height: 1.55; }
 
     select:focus,
     input:focus,
     textarea:focus {
-      border-color: var(--text-muted);
-      box-shadow: 0 0 0 3px var(--shadow);
+      background-color: var(--bg-card);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.16);
     }
 
-    .anim-toggle-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 15px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-      color: var(--text-main);
-      font-size: 0.88rem;
-      font-weight: 500;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .anim-toggle-pill:hover {
-      transform: translateY(-2px) scale(1.015);
-      border-color: var(--text-muted);
-      box-shadow: 0 6px 14px var(--hover-shadow);
-    }
-
-    .anim-toggle-pill input {
-      accent-color: var(--primary);
-      width: 15px;
-      height: 15px;
-      cursor: pointer;
-    }
-
-    .subject-pills {
+    /* Apple-Style Segmented Controls */
+    .subject-pills,
+    .toggle-group {
       display: flex;
-      gap: 10px;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 13px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
       margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .sub-pill {
+    .sub-pill,
+    .toggle-btn {
       position: relative;
       flex: 1;
-      min-width: 130px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
+      min-width: 120px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
       color: var(--text-muted);
       cursor: pointer;
       text-align: center;
       font-weight: 600;
-      font-size: 0.92rem;
-      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      font-size: 0.9rem;
+      transition: background-color 0.2s var(--ease-apple), color 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple);
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
     }
 
-    .sub-pill:hover {
-      transform: translateY(-3px) scale(1.015);
-      border-color: var(--text-muted);
-      color: var(--text-main);
-      box-shadow: 0 8px 18px var(--hover-shadow);
-    }
+    .toggle-btn { flex-direction: column; gap: 3px; padding: 12px 14px; }
 
-    .sub-pill.active {
-      border-color: var(--text-main);
+    .sub-pill:hover,
+    .toggle-btn:hover { color: var(--text-main); }
+
+    .sub-pill.active,
+    .toggle-btn.selected {
       background: var(--bg-card);
       color: var(--text-main);
-      box-shadow: 0 4px 12px var(--shadow);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.06);
     }
 
-    .sub-pill.active[data-sub="Math"] { border-bottom: 3px solid var(--primary); }
-    .sub-pill.active[data-sub="Physics"] { border-bottom: 3px solid var(--physics); }
-    .sub-pill.active[data-sub="Chemistry"] { border-bottom: 3px solid var(--chem); }
+    .sub-pill.active[data-sub="Math"] i { color: var(--primary); }
+    .sub-pill.active[data-sub="Physics"] i { color: var(--physics); }
+    .sub-pill.active[data-sub="Chemistry"] i { color: var(--chem); }
 
-    .toggle-group {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .toggle-btn {
-      position: relative;
-      flex: 1;
-      padding: 14px;
-      border-radius: 12px;
+    .anim-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--bg-input);
-      color: var(--text-muted);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-weight: 500;
       cursor: pointer;
-      text-align: center;
-      font-weight: 600;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
+      user-select: none;
+      transition: background-color 0.18s var(--ease-apple), border-color 0.18s var(--ease-apple);
     }
 
-    .toggle-btn:hover {
-      transform: translateY(-2px) scale(1.01);
-      border-color: var(--text-muted);
-      color: var(--text-main);
-      box-shadow: 0 6px 14px var(--hover-shadow);
-    }
+    .anim-toggle-pill:hover { background: var(--bg-card); border-color: var(--glass-border); }
 
-    .toggle-btn.selected {
-      border-color: var(--primary);
-      background: var(--bg-card);
-      color: var(--text-main);
-      box-shadow: 0 4px 12px var(--shadow);
+    .anim-toggle-pill input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
     }
 
     .btn {
-      background-color: var(--primary);
+      background-color: var(--accent);
       color: #ffffff;
       border: 1px solid transparent;
       padding: 10px 18px;
-      border-radius: 999px;
+      border-radius: 11px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.18s var(--ease-apple), filter 0.18s var(--ease-apple), box-shadow 0.18s var(--ease-apple);
       font-size: 0.9rem;
+      letter-spacing: -0.01em;
       text-decoration: none;
     }
 
     .btn:hover:not(:disabled) {
-      background-color: var(--primary-hover);
-      transform: translateY(-2px) scale(1.015);
-      box-shadow: 0 6px 16px var(--hover-shadow);
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 122, 255, 0.22);
     }
 
-    .btn:active:not(:disabled) { transform: translateY(0) scale(0.99); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-accent { background-color: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); }
-    .btn-accent:hover:not(:disabled) { background-color: var(--bg-input); border-color: var(--text-muted); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-accent { background-color: var(--primary); color: #ffffff; }
+    .btn-accent:hover:not(:disabled) { box-shadow: 0 6px 16px rgba(22, 163, 74, 0.22); }
     .btn-physics { background-color: var(--physics); color: #ffffff; }
-    .btn-physics:hover:not(:disabled) { opacity: 0.94; }
-    .btn-pdf { background-color: #dc2626; color: #ffffff; }
-    .btn-pdf:hover:not(:disabled) { background-color: #b91c1c; }
+    .btn-pdf { background-color: #ff3b30; color: #ffffff; }
     .btn-outline { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); }
-    .btn-outline:hover:not(:disabled) { border-color: var(--text-muted); background: var(--bg-input); }
+    .btn-outline:hover:not(:disabled) { background: var(--bg-input); box-shadow: none; }
+
+    /* Tactile Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border);
+      outline: none;
+      margin: 8px 0 4px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
 
     .symbol-bar {
       display: flex;
@@ -562,7 +541,7 @@
       margin-bottom: 10px;
       background: var(--bg-input);
       padding: 8px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
     }
 
@@ -574,15 +553,12 @@
       border-radius: 8px;
       cursor: pointer;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.15s var(--ease-apple);
     }
 
-    .sym-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--text-muted);
-      box-shadow: 0 4px 10px var(--shadow);
-    }
+    .sym-btn:hover { background: var(--bg-input); }
 
     .output-toolbar {
       display: none;
@@ -591,9 +567,10 @@
       flex-wrap: wrap;
       gap: 12px;
       background: var(--bg-card);
+      backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       padding: 12px 18px;
-      border-radius: 14px 14px 0 0;
+      border-radius: 16px 16px 0 0;
       margin-top: 22px;
       border-bottom: none;
     }
@@ -601,13 +578,13 @@
     .latex-paper {
       background-color: #ffffff;
       color: #111827;
-      border: 1px solid #e5e3dd;
-      border-radius: 0 0 14px 14px;
+      border: 1px solid #e5e5ea;
+      border-radius: 0 0 16px 16px;
       padding: 40px 48px;
       line-height: 1.75;
       font-size: 1.08rem;
       display: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
       font-family: 'Crimson Pro', Georgia, 'Times New Roman', serif;
     }
 
@@ -624,75 +601,41 @@
       font-size: 0.88em;
     }
 
-    .latex-paper h1.doc-title {
-      font-size: 1.85rem;
-      text-align: center;
-      font-weight: 700;
-      color: #000;
-      margin-bottom: 6px;
-    }
-
-    .latex-paper .doc-meta {
-      text-align: center;
-      font-size: 0.95rem;
-      color: #4b5563;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
+    .latex-paper h1.doc-title { font-size: 1.85rem; text-align: center; font-weight: 700; color: #000; margin-bottom: 6px; }
+    .latex-paper .doc-meta { text-align: center; font-size: 0.95rem; color: #4b5563; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #e5e7eb; }
     .latex-paper h2 { font-size: 1.35rem; font-weight: 700; color: #000; margin: 22px 0 10px; }
     .latex-paper h3 { font-size: 1.15rem; font-weight: 700; color: #1f2937; margin: 16px 0 8px; }
     .latex-paper p { margin-bottom: 12px; text-align: justify; }
     .latex-paper .katex-display { margin: 18px 0; overflow-x: auto; text-align: center; }
 
-    .commons-media-box {
-      margin: 0 0 22px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .commons-media-box img {
-      max-width: 100%;
-      max-height: 400px;
-      width: auto;
-      height: auto;
-      border-radius: 8px;
-      display: block;
-      margin: 0 auto 10px;
-      border: 1px solid #e5e7eb;
-    }
-
+    .commons-media-box { margin: 0 0 22px; padding-bottom: 18px; border-bottom: 1px solid #e5e7eb; }
+    .commons-media-box img { max-width: 100%; max-height: 400px; width: auto; height: auto; border-radius: 10px; display: block; margin: 0 auto 10px; border: 1px solid #e5e7eb; }
     .commons-credit-text { font-size: 0.9rem; color: #374151; text-align: center; }
-    .commons-credit-text a { color: #1d4ed8; text-decoration: underline; }
+    .commons-credit-text a { color: #007aff; text-decoration: underline; }
     .commons-note-text { font-size: 0.86rem; color: #6b7280; text-align: center; font-style: italic; }
 
     .rk4-canvas {
       width: 100%;
       height: 360px;
-      background: #0b0f17;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: #07080a;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
       display: block;
       margin-bottom: 14px;
     }
 
-    .flashcard-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
+    .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 16px; }
 
     .flashcard {
       position: relative;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 22px;
       min-height: 160px;
       cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple), border-color 0.2s var(--ease-apple);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -700,48 +643,14 @@
       text-align: center;
     }
 
-    .flashcard:hover {
-      border-color: var(--text-muted);
-      transform: translateY(-3px) scale(1.015);
-      box-shadow: 0 8px 18px var(--hover-shadow);
-    }
+    .flashcard:hover { transform: translateY(-2px); box-shadow: var(--hover-shadow); }
+    .flashcard.flipped { background: var(--bg-card); border-color: var(--accent); }
 
-    .flashcard::after {
-      content: "↻";
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      opacity: 0;
-      transition: opacity 0.16s ease;
-    }
-
-    .flashcard:hover::after { opacity: 0.8; }
-    .flashcard.flipped { background: var(--bg-card); border-color: var(--primary); }
-
-    .quiz-question {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      padding: 18px;
-      border-radius: 12px;
-      margin-bottom: 16px;
-    }
-
-    .quiz-option {
-      display: block;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 10px;
-      margin-top: 8px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .quiz-option:hover { border-color: var(--text-muted); transform: translateX(2px); }
-    .quiz-option.correct { background: rgba(22, 163, 74, 0.14); border-color: var(--primary); }
-    .quiz-option.wrong { background: rgba(220, 38, 38, 0.12); border-color: #dc2626; }
+    .quiz-question { background: var(--bg-input); border: 1px solid var(--border); padding: 18px; border-radius: 14px; margin-bottom: 16px; }
+    .quiz-option { display: block; background: var(--bg-card); border: 1px solid var(--border); padding: 11px 14px; border-radius: 11px; margin-top: 8px; cursor: pointer; transition: border-color 0.16s var(--ease-apple); }
+    .quiz-option:hover { border-color: var(--accent); }
+    .quiz-option.correct { background: rgba(48, 209, 88, 0.14); border-color: var(--primary); }
+    .quiz-option.wrong { background: rgba(255, 59, 48, 0.12); border-color: #ff3b30; }
 
     .video-box {
       display: flex;
@@ -749,151 +658,91 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 16px;
-      background: #eef6f4;
+      background: var(--bg-input);
       color: var(--text-main);
-      border: 1px solid #c7e3dc;
-      border-left: 4px solid var(--physics);
+      border: 1px solid var(--border);
       padding: 18px 22px;
-      border-radius: 14px;
+      border-radius: 16px;
       margin-top: 18px;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
-    body.dark-mode .video-box {
-      background: #162422;
-      border-color: #25423e;
-      border-left-color: var(--physics);
-    }
-
-    .video-box:hover { transform: translateY(-2px); box-shadow: 0 6px 14px var(--shadow); }
-    .video-cta-btn { background-color: #dc2626; color: #ffffff; border: 1px solid transparent; }
-    .video-cta-btn:hover { background-color: #b91c1c; }
+    .video-cta-btn { background-color: #ff3b30; color: #ffffff; border: 1px solid transparent; }
     .title-highlight { color: var(--primary); }
-    .title-highlight-alt { color: var(--physics); }
+    .title-highlight-alt { color: var(--accent); }
 
-    .binder-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .binder-toolbar input {
-      flex: 1;
-      min-width: 220px;
-      margin-bottom: 0;
-    }
+    .binder-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+    .binder-toolbar input { flex: 1; min-width: 220px; margin-bottom: 0; }
 
     .binder-filter-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 11px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
     }
 
     .binder-filter-btn {
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
       color: var(--text-muted);
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .binder-filter-btn.active {
-      background: var(--text-main);
-      color: var(--bg-card);
-      border-color: var(--text-main);
-    }
+    .binder-filter-btn.active { background: var(--bg-card); color: var(--text-main); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
 
     .binder-item {
       position: relative;
-      background: var(--bg-input);
+      background: var(--bg-card);
       border: 1px solid var(--border);
       padding: 16px 18px;
-      border-radius: 12px;
+      border-radius: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 12px;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
     }
 
-    .binder-item:hover {
-      transform: translateY(-2px) scale(1.008);
-      border-color: var(--text-muted);
-      box-shadow: 0 6px 16px var(--hover-shadow);
-    }
-
-    .loader {
-      display: none;
-      align-items: center;
-      gap: 12px;
-      color: var(--text-muted);
-      font-weight: 500;
-      margin: 18px 0;
-    }
-
-    .spinner {
-      width: 20px;
-      height: 20px;
-      border: 2px solid var(--border);
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
+    .loader { display: none; align-items: center; gap: 12px; color: var(--text-muted); font-weight: 500; margin: 18px 0; }
+    .spinner { width: 20px; height: 20px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .file-drop {
-      border: 1px dashed var(--text-muted);
-      border-radius: 12px;
-      padding: 15px;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 16px;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+      transition: border-color 0.18s var(--ease-apple), background-color 0.18s var(--ease-apple);
       margin-bottom: 12px;
       background: var(--bg-input);
       font-size: 0.9rem;
       color: var(--text-muted);
     }
 
-    .file-drop:hover { border-color: var(--text-main); transform: translateY(-1px); }
+    .file-drop:hover { border-color: var(--accent); background: var(--bg-card); }
 
-    .hw-image-preview {
-      display: none;
-      margin-bottom: 12px;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .hw-image-preview img {
-      max-height: 96px;
-      max-width: 180px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      object-fit: contain;
-    }
+    .hw-image-preview { display: none; margin-bottom: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-input); align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .hw-image-preview img { max-height: 96px; max-width: 180px; border-radius: 8px; border: 1px solid var(--border); object-fit: contain; }
 
     .status-toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 22px;
+      right: 22px;
       background: var(--bg-card);
+      backdrop-filter: blur(18px);
       color: var(--text-main);
       border: 1px solid var(--border);
       padding: 12px 18px;
-      border-radius: 12px;
-      box-shadow: 0 8px 24px var(--hover-shadow);
+      border-radius: 14px;
+      box-shadow: var(--hover-shadow);
       z-index: 1200;
       display: none;
       font-size: 0.9rem;
@@ -902,127 +751,63 @@
 
     footer {
       margin-top: auto;
-      padding: 20px 32px 24px;
+      padding: 20px 36px 26px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
-    footer a {
-      color: var(--text-main);
-      text-decoration: none;
-      cursor: pointer;
-      margin-left: 14px;
-    }
+    footer a { color: var(--text-main); text-decoration: none; cursor: pointer; opacity: 0.8; }
+    footer a:hover { opacity: 1; text-decoration: underline; }
 
-    footer a:hover { text-decoration: underline; }
-
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 999;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    .modal-box {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 650px;
-      width: 100%;
-      padding: 28px;
-      max-height: 85vh;
-      overflow-y: auto;
-    }
-
+    .modal-backdrop,
     .confirm-modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
       z-index: 1100;
       justify-content: center;
       align-items: center;
       padding: 20px;
     }
 
+    .modal-box,
     .confirm-modal-box {
       background: var(--bg-card);
+      backdrop-filter: blur(24px);
       color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 460px;
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      max-width: 650px;
       width: 100%;
-      padding: 22px 24px;
-      box-shadow: 0 14px 34px var(--hover-shadow);
-    }
-
-    .confirm-modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .fullscreen-doc-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.85);
-      z-index: 1150;
-      flex-direction: column;
-      padding: 14px;
-    }
-
-    .fullscreen-doc-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 14px 14px 0 0;
-      padding: 12px 18px;
-    }
-
-    .fullscreen-doc-scroll {
-      flex: 1;
+      padding: 26px;
+      max-height: 85vh;
       overflow-y: auto;
-      background: #e5e7eb;
-      padding: 18px;
-      border-radius: 0 0 14px 14px;
+      box-shadow: var(--hover-shadow);
     }
 
-    .fullscreen-doc-scroll .latex-paper {
-      display: block !important;
-      border-radius: 12px;
-      max-width: 960px;
-      margin: 0 auto;
-    }
+    .confirm-modal-box { max-width: 450px; }
+    .confirm-modal-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+    .fullscreen-doc-backdrop { display: none; position: fixed; inset: 0; background: rgba(11, 12, 14, 0.86); backdrop-filter: blur(10px); z-index: 1150; flex-direction: column; padding: 14px; }
+    .fullscreen-doc-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 16px 16px 0 0; padding: 12px 18px; }
+    .fullscreen-doc-scroll { flex: 1; overflow-y: auto; background: #e5e5ea; padding: 18px; border-radius: 0 0 16px 16px; }
+    .fullscreen-doc-scroll .latex-paper { display: block !important; border-radius: 12px; max-width: 960px; margin: 0 auto; }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
 
     @media (max-width: 1120px) {
       .ad-rail { display: none; }
       .ad-banner-mobile { display: block; }
-      .main-content { padding: 24px 28px; }
+      .main-content { padding: 26px 28px; }
     }
 
     @media (max-width: 850px) {
@@ -1031,7 +816,7 @@
       .workspace-shell { margin-left: 70px; width: calc(100% - 70px); }
       .ad-banner-mobile { margin: 0 16px 12px; }
       .main-content { padding: 18px 16px; }
-      h1 { font-size: 1.8rem; }
+      h1 { font-size: 1.85rem; }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .latex-paper { padding: 24px 18px; }
       .fullscreen-doc-backdrop { padding: 6px; }
@@ -1087,7 +872,7 @@
       <span>@Mathtutor1 Hub</span>
     </div>
     <div class="nav-item" data-tab="thanks">
-      <i class="fa-solid fa-heart" style="color:#ec4899;"></i>
+      <i class="fa-solid fa-heart" style="color:#ff2d55;"></i>
       <span>Super Thanks</span>
     </div>
 
@@ -1098,7 +883,7 @@
       </button>
       <div class="badge-free">
         Math • Physics • Chemistry<br>
-        <span style="font-size:0.7rem; opacity:0.85;">Interactive Labs & Desmos</span>
+        <span style="font-size:0.7rem; opacity:0.85;">Interactive Labs &amp; Desmos</span>
       </div>
     </div>
   </div>
@@ -1111,7 +896,7 @@
         <!-- TAB 1: STEM ACADEMY STUDIO -->
         <div id="sec-studio" class="section active">
           <div class="workspace-header centered">
-            <div class="workspace-kicker">Workspace • Math, Physics & Chemistry</div>
+            <div class="workspace-kicker">Math, Physics &amp; Chemistry</div>
             <h1>Your <span class="title-highlight">interactive</span> STEM <em class="serif-accent">Academy</em></h1>
             <p class="subtitle">Pick a subject, work through a topic or derivation, and toggle animations on whenever a visual helps.</p>
           </div>
@@ -1149,7 +934,7 @@
 
             <div class="video-box" id="lesson-video-box" style="display:none;">
               <div>
-                <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); font-weight:600;">Recommended Video Lesson</div>
+                <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); font-weight:600;">Recommended Video Lesson</div>
                 <h3 id="video-topic-title" style="margin:4px 0; font-size:1rem;">Watch @Mathtutor1</h3>
               </div>
               <a id="yt-direct-link" href="https://www.youtube.com/@Mathtutor1" target="_blank" rel="noopener noreferrer" class="btn video-cta-btn">
@@ -1163,10 +948,10 @@
             </div>
 
             <!-- CORRELATED VISUAL SIMULATION CARD -->
-            <div id="correlated-sim-card" style="display:none; margin-top:22px; background:var(--bg-input); border:1px solid var(--border); border-radius:14px; padding:18px;">
+            <div id="correlated-sim-card" style="display:none; margin-top:22px; background:var(--bg-input); border:1px solid var(--border); border-radius:16px; padding:18px;">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
                 <div>
-                  <span style="background:var(--bg-card); border:1px solid var(--border); color:var(--physics); padding:3px 9px; border-radius:999px; font-size:0.72rem; font-weight:600;">VISUAL SIMULATION</span>
+                  <span style="background:var(--bg-card); border:1px solid var(--border); color:var(--physics); padding:3px 10px; border-radius:999px; font-size:0.72rem; font-weight:600;">VISUAL SIMULATION</span>
                   <h3 id="sim-matched-title" style="margin-top:8px; color:var(--text-main); font-size:1.1rem;">Interactive Model</h3>
                 </div>
                 <div style="display:flex; gap:8px; align-items:center;">
@@ -1181,7 +966,7 @@
 
               <div id="rk4-wrapper">
                 <canvas id="rk4-canvas" class="rk4-canvas" width="900" height="360"></canvas>
-                <div class="grid-3">
+                <div class="grid-3" style="font-variant-numeric:tabular-nums;">
                   <div>
                     <label id="rk4-lbl1">Pendulum Links (N): <span id="rk4-val1">2</span> (Double)</label>
                     <input type="range" id="rk4-p1" min="1" max="4" step="1" value="2" style="width:100%;">
@@ -1195,14 +980,14 @@
                     <input type="range" id="rk4-p3" min="2" max="20" step="0.2" value="9.8" style="width:100%;">
                   </div>
                 </div>
-                <div style="display:flex; gap:10px; margin-top:6px;">
+                <div style="display:flex; gap:10px; margin-top:8px;">
                   <button type="button" class="btn btn-physics" id="btn-rk4-reset"><i class="fa-solid fa-rotate-left"></i> Restart Chaos</button>
                   <button type="button" class="btn btn-outline" id="btn-rk4-pause"><i class="fa-solid fa-pause"></i> Pause / Resume</button>
                 </div>
               </div>
 
               <div id="desmos-wrapper" style="display:none;">
-                <div id="desmos-studio-calc" style="width: 100%; height: 420px; border-radius: 12px; overflow: hidden;"></div>
+                <div id="desmos-studio-calc" style="width: 100%; height: 420px; border-radius: 14px; overflow: hidden;"></div>
               </div>
             </div>
 
@@ -1224,7 +1009,7 @@
         <div id="sec-homework" class="section">
           <div class="workspace-header">
             <div>
-              <div class="workspace-kicker">Problem Check & Walkthrough</div>
+              <div class="workspace-kicker">Problem Check &amp; Walkthrough</div>
               <h1>Smart <span class="title-highlight-alt">homework</span> <em class="serif-accent">solver</em></h1>
               <p class="subtitle">Upload a photo or screenshot, attach a PDF or Word doc, or type a problem directly.</p>
             </div>
@@ -1234,12 +1019,12 @@
             <label>1. Choose Learning Mode</label>
             <div class="toggle-group">
               <div class="toggle-btn selected" id="mode-step">
-                <i class="fa-solid fa-shoe-prints"></i> Step-by-Step Tutor Mode<br>
-                <span style="font-size:0.78rem; font-weight:400;">Walks through each step clearly</span>
+                <i class="fa-solid fa-shoe-prints"></i> Step-by-Step Tutor Mode
+                <span style="font-size:0.78rem; font-weight:400; color:var(--text-muted);">Walks through each step clearly</span>
               </div>
               <div class="toggle-btn" id="mode-simple">
-                <i class="fa-solid fa-bolt"></i> Simple Answer Mode<br>
-                <span style="font-size:0.78rem; font-weight:400;">Direct final result for checking work</span>
+                <i class="fa-solid fa-bolt"></i> Simple Answer Mode
+                <span style="font-size:0.78rem; font-weight:400; color:var(--text-muted);">Direct final result for checking work</span>
               </div>
             </div>
 
@@ -1310,7 +1095,7 @@
             </div>
           </div>
           <div class="card" style="padding:12px;">
-            <div id="desmos-full-calc" style="width: 100%; height: 550px; border-radius: 12px; overflow: hidden;"></div>
+            <div id="desmos-full-calc" style="width: 100%; height: 550px; border-radius: 14px; overflow: hidden;"></div>
           </div>
         </div>
 
@@ -1366,7 +1151,7 @@
               <h1>My saved <span class="title-highlight">binder</span></h1>
               <p class="subtitle">Lessons and solutions saved on this device.</p>
             </div>
-            <button type="button" class="btn btn-outline" id="btn-clear-binder" style="border-color:#dc2626; color:#dc2626;">
+            <button type="button" class="btn btn-outline" id="btn-clear-binder" style="border-color:#ff3b30; color:#ff3b30;">
               <i class="fa-solid fa-trash-can"></i> Clear All Saved Items
             </button>
           </div>
@@ -1398,7 +1183,7 @@
             <label for="video-search-input">What topic do you want to watch a video on?</label>
             <div style="display:flex; gap:12px;">
               <input type="text" id="video-search-input" placeholder="e.g., Double pendulum, Derivative tangent line, Stoichiometry..." style="margin-bottom:0;">
-              <button type="button" class="btn" style="background:#dc2626; white-space:nowrap;" id="btn-search-videos">
+              <button type="button" class="btn" style="background:#ff3b30; white-space:nowrap;" id="btn-search-videos">
                 <i class="fa-brands fa-youtube"></i> Find Videos
               </button>
             </div>
@@ -1406,7 +1191,7 @@
             <div id="video-results-area" style="margin-top:24px;">
               <div class="grid-2">
                 <div class="card" style="background:var(--bg-input); margin-bottom:0;">
-                  <h3 style="font-size:1.05rem; margin-bottom:6px;"><i class="fa-brands fa-youtube" style="color:#dc2626;"></i> Primary Partner: @Mathtutor1</h3>
+                  <h3 style="font-size:1.05rem; margin-bottom:6px;"><i class="fa-brands fa-youtube" style="color:#ff3b30;"></i> Primary Partner: @Mathtutor1</h3>
                   <p style="color:var(--text-muted); font-size:0.9rem; margin:8px 0 16px;">
                     Open @Mathtutor1's channel directly or search specific topic tutorials.
                   </p>
@@ -1448,7 +1233,7 @@
 
             <div class="card">
               <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-                <i class="fa-brands fa-youtube" style="color:#dc2626; font-size:1.3rem;"></i>
+                <i class="fa-brands fa-youtube" style="color:#ff3b30; font-size:1.3rem;"></i>
                 <h2 style="font-size:1.25rem; margin:0;">Support for Free</h2>
               </div>
               <p style="color:var(--text-muted); font-size:0.94rem; line-height:1.6; margin-bottom:18px;">
@@ -1462,7 +1247,7 @@
 
           <div class="card" style="text-align:center;">
             <div class="ad-slot-label" style="margin-bottom:10px;">Advertisement</div>
-            <div style="min-height:120px; display:flex; align-items:center; justify-content:center; border:1px dashed var(--border); border-radius:12px; color:var(--text-muted); font-size:0.85rem;">
+            <div style="min-height:120px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); background:var(--bg-input); border-radius:14px; color:var(--text-muted); font-size:0.85rem;">
               <!-- Paste your Google AdSense <ins class="adsbygoogle"> unit here -->
               Responsive AdSense display unit goes here
             </div>
@@ -1473,22 +1258,22 @@
       <aside class="ad-rail" aria-label="Sponsored Placements">
         <div class="ad-slot" id="sigma-ad-rail-1">
           <span class="ad-slot-label">Advertisement</span>
-          <strong>Ad Slot Ready</strong>
-          <span>160x600 / responsive slot</span>
+          <strong>Sponsor Slot</strong>
+          <span>Responsive placement</span>
         </div>
       </aside>
     </div>
 
     <div class="ad-banner-mobile" id="sigma-ad-mobile" aria-label="Sponsored Banner">
-      <span class="ad-slot-label">Advertisement</span> • Responsive ad slot ready for mobile &amp; compact screens
+      <span class="ad-slot-label">Advertisement</span> • Responsive placement
     </div>
 
     <footer>
       <div>&copy; 2026 Sigma Atom Education • Video Partner: <strong>@Mathtutor1</strong></div>
       <div style="display:flex; flex-wrap:wrap; gap:14px;">
-        <a style="margin-left:0;" onclick="openPolicyModal('about')">About</a>
-        <a style="margin-left:0;" onclick="openPolicyModal('privacy')">Privacy Policy</a>
-        <a style="margin-left:0;" onclick="openPolicyModal('terms')">Terms of Use</a>
+        <a onclick="openPolicyModal('about')">About</a>
+        <a onclick="openPolicyModal('privacy')">Privacy Policy</a>
+        <a onclick="openPolicyModal('terms')">Terms of Use</a>
       </div>
     </footer>
   </div>
@@ -1511,7 +1296,7 @@
   <div class="confirm-modal-backdrop" id="sigma-confirm-modal">
     <div class="confirm-modal-box" role="dialog" aria-modal="true" aria-labelledby="sigma-confirm-title">
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-        <i class="fa-solid fa-circle-info" style="color:var(--physics); font-size:1.1rem;"></i>
+        <i class="fa-solid fa-circle-info" style="color:var(--accent); font-size:1.1rem;"></i>
         <h3 id="sigma-confirm-title" style="font-size:1.05rem; margin:0;">Animation Check</h3>
       </div>
       <p id="sigma-confirm-message" style="color:var(--text-muted); font-size:0.93rem; line-height:1.55; margin:0;"></p>
@@ -1607,9 +1392,7 @@
           savedAt: Date.now()
         });
         localStorage.setItem(PROMPT_CACHE_KEY, JSON.stringify(filtered.slice(0, PROMPT_CACHE_MAX)));
-      } catch (e) {
-        // Ignore storage quota errors safely
-      }
+      } catch (e) {}
     }
 
     function buildDiagramGenerationPrompt(topicText, subject) {
@@ -1672,9 +1455,7 @@
 
         function setRequestBusy(busy) {
           isRequestInFlight = busy;
-          actionButtons.forEach(btn => {
-            btn.disabled = busy;
-          });
+          actionButtons.forEach(btn => { btn.disabled = busy; });
         }
 
         function showConfirmModal(message, options) {
@@ -1714,9 +1495,7 @@
             function onOk() { cleanup(hasThreeChoices ? 'recreate' : true); }
             function onExtra() { cleanup('reload'); }
             function onCancel() { cleanup(hasThreeChoices ? 'cancel' : false); }
-            function onBackdrop(e) {
-              if (e.target === backdrop) cleanup(hasThreeChoices ? 'cancel' : false);
-            }
+            function onBackdrop(e) { if (e.target === backdrop) cleanup(hasThreeChoices ? 'cancel' : false); }
 
             okBtn.addEventListener('click', onOk);
             cancelBtn.addEventListener('click', onCancel);
@@ -1731,18 +1510,11 @@
             return { action: "busy" };
           }
           const hit = cacheKey ? readPromptCache(cacheKey) : null;
-          if (!hit || !hit.data) {
-            return { action: "fresh", cachedEntry: null };
-          }
+          if (!hit || !hit.data) return { action: "fresh", cachedEntry: null };
 
           const choice = await showConfirmModal(
             "You already generated this " + (itemLabel || "item") + " earlier. Reload the saved text or recreate it?",
-            {
-              title: "Saved Result Found",
-              cancelText: "Cancel",
-              extraText: "Reload Old",
-              okText: "Recreate"
-            }
+            { title: "Saved Result Found", cancelText: "Cancel", extraText: "Reload Old", okText: "Recreate" }
           );
 
           if (choice === "cancel") return { action: "cancel" };
@@ -1795,9 +1567,7 @@
 
         function openFullscreenDoc(elementId, docTitle, filename) {
           const el = document.getElementById(elementId);
-          if (!el || el.style.display === 'none') {
-            return showToast("Generate a lesson or solution first.");
-          }
+          if (!el || el.style.display === 'none') return showToast("Generate a lesson or solution first.");
           activeFsElementId = elementId;
           activeFsFilename = filename || docTitle || 'SigmaAtom_Handout';
           fsTitle.innerHTML = '<i class="fa-solid fa-expand"></i> ' + escapeHtml(docTitle || 'Full Screen Handout');
@@ -1815,9 +1585,7 @@
         }
 
         document.getElementById('sigma-fs-close').addEventListener('click', closeFullscreenDoc);
-        fsBackdrop.addEventListener('click', e => {
-          if (e.target === fsBackdrop) closeFullscreenDoc();
-        });
+        fsBackdrop.addEventListener('click', e => { if (e.target === fsBackdrop) closeFullscreenDoc(); });
         document.getElementById('sigma-fs-download-pdf').addEventListener('click', () => {
           if (activeFsElementId) exportCleanPDF(activeFsElementId, activeFsFilename);
         });
@@ -1870,9 +1638,7 @@
           });
         });
 
-        topicSelect.addEventListener('change', () => {
-          if (topicSelect.value) studioInput.value = topicSelect.value;
-        });
+        topicSelect.addEventListener('change', () => { if (topicSelect.value) studioInput.value = topicSelect.value; });
         populatePresets(true);
 
         /* RK4 Simulation Engine */
@@ -1909,9 +1675,9 @@
 
         function initOrbit() {
           bodies = [
-            { x: -120, y: 0, vx: 0, vy: -1.35, m: 1200, color: "#38bdf8", trail: [] },
-            { x: 120, y: 0, vx: 0, vy: 1.35, m: 1200, color: "#f43f5e", trail: [] },
-            { x: 0, y: -180, vx: 1.6, vy: 0, m: 350, color: "#22c55e", trail: [] }
+            { x: -120, y: 0, vx: 0, vy: -1.35, m: 1200, color: "#0a84ff", trail: [] },
+            { x: 120, y: 0, vx: 0, vy: 1.35, m: 1200, color: "#ff375f", trail: [] },
+            { x: 0, y: -180, vx: 1.6, vy: 0, m: 350, color: "#30d158", trail: [] }
           ];
         }
 
@@ -1948,9 +1714,7 @@
             for (let j = 0; j < N; j++) {
               const massFactor = (N - Math.max(i, j)) * bobMass;
               A[i][j] = massFactor * L * Math.cos(th[i] - th[j]);
-              if (i !== j) {
-                b[i] -= massFactor * L * w[j] * w[j] * Math.sin(th[i] - th[j]);
-              }
+              if (i !== j) b[i] -= massFactor * L * w[j] * w[j] * Math.sin(th[i] - th[j]);
             }
           }
           return solveLinearSystem(A, b);
@@ -1981,8 +1745,7 @@
         function stepOrbit(dt) {
           const G = 0.65;
           for (let i = 0; i < bodies.length; i++) {
-            let ax = 0;
-            let ay = 0;
+            let ax = 0, ay = 0;
             for (let j = 0; j < bodies.length; j++) {
               if (i === j) continue;
               const dx = bodies[j].x - bodies[i].x;
@@ -2007,7 +1770,7 @@
         function animateRK4() {
           if (!rk4Paused && simCard.style.display !== 'none' && simModeSelect.value !== 'desmos') {
             const mode = simModeSelect.value;
-            rk4Ctx.fillStyle = 'rgba(11, 15, 23, 0.32)';
+            rk4Ctx.fillStyle = 'rgba(7, 8, 10, 0.32)';
             rk4Ctx.fillRect(0, 0, rk4Canvas.width, rk4Canvas.height);
 
             if (mode === 'rk4-pendulum') {
@@ -2015,8 +1778,7 @@
               const cx = rk4Canvas.width / 2;
               const cy = 90;
               const L = 240 / N;
-              let curX = cx;
-              let curY = cy;
+              let curX = cx, curY = cy;
               const pts = [{ x: cx, y: cy }];
 
               for (let i = 0; i < N; i++) {
@@ -2032,19 +1794,19 @@
                 rk4Ctx.beginPath();
                 rk4Ctx.moveTo(trail[0].x, trail[0].y);
                 for (let i = 1; i < trail.length; i++) rk4Ctx.lineTo(trail[i].x, trail[i].y);
-                rk4Ctx.strokeStyle = '#38bdf8';
+                rk4Ctx.strokeStyle = '#64d2ff';
                 rk4Ctx.lineWidth = 2.5;
                 rk4Ctx.stroke();
               }
 
-              rk4Ctx.strokeStyle = '#e2e8f0';
+              rk4Ctx.strokeStyle = '#f5f5f7';
               rk4Ctx.lineWidth = 3;
               rk4Ctx.beginPath();
               rk4Ctx.moveTo(pts[0].x, pts[0].y);
               for (let i = 1; i < pts.length; i++) rk4Ctx.lineTo(pts[i].x, pts[i].y);
               rk4Ctx.stroke();
 
-              const colors = ['#94a3b8', '#22c55e', '#ec4899', '#38bdf8', '#f59e0b'];
+              const colors = ['#98989f', '#30d158', '#ff375f', '#64d2ff', '#ff9f0a'];
               pts.forEach((p, idx) => {
                 rk4Ctx.fillStyle = colors[idx % colors.length];
                 rk4Ctx.beginPath();
@@ -2052,9 +1814,9 @@
                 rk4Ctx.fill();
               });
 
-              rk4Ctx.fillStyle = '#e2e8f0';
-              rk4Ctx.font = '13px JetBrains Mono';
-              rk4Ctx.fillText('Lagrangian RK4 Solver | Links N = ' + N + ' | m = ' + bobMass + ' kg | g = ' + grav.toFixed(1) + ' m/s²', 20, 26);
+              rk4Ctx.fillStyle = '#f5f5f7';
+              rk4Ctx.font = '12px -apple-system, BlinkMacSystemFont, sans-serif';
+              rk4Ctx.fillText('Lagrangian RK4 Solver  ·  Links N = ' + N + '  ·  m = ' + bobMass + ' kg  ·  g = ' + grav.toFixed(1) + ' m/s²', 20, 26);
             } else if (mode === 'rk4-orbit') {
               for (let s = 0; s < 3; s++) stepOrbit(0.45);
               const cx = rk4Canvas.width / 2;
@@ -2073,8 +1835,8 @@
                 rk4Ctx.arc(cx + b.x, cy + b.y, b.m > 500 ? 12 : 7, 0, Math.PI * 2);
                 rk4Ctx.fill();
               });
-              rk4Ctx.fillStyle = '#e2e8f0';
-              rk4Ctx.font = '13px JetBrains Mono';
+              rk4Ctx.fillStyle = '#f5f5f7';
+              rk4Ctx.font = '12px -apple-system, BlinkMacSystemFont, sans-serif';
               rk4Ctx.fillText('Three-Body Gravitational Chaos Simulation (Newtonian RK4)', 20, 26);
             }
           }
@@ -2086,21 +1848,10 @@
         animateRK4();
 
         rk4P1.addEventListener('input', () => initNPendulum(parseInt(rk4P1.value, 10)));
-        rk4P2.addEventListener('input', () => {
-          bobMass = +rk4P2.value;
-          document.getElementById('rk4-val2').textContent = bobMass;
-        });
-        rk4P3.addEventListener('input', () => {
-          grav = +rk4P3.value;
-          document.getElementById('rk4-val3').textContent = grav.toFixed(1);
-        });
-        document.getElementById('btn-rk4-reset').addEventListener('click', () => {
-          if (simModeSelect.value === 'rk4-orbit') initOrbit();
-          else initNPendulum(N);
-        });
-        document.getElementById('btn-rk4-pause').addEventListener('click', () => {
-          rk4Paused = !rk4Paused;
-        });
+        rk4P2.addEventListener('input', () => { bobMass = +rk4P2.value; document.getElementById('rk4-val2').textContent = bobMass; });
+        rk4P3.addEventListener('input', () => { grav = +rk4P3.value; document.getElementById('rk4-val3').textContent = grav.toFixed(1); });
+        document.getElementById('btn-rk4-reset').addEventListener('click', () => { if (simModeSelect.value === 'rk4-orbit') initOrbit(); else initNPendulum(N); });
+        document.getElementById('btn-rk4-pause').addEventListener('click', () => { rk4Paused = !rk4Paused; });
 
         /* Desmos Helpers */
         let studioCalc = null;
@@ -2110,11 +1861,8 @@
           if (!studioCalc && window.Desmos && typeof Desmos.GraphingCalculator === 'function') {
             const el = document.getElementById('desmos-studio-calc');
             if (el) {
-              try {
-                studioCalc = Desmos.GraphingCalculator(el, { expressions: true, settingsMenu: true });
-              } catch (e) {
-                studioCalc = null;
-              }
+              try { studioCalc = Desmos.GraphingCalculator(el, { expressions: true, settingsMenu: true }); }
+              catch (e) { studioCalc = null; }
             }
           }
           return studioCalc;
@@ -2139,9 +1887,7 @@
         }
 
         simModeSelect.addEventListener('change', () => switchVisualEngine(simModeSelect.value));
-        document.getElementById('btn-close-sim').addEventListener('click', () => {
-          simCard.style.display = 'none';
-        });
+        document.getElementById('btn-close-sim').addEventListener('click', () => { simCard.style.display = 'none'; });
 
         document.getElementById('btn-toggle-sim').addEventListener('click', async () => {
           if (simCard.style.display === 'none') {
@@ -2187,38 +1933,18 @@
 
         function matchPresetSimulation(promptText) {
           const q = promptText.toLowerCase();
-
-          if (q.includes('quadruple pendulum') || q.includes('4-link pendulum')) {
-            switchVisualEngine('rk4-pendulum', 'Quadruple Pendulum (N = 4) Chaotic Simulation');
-            initNPendulum(4);
-            return true;
-          }
-          if (q.includes('triple pendulum') || q.includes('3-link pendulum')) {
-            switchVisualEngine('rk4-pendulum', 'Triple Pendulum (N = 3) Chaotic Simulation');
-            initNPendulum(3);
-            return true;
-          }
-          if (q.includes('double pendulum') || q.includes('2-link pendulum')) {
-            switchVisualEngine('rk4-pendulum', 'Double Pendulum (N = 2) Chaotic Simulation');
-            initNPendulum(2);
-            return true;
-          }
-          if (q.includes('pendulum')) {
-            switchVisualEngine('rk4-pendulum', 'Simple Pendulum (N = 1) Harmonic Simulation');
-            initNPendulum(1);
-            return true;
-          }
-          if (q.includes('three-body') || q.includes('3-body') || q.includes('orbit')) {
-            switchVisualEngine('rk4-orbit', 'Three-Body Gravitational Orbit Simulation');
-            return true;
-          }
+          if (q.includes('quadruple pendulum') || q.includes('4-link pendulum')) { switchVisualEngine('rk4-pendulum', 'Quadruple Pendulum (N = 4) Chaotic Simulation'); initNPendulum(4); return true; }
+          if (q.includes('triple pendulum') || q.includes('3-link pendulum')) { switchVisualEngine('rk4-pendulum', 'Triple Pendulum (N = 3) Chaotic Simulation'); initNPendulum(3); return true; }
+          if (q.includes('double pendulum') || q.includes('2-link pendulum')) { switchVisualEngine('rk4-pendulum', 'Double Pendulum (N = 2) Chaotic Simulation'); initNPendulum(2); return true; }
+          if (q.includes('pendulum')) { switchVisualEngine('rk4-pendulum', 'Simple Pendulum (N = 1) Harmonic Simulation'); initNPendulum(1); return true; }
+          if (q.includes('three-body') || q.includes('3-body') || q.includes('orbit')) { switchVisualEngine('rk4-orbit', 'Three-Body Gravitational Orbit Simulation'); return true; }
           if (q.includes('tangent') || q.includes('derivative')) {
             switchVisualEngine('desmos', 'Animated Derivative Tangent Line (Drag or Play t)');
             setDesmosExprs([
               { latex: 'f(x) = x^2' },
               { latex: 't = 1', sliderBounds: { min: -3, max: 3, step: 0.05 }, playing: true },
-              { latex: "y = f(t) + f'(t)(x - t)", color: '#dc2626' },
-              { latex: '(t, f(t))', color: '#0284c7' }
+              { latex: "y = f(t) + f'(t)(x - t)", color: '#ff3b30' },
+              { latex: '(t, f(t))', color: '#007aff' }
             ], { left: -4, right: 4, bottom: -3, top: 9 });
             return true;
           }
@@ -2228,8 +1954,8 @@
               { latex: 'v_0 = 32', sliderBounds: { min: 5, max: 60, step: 1 } },
               { latex: 'a = 45', sliderBounds: { min: 5, max: 85, step: 1 } },
               { latex: 't = 0', sliderBounds: { min: 0, max: 6, step: 0.05 }, playing: true },
-              { latex: 'y = x\\tan(a\\pi/180) - \\frac{9.8 x^2}{2(v_0\\cos(a\\pi/180))^2} \\{y \\ge 0\\}', color: '#0284c7' },
-              { latex: '(v_0\\cos(a\\pi/180)t, v_0\\sin(a\\pi/180)t - 4.9t^2)', color: '#dc2626' }
+              { latex: 'y = x\\tan(a\\pi/180) - \\frac{9.8 x^2}{2(v_0\\cos(a\\pi/180))^2} \\{y \\ge 0\\}', color: '#007aff' },
+              { latex: '(v_0\\cos(a\\pi/180)t, v_0\\sin(a\\pi/180)t - 4.9t^2)', color: '#ff3b30' }
             ], { left: -5, right: 115, bottom: -8, top: 65 });
             return true;
           }
@@ -2247,7 +1973,7 @@
             switchVisualEngine('desmos', 'Acid–Base Titration Curve');
             setDesmosExprs([
               { latex: 'V_e = 25', sliderBounds: { min: 10, max: 40, step: 1 } },
-              { latex: 'y = 7 + \\frac{14}{\\pi}\\arctan(0.6(x - V_e)) \\{0 \\le x \\le 50\\}', color: '#4338ca' },
+              { latex: 'y = 7 + \\frac{14}{\\pi}\\arctan(0.6(x - V_e)) \\{0 \\le x \\le 50\\}', color: '#5856d6' },
               { latex: '(V_e, 7)', color: '#16a34a' }
             ], { left: -2, right: 55, bottom: -1, top: 15 });
             return true;
@@ -2257,20 +1983,16 @@
             setDesmosExprs([
               { latex: 'k = 0.45', sliderBounds: { min: 0.1, max: 1.5, step: 0.05 } },
               { latex: 't = 0', sliderBounds: { min: 0, max: 10, step: 0.05 }, playing: true },
-              { latex: 'y = e^{-kx} \\{x \\ge 0\\}', color: '#4338ca' },
-              { latex: '(t, e^{-kt})', color: '#0284c7' }
+              { latex: 'y = e^{-kx} \\{x \\ge 0\\}', color: '#5856d6' },
+              { latex: '(t, e^{-kt})', color: '#007aff' }
             ], { left: -0.5, right: 10, bottom: -0.1, top: 1.2 });
             return true;
           }
-
           return false;
         }
 
         function maybeShowSimulation(promptText, rawAiReply) {
-          if (!animToggle || !animToggle.checked) {
-            simCard.style.display = 'none';
-            return false;
-          }
+          if (!animToggle || !animToggle.checked) { simCard.style.display = 'none'; return false; }
           if (matchPresetSimulation(promptText)) return true;
           if (rawAiReply) {
             const lines = cleanDesmosLines(rawAiReply);
@@ -2298,9 +2020,7 @@
                 fullCalc = Desmos.GraphingCalculator(document.getElementById('desmos-full-calc'), { expressions: true, settingsMenu: true });
                 fullCalc.setExpression({ id: 'g1', latex: 'y = x^2 - 4' });
                 fullCalc.setExpression({ id: 'g2', latex: 'y = 2x - 1' });
-              } catch (e) {
-                fullCalc = null;
-              }
+              } catch (e) { fullCalc = null; }
             }
             if (tabId === 'binder') renderBinder();
           });
@@ -2309,16 +2029,8 @@
         /* Homework Mode & Symbol Bar */
         const modeStepBtn = document.getElementById('mode-step');
         const modeSimpleBtn = document.getElementById('mode-simple');
-        modeStepBtn.addEventListener('click', () => {
-          hwMode = 'step';
-          modeStepBtn.classList.add('selected');
-          modeSimpleBtn.classList.remove('selected');
-        });
-        modeSimpleBtn.addEventListener('click', () => {
-          hwMode = 'simple';
-          modeSimpleBtn.classList.add('selected');
-          modeStepBtn.classList.remove('selected');
-        });
+        modeStepBtn.addEventListener('click', () => { hwMode = 'step'; modeStepBtn.classList.add('selected'); modeSimpleBtn.classList.remove('selected'); });
+        modeSimpleBtn.addEventListener('click', () => { hwMode = 'simple'; modeSimpleBtn.classList.add('selected'); modeStepBtn.classList.remove('selected'); });
 
         const hwInput = document.getElementById('hw-input');
         document.querySelectorAll('.sym-btn').forEach(btn => {
@@ -2346,58 +2058,35 @@
         document.getElementById('btn-clear-hw-image').addEventListener('click', clearHwImage);
 
         async function prepareImageForBackend(file, maxDimension = 1280, jpegQuality = 0.75) {
-          if (!file || !file.type || !file.type.startsWith("image/")) {
-            throw new Error("Please select a valid image file.");
-          }
-
+          if (!file || !file.type || !file.type.startsWith("image/")) throw new Error("Please select a valid image file.");
           const dataUrl = await new Promise((resolve, reject) => {
             const reader = new FileReader();
             reader.onload = () => resolve(String(reader.result || ""));
             reader.onerror = () => reject(new Error("Could not read image file."));
             reader.readAsDataURL(file);
           });
-
           const img = await new Promise((resolve, reject) => {
             const el = new Image();
             el.onload = () => resolve(el);
             el.onerror = () => reject(new Error("Could not decode image."));
             el.src = dataUrl;
           });
-
           let width = img.naturalWidth || img.width || 1;
           let height = img.naturalHeight || img.height || 1;
-
           if (width > maxDimension || height > maxDimension) {
-            if (width >= height) {
-              height = Math.max(1, Math.round((height * maxDimension) / width));
-              width = maxDimension;
-            } else {
-              width = Math.max(1, Math.round((width * maxDimension) / height));
-              height = maxDimension;
-            }
+            if (width >= height) { height = Math.max(1, Math.round((height * maxDimension) / width)); width = maxDimension; }
+            else { width = Math.max(1, Math.round((width * maxDimension) / height)); height = maxDimension; }
           }
-
           const canvas = document.createElement("canvas");
           canvas.width = width;
           canvas.height = height;
-
           const ctx = canvas.getContext("2d");
           ctx.fillStyle = "#ffffff";
           ctx.fillRect(0, 0, width, height);
           ctx.drawImage(img, 0, 0, width, height);
-
           const compressedDataUrl = canvas.toDataURL("image/jpeg", jpegQuality);
           const commaIndex = compressedDataUrl.indexOf(",");
-          const base64 = commaIndex >= 0 ? compressedDataUrl.slice(commaIndex + 1) : "";
-
-          return {
-            dataUrl: compressedDataUrl,
-            base64,
-            mimeType: "image/jpeg",
-            fileName: file.name,
-            width,
-            height
-          };
+          return { dataUrl: compressedDataUrl, base64: commaIndex >= 0 ? compressedDataUrl.slice(commaIndex + 1) : "", mimeType: "image/jpeg", fileName: file.name, width, height };
         }
 
         function bindUniversalUpload(dropId, inputId, textareaId, labelId, isHomework) {
@@ -2416,13 +2105,7 @@
                 if (isHomework) {
                   label.innerHTML = ' <strong style="color:#d97706;">Resizing &amp; compressing photo (' + escapeHtml(file.name) + ')...</strong>';
                   const prepared = await prepareImageForBackend(file, 1280, 0.75);
-                  hwImagePayload = {
-                    base64: prepared.base64,
-                    mimeType: prepared.mimeType,
-                    fileName: prepared.fileName,
-                    width: prepared.width,
-                    height: prepared.height
-                  };
+                  hwImagePayload = { base64: prepared.base64, mimeType: prepared.mimeType, fileName: prepared.fileName, width: prepared.width, height: prepared.height };
                   document.getElementById('hw-preview-img').src = prepared.dataUrl;
                   document.getElementById('hw-preview-name').textContent = prepared.fileName + ' (' + prepared.width + 'x' + prepared.height + ' JPEG) ready for Vision';
                   document.getElementById('hw-image-preview').style.display = 'flex';
@@ -2452,14 +2135,11 @@
                 label.innerHTML = ' <strong style="color:#15803d;">Word Doc Loaded: ' + escapeHtml(file.name) + '</strong>';
               } else {
                 const reader = new FileReader();
-                reader.onload = e => {
-                  textarea.value = e.target.result;
-                  label.innerHTML = ' <strong style="color:#15803d;">File Loaded: ' + escapeHtml(file.name) + '</strong>';
-                };
+                reader.onload = e => { textarea.value = e.target.result; label.innerHTML = ' <strong style="color:#15803d;">File Loaded: ' + escapeHtml(file.name) + '</strong>'; };
                 reader.readAsText(file);
               }
             } catch (err) {
-              label.innerHTML = ' <strong style="color:#dc2626;">Error: ' + escapeHtml(err.message) + '</strong>';
+              label.innerHTML = ' <strong style="color:#ff3b30;">Error: ' + escapeHtml(err.message) + '</strong>';
             }
           });
         }
@@ -2473,38 +2153,20 @@
             .replace(/\\\\(?=[a-zA-Z0-9{}\[\]()^_])/g, '\\')
             .replace(/\\ce\{([^{}]+)\}/g, (match, inner) => {
               if (window.katex && window.katex.__mhchemLoaded) return match;
-              return inner
-                .replace(/->/g, ' \\rightarrow ')
-                .replace(/<=>|<->/g, ' \\rightleftharpoons ')
-                .replace(/([A-Za-z)\]])(\d+)/g, '$1_{$2}');
+              return inner.replace(/->/g, ' \\rightarrow ').replace(/<=>|<->/g, ' \\rightleftharpoons ').replace(/([A-Za-z)\]])(\d+)/g, '$1_{$2}');
             });
         }
 
         function safeRenderKatex(tex, displayMode) {
           const cleanTex = String(tex || '').trim();
           if (!cleanTex) return '';
-          if (!window.katex) {
-            return displayMode
-              ? '<div class="katex-display">' + escapeHtml(cleanTex) + '</div>'
-              : escapeHtml(cleanTex);
-          }
+          if (!window.katex) return displayMode ? '<div class="katex-display">' + escapeHtml(cleanTex) + '</div>' : escapeHtml(cleanTex);
           try {
-            const out = katex.renderToString(cleanTex, {
-              displayMode: Boolean(displayMode),
-              throwOnError: true,
-              strict: false
-            });
+            const out = katex.renderToString(cleanTex, { displayMode: Boolean(displayMode), throwOnError: true, strict: false });
             return displayMode ? '<div class="katex-display">' + out + '</div>' : out;
           } catch (err) {
-            const fallbackTex = cleanTex
-              .replace(/\\ce\{([^{}]+)\}/g, '$1')
-              .replace(/\\text\{([^{}]+)\}/g, '$1')
-              .replace(/\\mathrm\{([^{}]+)\}/g, '$1')
-              .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1)/($2)')
-              .replace(/\\/g, '');
-            return displayMode
-              ? '<div class="katex-display"><span>' + escapeHtml(fallbackTex) + '</span></div>'
-              : '<span>' + escapeHtml(fallbackTex) + '</span>';
+            const fallbackTex = cleanTex.replace(/\\ce\{([^{}]+)\}/g, '$1').replace(/\\text\{([^{}]+)\}/g, '$1').replace(/\\mathrm\{([^{}]+)\}/g, '$1').replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1)/($2)').replace(/\\/g, '');
+            return displayMode ? '<div class="katex-display"><span>' + escapeHtml(fallbackTex) + '</span></div>' : '<span>' + escapeHtml(fallbackTex) + '</span>';
           }
         }
 
@@ -2519,55 +2181,30 @@
             return tok;
           });
           let html = escapeHtml(protectedStr);
-          tokens.forEach(item => {
-            html = html.split(item.tok).join(safeRenderKatex(item.tex, item.isDisplay));
-          });
+          tokens.forEach(item => { html = html.split(item.tok).join(safeRenderKatex(item.tex, item.isDisplay)); });
           return html;
         }
 
         function buildGeneratedImageHtml(imageObj, imageSearched, imageError) {
           if (!imageObj || !imageObj.url) {
             if (!imageSearched) return '';
-            const msg = imageError
-              ? ('Diagram note: ' + escapeHtml(imageError))
-              : 'Diagram generation did not return an image for this run—try Recreate.';
+            const msg = imageError ? ('Diagram note: ' + escapeHtml(imageError)) : 'Diagram generation did not return an image for this run—try Recreate.';
             return '<div class="commons-media-box"><div class="commons-note-text">' + msg + '</div></div>';
           }
           const safeUrl = String(imageObj.url).replace(/"/g, '&quot;');
           const safeTitle = escapeHtml(imageObj.title || 'Generated STEM diagram');
           const safeArtist = escapeHtml(imageObj.artist || 'Generated Diagram');
-          const safeSource = imageObj.sourceUrl
-            ? ' • <a href="' + String(imageObj.sourceUrl).replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer">Source</a>'
-            : '';
-
-          return (
-            '<div class="commons-media-box">' +
-            '<img src="' + safeUrl + '" alt="' + safeTitle + '">' +
-            '<div class="commons-credit-text">' +
-            '<strong>Diagram:</strong> ' + safeTitle + ' • ' +
-            '<strong>By:</strong> ' + safeArtist +
-            safeSource +
-            '</div>' +
-            '</div>'
-          );
+          const safeSource = imageObj.sourceUrl ? ' • <a href="' + String(imageObj.sourceUrl).replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer">Source</a>' : '';
+          return '<div class="commons-media-box"><img src="' + safeUrl + '" alt="' + safeTitle + '"><div class="commons-credit-text"><strong>Diagram:</strong> ' + safeTitle + ' • <strong>By:</strong> ' + safeArtist + safeSource + '</div></div>';
         }
 
         function renderDocument(key, docTitle, subtitleText, subjectTag, rawText, originalQuery, allowSim, imageObj, imageSearched, imageError) {
           if (allowSim && originalQuery) maybeShowSimulation(originalQuery, rawText);
-
           rawText = normalizeLatexString(rawText).replace(/\[DESMOS\][\s\S]*?\[\/DESMOS\]/gi, '').trim();
           const displayMatches = rawText.match(/\$\$/g);
           if (displayMatches && displayMatches.length % 2 !== 0) rawText += "\n$$";
 
-          rawStore[key] = {
-            title: docTitle,
-            subtitle: subtitleText,
-            subject: subjectTag || currentSubject,
-            content: rawText,
-            image: imageObj || null,
-            imageSearched: Boolean(imageSearched)
-          };
-
+          rawStore[key] = { title: docTitle, subtitle: subtitleText, subject: subjectTag || currentSubject, content: rawText, image: imageObj || null, imageSearched: Boolean(imageSearched) };
           const outputEl = document.getElementById('output-' + key);
           const toolbarEl = document.getElementById('toolbar-' + key);
 
@@ -2579,7 +2216,6 @@
             mathTokens.push({ token, tex, isDisplay });
             return token;
           });
-
           protectedText = protectedText.replace(/\$/g, '');
 
           const safeText = escapeHtml(protectedText);
@@ -2597,16 +2233,9 @@
             return '<p>' + b.replace(/\n/g, '<br>') + '</p>';
           }).join('');
 
-          mathTokens.forEach(item => {
-            formattedBlocks = formattedBlocks.split(item.token).join(safeRenderKatex(item.tex, item.isDisplay));
-          });
+          mathTokens.forEach(item => { formattedBlocks = formattedBlocks.split(item.token).join(safeRenderKatex(item.tex, item.isDisplay)); });
 
-          outputEl.innerHTML =
-            '<h1 class="doc-title">' + escapeHtml(docTitle) + '</h1>' +
-            '<div class="doc-meta">' + escapeHtml(subtitleText) + '</div>' +
-            buildGeneratedImageHtml(imageObj, imageSearched, imageError) +
-            formattedBlocks;
-
+          outputEl.innerHTML = '<h1 class="doc-title">' + escapeHtml(docTitle) + '</h1><div class="doc-meta">' + escapeHtml(subtitleText) + '</div>' + buildGeneratedImageHtml(imageObj, imageSearched, imageError) + formattedBlocks;
           toolbarEl.style.display = 'flex';
           outputEl.style.display = 'block';
         }
@@ -2620,16 +2249,10 @@
           const diagramPrompt = opts.diagramPrompt || "";
           const mode = opts.mode || "";
 
-          if (!forceRecreate && preloadedEntry && preloadedEntry.data) {
-            onSuccess(preloadedEntry.data, preloadedEntry.image || null, Boolean(preloadedEntry.imageSearched), true, null);
-            return;
-          }
+          if (!forceRecreate && preloadedEntry && preloadedEntry.data) { onSuccess(preloadedEntry.data, preloadedEntry.image || null, Boolean(preloadedEntry.imageSearched), true, null); return; }
           if (!forceRecreate && cacheKey) {
             const hit = readPromptCache(cacheKey);
-            if (hit && hit.data) {
-              onSuccess(hit.data, hit.image || null, Boolean(hit.imageSearched), true, null);
-              return;
-            }
+            if (hit && hit.data) { onSuccess(hit.data, hit.image || null, Boolean(hit.imageSearched), true, null); return; }
           }
 
           const loader = document.getElementById(loaderId);
@@ -2639,59 +2262,28 @@
           function finishWithResult(text, imageObj, imageError) {
             loader.style.display = 'none';
             setRequestBusy(false);
-            if (cacheKey) {
-              writePromptCache(cacheKey, {
-                data: text,
-                image: null,
-                imageSearched: wantsImg
-              });
-            }
+            if (cacheKey) writePromptCache(cacheKey, { data: text, image: null, imageSearched: wantsImg });
             onSuccess(text, imageObj || null, wantsImg, false, imageError || null);
           }
 
           if (SIGMA_ATOM_API_URL && SIGMA_ATOM_API_URL.startsWith("https://script.google.com/")) {
             try {
-              const payload = {
-                mode,
-                systemPrompt,
-                userPrompt,
-                includeImage: wantsImg,
-                generateImage: wantsImg,
-                diagramPrompt
-              };
-              if (imageData && imageData.base64) {
-                payload.imageBase64 = imageData.base64;
-                payload.imageMimeType = imageData.mimeType || 'image/jpeg';
-              }
-              const res = await fetch(SIGMA_ATOM_API_URL, {
-                method: "POST",
-                redirect: "follow",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify(payload)
-              });
+              const payload = { mode, systemPrompt, userPrompt, includeImage: wantsImg, generateImage: wantsImg, diagramPrompt };
+              if (imageData && imageData.base64) { payload.imageBase64 = imageData.base64; payload.imageMimeType = imageData.mimeType || 'image/jpeg'; }
+              const res = await fetch(SIGMA_ATOM_API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
               const data = await res.json();
-              if (data && data.success && data.data) {
-                finishWithResult(data.data, data.image || null, data.imageError || null);
-                return;
-              }
+              if (data && data.success && data.data) { finishWithResult(data.data, data.image || null, data.imageError || null); return; }
               loader.style.display = 'none';
               setRequestBusy(false);
               showToast(data && data.error ? data.error : "AI tutor is temporarily busy—please try again in a few seconds.");
               return;
-            } catch (err) {
-              // Fall through to Apps Script iframe or browser fallback
-            }
+            } catch (err) {}
           }
 
           if (window.google && google.script && google.script.run) {
             google.script.run
-              .withSuccessHandler(async res => {
-                if (res && res.success) finishWithResult(res.data, res.image || null, null);
-                else await fallbackBrowserAI(systemPrompt, userPrompt, loader, finishWithResult);
-              })
-              .withFailureHandler(async () => {
-                await fallbackBrowserAI(systemPrompt, userPrompt, loader, finishWithResult);
-              })
+              .withSuccessHandler(async res => { if (res && res.success) finishWithResult(res.data, res.image || null, null); else await fallbackBrowserAI(systemPrompt, userPrompt, loader, finishWithResult); })
+              .withFailureHandler(async () => { await fallbackBrowserAI(systemPrompt, userPrompt, loader, finishWithResult); })
               .askAI(systemPrompt, userPrompt);
           } else {
             await fallbackBrowserAI(systemPrompt, userPrompt, loader, finishWithResult);
@@ -2703,19 +2295,9 @@
             const res = await fetch("https://text.pollinations.ai/", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                messages: [
-                  { role: "system", content: systemPrompt },
-                  { role: "user", content: userPrompt }
-                ],
-                model: "openai",
-                seed: Math.floor(Math.random() * 100000)
-              })
+              body: JSON.stringify({ messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userPrompt }], model: "openai", seed: Math.floor(Math.random() * 100000) })
             });
-            if (res.ok) {
-              finishWithResult(await res.text(), null, null);
-              return;
-            }
+            if (res.ok) { finishWithResult(await res.text(), null, null); return; }
           } catch (e) {}
           loader.style.display = 'none';
           setRequestBusy(false);
@@ -2732,10 +2314,7 @@
           let wantsAnimation = !!(animToggle && animToggle.checked);
           if (wantsAnimation && looksNonGraphingOrChemistry(currentSubject, topic)) {
             const ok = await showConfirmModal(ANIMATION_WARNING_TEXT);
-            if (!ok) {
-              wantsAnimation = false;
-              if (animToggle) animToggle.checked = false;
-            }
+            if (!ok) { wantsAnimation = false; if (animToggle) animToggle.checked = false; }
           }
 
           const cacheKey = normalizePromptKey(["academy", currentSubject, type, topic, wantsAnimation ? "anim1" : "anim0"]);
@@ -2752,35 +2331,19 @@
           document.getElementById('output-studio').style.display = 'none';
           document.getElementById('toolbar-studio').style.display = 'none';
 
-          const animInstruction = wantsAnimation
-            ? " Include a brief ## Visual Animation Guide." + desmosPromptAddon
-            : " Omit [DESMOS].";
+          const animInstruction = wantsAnimation ? " Include a brief ## Visual Animation Guide." + desmosPromptAddon : " Omit [DESMOS].";
           const sysPrompt = "Expert " + currentSubject + " educator. Write a clear, concise textbook handout using ASCII LaTeX ($...$, $$...$$; no Unicode subscripts). Use ## headings." + animInstruction;
           const userPrompt = type === 'lesson'
             ? 'Lesson on "' + topic + '" in ' + currentSubject + ': ## Concept & Intuition, ## Governing Equations, ## Worked Examples, ## Key Takeaways.'
             : '5 practice problems on "' + topic + '" in ' + currentSubject + ' with ## Complete Step-by-Step Answer Key.';
 
-          runAI(
-            sysPrompt,
-            userPrompt,
-            'loader-studio',
-            (reply, imageObj, imageSearched, fromCache, imageError) => {
-              const title = (type === 'lesson' ? currentSubject + ' Lesson: ' : currentSubject + ' Practice: ') + topic.slice(0, 48);
-              renderDocument('studio', title, currentSubject + ' Studio', currentSubject, reply, topic, wantsAnimation, imageObj, imageSearched, imageError);
-              showToast(fromCache ? "Loaded saved handout (0 new tokens used)." : (type === 'lesson' ? "Fresh lesson ready!" : "Fresh practice problems ready!"));
-              const toolbarEl = document.getElementById('toolbar-studio');
-              if (window.innerWidth <= 850 && toolbarEl) toolbarEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            },
-            true,
-            cacheKey,
-            null,
-            {
-              mode: type === 'lesson' ? 'lesson' : 'practice',
-              forceRecreate: decision.action === "recreate",
-              preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null,
-              diagramPrompt: buildDiagramGenerationPrompt(topic, currentSubject)
-            }
-          );
+          runAI(sysPrompt, userPrompt, 'loader-studio', (reply, imageObj, imageSearched, fromCache, imageError) => {
+            const title = (type === 'lesson' ? currentSubject + ' Lesson: ' : currentSubject + ' Practice: ') + topic.slice(0, 48);
+            renderDocument('studio', title, currentSubject + ' Studio', currentSubject, reply, topic, wantsAnimation, imageObj, imageSearched, imageError);
+            showToast(fromCache ? "Loaded saved handout (0 new tokens used)." : (type === 'lesson' ? "Fresh lesson ready!" : "Fresh practice problems ready!"));
+            const toolbarEl = document.getElementById('toolbar-studio');
+            if (window.innerWidth <= 850 && toolbarEl) toolbarEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, true, cacheKey, null, { mode: type === 'lesson' ? 'lesson' : 'practice', forceRecreate: decision.action === "recreate", preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null, diagramPrompt: buildDiagramGenerationPrompt(topic, currentSubject) });
         }
 
         document.getElementById('btn-lesson').addEventListener('click', () => handleAcademy('lesson'));
@@ -2789,9 +2352,7 @@
         /* Homework Action */
         document.getElementById('btn-solve-hw').addEventListener('click', async () => {
           const problem = hwInput.value.trim();
-          if (!problem && !hwImagePayload) {
-            return showToast("Please upload a photo or type a Math, Physics, or Chemistry problem.");
-          }
+          if (!problem && !hwImagePayload) return showToast("Please upload a photo or type a Math, Physics, or Chemistry problem.");
           const cacheSeed = problem + (hwImagePayload ? "::img::" + hwImagePayload.fileName + "::" + hwImagePayload.base64.slice(0, 64) : "");
           const cacheKey = normalizePromptKey(["hw", hwMode, cacheSeed]);
           const decision = await resolveCachedOrFresh(cacheKey, "homework solution");
@@ -2804,45 +2365,24 @@
             ? "STEM tutor. Use ## Problem Transcription (transcribe attached image accurately; note unclear parts), ## Given & Unknowns, ## Step-by-Step Solution, and ## Final Answer with \\boxed{...}. Use ASCII LaTeX ($...$, $$...$$)."
             : "Concise STEM solver. If image attached, transcribe briefly, then give final result in LaTeX with \\boxed{...}.";
 
-          runAI(
-            sysPrompt,
-            problem ? "Solve clearly:\n\n" + problem : "Transcribe and solve the STEM problem in the attached image.",
-            'loader-hw',
-            (reply, imageObj, imageSearched, fromCache, imageError) => {
-              const label = hwMode === 'step' ? 'Step-by-Step Derivation & Solution' : 'Quick Answer Check';
-              renderDocument('hw', 'Sigma Atom Homework Solution Sheet', label, currentSubject, reply, problem || null, false, imageObj, imageSearched, imageError);
-              showToast(fromCache ? "Loaded saved solution (0 new tokens used)." : "Fresh homework solution ready!");
-            },
-            false,
-            cacheKey,
-            hwImagePayload,
-            {
-              mode: hwMode === 'step' ? 'homework_step' : 'homework_simple',
-              forceRecreate: decision.action === "recreate",
-              preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null
-            }
-          );
+          runAI(sysPrompt, problem ? "Solve clearly:\n\n" + problem : "Transcribe and solve the STEM problem in the attached image.", 'loader-hw', (reply, imageObj, imageSearched, fromCache, imageError) => {
+            const label = hwMode === 'step' ? 'Step-by-Step Derivation & Solution' : 'Quick Answer Check';
+            renderDocument('hw', 'Sigma Atom Homework Solution Sheet', label, currentSubject, reply, problem || null, false, imageObj, imageSearched, imageError);
+            showToast(fromCache ? "Loaded saved solution (0 new tokens used)." : "Fresh homework solution ready!");
+          }, false, cacheKey, hwImagePayload, { mode: hwMode === 'step' ? 'homework_step' : 'homework_simple', forceRecreate: decision.action === "recreate", preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null });
         });
 
         /* Export & Binder */
         function copyLatex(key) {
           const item = rawStore[key];
           if (!item || !item.content) return showToast("Generate a document first.");
-          navigator.clipboard?.writeText(item.content)
-            .then(() => showToast("Copied LaTeX/Markdown to clipboard."))
-            .catch(() => showToast("Clipboard blocked by browser."));
+          navigator.clipboard?.writeText(item.content).then(() => showToast("Copied LaTeX/Markdown to clipboard.")).catch(() => showToast("Clipboard blocked by browser."));
         }
 
         function exportCleanPDF(elementId, filename) {
           const el = document.getElementById(elementId);
           if (!el || el.style.display === 'none') return showToast("Generate a document first.");
-          html2pdf().set({
-            margin: [0.65, 0.65, 0.65, 0.65],
-            filename: filename.replace(/[^a-z0-9]/gi, '_').toLowerCase() + '.pdf',
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2, backgroundColor: '#ffffff', useCORS: true },
-            jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
-          }).from(el).save();
+          html2pdf().set({ margin: [0.65, 0.65, 0.65, 0.65], filename: filename.replace(/[^a-z0-9]/gi, '_').toLowerCase() + '.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, backgroundColor: '#ffffff', useCORS: true }, jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' } }).from(el).save();
         }
 
         function downloadTex(key, filename) {
@@ -2859,16 +2399,7 @@
           const item = rawStore[key];
           if (!item || !item.content) return;
           const binder = JSON.parse(localStorage.getItem('sigmaatom_binder') || '[]');
-          binder.unshift({
-            id: Date.now(),
-            date: new Date().toLocaleDateString(),
-            title: item.title,
-            subtitle: item.subtitle,
-            subject: item.subject || currentSubject,
-            content: item.content,
-            image: null,
-            imageSearched: false
-          });
+          binder.unshift({ id: Date.now(), date: new Date().toLocaleDateString(), title: item.title, subtitle: item.subtitle, subject: item.subject || currentSubject, content: item.content, image: null, imageSearched: false });
           localStorage.setItem('sigmaatom_binder', JSON.stringify(binder.slice(0, 30)));
           updateBinderCount();
           showToast("Saved to My Saved Binder.");
@@ -2879,50 +2410,31 @@
           updateBinderCount();
           const container = document.getElementById('binder-list');
           const searchVal = (document.getElementById('binder-search')?.value || '').trim().toLowerCase();
-
           const filtered = binder.filter(entry => {
             const subOk = binderFilter === 'all' || (entry.subject || '').toLowerCase() === binderFilter.toLowerCase();
-            const textOk = !searchVal
-              || String(entry.title || '').toLowerCase().includes(searchVal)
-              || String(entry.subtitle || '').toLowerCase().includes(searchVal);
+            const textOk = !searchVal || String(entry.title || '').toLowerCase().includes(searchVal) || String(entry.subtitle || '').toLowerCase().includes(searchVal);
             return subOk && textOk;
           });
-
           if (filtered.length === 0) {
             container.innerHTML = '<p style="color:var(--text-muted);">No matching saved items. Click "Save to Binder" on any generated lesson or homework solution.</p>';
             return;
           }
-
           container.innerHTML = '';
           filtered.forEach(entry => {
             const row = document.createElement('div');
             row.className = 'binder-item';
-            row.innerHTML =
-              '<div><strong>' + escapeHtml(entry.title) + '</strong>' +
-              '<div style="font-size:0.82rem; color:var(--text-muted);">' +
-              escapeHtml(entry.subject || 'STEM') + ' • ' + escapeHtml(entry.subtitle) + ' • Saved ' + escapeHtml(entry.date) +
-              '</div></div>';
-
+            row.innerHTML = '<div><strong>' + escapeHtml(entry.title) + '</strong><div style="font-size:0.82rem; color:var(--text-muted);">' + escapeHtml(entry.subject || 'STEM') + ' • ' + escapeHtml(entry.subtitle) + ' • Saved ' + escapeHtml(entry.date) + '</div></div>';
             const btns = document.createElement('div');
             btns.style.display = 'flex';
             btns.style.gap = '8px';
-
             const openBtn = document.createElement('button');
             openBtn.className = 'btn';
             openBtn.textContent = 'Open';
-            openBtn.onclick = () => {
-              document.querySelector('[data-tab="studio"]').click();
-              renderDocument('studio', entry.title, entry.subtitle, entry.subject || 'Math', entry.content, entry.title, false, null, false, null);
-            };
-
+            openBtn.onclick = () => { document.querySelector('[data-tab="studio"]').click(); renderDocument('studio', entry.title, entry.subtitle, entry.subject || 'Math', entry.content, entry.title, false, null, false, null); };
             const delBtn = document.createElement('button');
             delBtn.className = 'btn btn-outline';
             delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
-            delBtn.onclick = () => {
-              localStorage.setItem('sigmaatom_binder', JSON.stringify(binder.filter(b => b.id !== entry.id)));
-              renderBinder();
-            };
-
+            delBtn.onclick = () => { localStorage.setItem('sigmaatom_binder', JSON.stringify(binder.filter(b => b.id !== entry.id))); renderBinder(); };
             btns.appendChild(openBtn);
             btns.appendChild(delBtn);
             row.appendChild(btns);
@@ -2932,19 +2444,9 @@
 
         document.getElementById('binder-search').addEventListener('input', renderBinder);
         document.querySelectorAll('.binder-filter-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            document.querySelectorAll('.binder-filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            binderFilter = btn.getAttribute('data-filter');
-            renderBinder();
-          });
+          btn.addEventListener('click', () => { document.querySelectorAll('.binder-filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); binderFilter = btn.getAttribute('data-filter'); renderBinder(); });
         });
-
-        document.getElementById('btn-clear-binder').addEventListener('click', () => {
-          localStorage.removeItem('sigmaatom_binder');
-          renderBinder();
-          showToast("Cleared all saved items from this browser.");
-        });
+        document.getElementById('btn-clear-binder').addEventListener('click', () => { localStorage.removeItem('sigmaatom_binder'); renderBinder(); showToast("Cleared all saved items from this browser."); });
 
         document.getElementById('btn-copy-studio').addEventListener('click', () => copyLatex('studio'));
         document.getElementById('btn-fs-studio').addEventListener('click', () => openFullscreenDoc('output-studio', rawStore.studio.title, rawStore.studio.title));
@@ -2971,23 +2473,10 @@
           const decision = await resolveCachedOrFresh(cacheKey, "study path");
           if (decision.action === "cancel" || decision.action === "busy") return;
 
-          runAI(
-            "Concise STEM Study Path with ## headings and ASCII LaTeX ($...$).",
-            "Study path from:\n\n" + notes,
-            'loader-study',
-            (reply, imageObj, imageSearched, fromCache, imageError) => {
-              renderDocument('path', 'Personalized STEM Study Roadmap', 'Generated from Course Notes', currentSubject, reply, null, false, imageObj, imageSearched, imageError);
-              showToast(fromCache ? "Loaded saved study path (0 new tokens used)." : "Fresh study path ready!");
-            },
-            false,
-            cacheKey,
-            null,
-            {
-              mode: 'study_path',
-              forceRecreate: decision.action === "recreate",
-              preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null
-            }
-          );
+          runAI("Concise STEM Study Path with ## headings and ASCII LaTeX ($...$).", "Study path from:\n\n" + notes, 'loader-study', (reply, imageObj, imageSearched, fromCache, imageError) => {
+            renderDocument('path', 'Personalized STEM Study Roadmap', 'Generated from Course Notes', currentSubject, reply, null, false, imageObj, imageSearched, imageError);
+            showToast(fromCache ? "Loaded saved study path (0 new tokens used)." : "Fresh study path ready!");
+          }, false, cacheKey, null, { mode: 'study_path', forceRecreate: decision.action === "recreate", preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null });
         });
 
         document.getElementById('btn-gen-quiz').addEventListener('click', async () => {
@@ -3000,52 +2489,37 @@
           const box = document.getElementById('interactive-quiz-container');
           box.innerHTML = '';
 
-          runAI(
-            'Return ONLY a raw JSON array of 4 STEM multiple-choice questions: [{"question":"...","options":["A","B","C","D"],"answerIndex":0,"explanation":"..."}]',
-            notes,
-            'loader-study',
-            (raw, _img, _searched, fromCache) => {
-              try {
-                const qs = JSON.parse(raw.replace(/```json|```/g, '').trim());
-                box.innerHTML = '<h3>Interactive Practice Quiz</h3><br>';
-                qs.forEach((q, idx) => {
-                  const qDiv = document.createElement('div');
-                  qDiv.className = 'quiz-question';
-                  qDiv.innerHTML = '<strong>Q' + (idx + 1) + ': ' + renderInlineMathText(q.question) + '</strong>';
-                  const exp = document.createElement('div');
-                  exp.style.cssText = 'display:none; margin-top:10px; font-size:0.9rem; color:var(--primary);';
-                  exp.innerHTML = '<strong>Explanation:</strong> ' + renderInlineMathText(q.explanation);
-                  const opts = [];
-                  (q.options || []).forEach((opt, oIdx) => {
-                    const oDiv = document.createElement('div');
-                    oDiv.className = 'quiz-option';
-                    oDiv.innerHTML = renderInlineMathText(opt);
-                    oDiv.onclick = () => {
-                      opts.forEach(el => { el.style.pointerEvents = 'none'; });
-                      oDiv.classList.add(oIdx === q.answerIndex ? 'correct' : 'wrong');
-                      if (oIdx !== q.answerIndex && opts[q.answerIndex]) opts[q.answerIndex].classList.add('correct');
-                      exp.style.display = 'block';
-                    };
-                    opts.push(oDiv);
-                    qDiv.appendChild(oDiv);
-                  });
-                  qDiv.appendChild(exp);
-                  box.appendChild(qDiv);
+          runAI('Return ONLY a raw JSON array of 4 STEM multiple-choice questions: [{"question":"...","options":["A","B","C","D"],"answerIndex":0,"explanation":"..."}]', notes, 'loader-study', (raw, _img, _searched, fromCache) => {
+            try {
+              const qs = JSON.parse(raw.replace(/```json|```/g, '').trim());
+              box.innerHTML = '<h3>Interactive Practice Quiz</h3><br>';
+              qs.forEach((q, idx) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'quiz-question';
+                qDiv.innerHTML = '<strong>Q' + (idx + 1) + ': ' + renderInlineMathText(q.question) + '</strong>';
+                const exp = document.createElement('div');
+                exp.style.cssText = 'display:none; margin-top:10px; font-size:0.9rem; color:var(--primary);';
+                exp.innerHTML = '<strong>Explanation:</strong> ' + renderInlineMathText(q.explanation);
+                const opts = [];
+                (q.options || []).forEach((opt, oIdx) => {
+                  const oDiv = document.createElement('div');
+                  oDiv.className = 'quiz-option';
+                  oDiv.innerHTML = renderInlineMathText(opt);
+                  oDiv.onclick = () => {
+                    opts.forEach(el => { el.style.pointerEvents = 'none'; });
+                    oDiv.classList.add(oIdx === q.answerIndex ? 'correct' : 'wrong');
+                    if (oIdx !== q.answerIndex && opts[q.answerIndex]) opts[q.answerIndex].classList.add('correct');
+                    exp.style.display = 'block';
+                  };
+                  opts.push(oDiv);
+                  qDiv.appendChild(oDiv);
                 });
-                if (fromCache) showToast("Loaded saved quiz (0 new tokens used).");
-              } catch (e) {
-                box.innerHTML = '<p style="color:#dc2626;">Click Generate Interactive Quiz once more.</p>';
-              }
-            },
-            false,
-            cacheKey,
-            null,
-            {
-              mode: 'quiz',
-              forceRecreate: decision.action === "recreate",
-              preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null
-            }
-          );
+                qDiv.appendChild(exp);
+                box.appendChild(qDiv);
+              });
+              if (fromCache) showToast("Loaded saved quiz (0 new tokens used).");
+            } catch (e) { box.innerHTML = '<p style="color:#ff3b30;">Click Generate Interactive Quiz once more.</p>'; }
+          }, false, cacheKey, null, { mode: 'quiz', forceRecreate: decision.action === "recreate", preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null });
         });
 
         document.getElementById('btn-gen-cards').addEventListener('click', async () => {
@@ -3058,43 +2532,28 @@
           const box = document.getElementById('flashcards-container');
           box.innerHTML = '';
 
-          runAI(
-            'Return ONLY a raw JSON array of 6 study flashcards: [{"front":"Term or Formula","back":"Definition or Rule"}]',
-            notes,
-            'loader-study',
-            (raw, _img, _searched, fromCache) => {
-              try {
-                const cards = JSON.parse(raw.replace(/```json|```/g, '').trim());
-                box.innerHTML = '<h3>Flashcards (Click to Flip)</h3><div class="flashcard-grid" id="fc-grid"></div>';
-                const grid = document.getElementById('fc-grid');
-                cards.forEach(c => {
-                  const el = document.createElement('div');
-                  el.className = 'flashcard';
-                  let front = true;
-                  el.innerHTML = '<div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px;">FRONT</div><strong>' + renderInlineMathText(c.front) + '</strong>';
-                  el.onclick = () => {
-                    front = !front;
-                    el.classList.toggle('flipped', !front);
-                    el.innerHTML = front
-                      ? '<div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px;">FRONT</div><strong>' + renderInlineMathText(c.front) + '</strong>'
-                      : '<div style="font-size:0.75rem; color:var(--primary); margin-bottom:6px;">ANSWER</div><div>' + renderInlineMathText(c.back) + '</div>';
-                  };
-                  grid.appendChild(el);
-                });
-                if (fromCache) showToast("Loaded saved flashcards (0 new tokens used).");
-              } catch (e) {
-                box.innerHTML = '<p style="color:#dc2626;">Click Generate Flip Flashcards once more.</p>';
-              }
-            },
-            false,
-            cacheKey,
-            null,
-            {
-              mode: 'flashcards',
-              forceRecreate: decision.action === "recreate",
-              preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null
-            }
-          );
+          runAI('Return ONLY a raw JSON array of 6 study flashcards: [{"front":"Term or Formula","back":"Definition or Rule"}]', notes, 'loader-study', (raw, _img, _searched, fromCache) => {
+            try {
+              const cards = JSON.parse(raw.replace(/```json|```/g, '').trim());
+              box.innerHTML = '<h3>Flashcards (Click to Flip)</h3><div class="flashcard-grid" id="fc-grid"></div>';
+              const grid = document.getElementById('fc-grid');
+              cards.forEach(c => {
+                const el = document.createElement('div');
+                el.className = 'flashcard';
+                let front = true;
+                el.innerHTML = '<div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px;">FRONT</div><strong>' + renderInlineMathText(c.front) + '</strong>';
+                el.onclick = () => {
+                  front = !front;
+                  el.classList.toggle('flipped', !front);
+                  el.innerHTML = front
+                    ? '<div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px;">FRONT</div><strong>' + renderInlineMathText(c.front) + '</strong>'
+                    : '<div style="font-size:0.75rem; color:var(--primary); margin-bottom:6px;">ANSWER</div><div>' + renderInlineMathText(c.back) + '</div>';
+                };
+                grid.appendChild(el);
+              });
+              if (fromCache) showToast("Loaded saved flashcards (0 new tokens used).");
+            } catch (e) { box.innerHTML = '<p style="color:#ff3b30;">Click Generate Flip Flashcards once more.</p>'; }
+          }, false, cacheKey, null, { mode: 'flashcards', forceRecreate: decision.action === "recreate", preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null });
         });
 
         /* Video Hub Search */
@@ -3104,12 +2563,8 @@
           const safeQ = escapeHtml(q);
           const encQ = encodeURIComponent(q);
           document.getElementById('video-results-area').innerHTML =
-            '<div class="video-box" style="margin-top:0; margin-bottom:14px; background:var(--bg-input);">' +
-            '<div><h3>@Mathtutor1 Search: "' + safeQ + '"</h3></div>' +
-            '<a href="https://www.youtube.com/@Mathtutor1/search?query=' + encQ + '" target="_blank" rel="noopener noreferrer" class="btn video-cta-btn">Open @Mathtutor1 Videos</a></div>' +
-            '<div class="video-box" style="background:var(--bg-input); color:var(--text-main); border-color:var(--border);">' +
-            '<div><h3>Broader STEM Videos: "' + safeQ + '"</h3></div>' +
-            '<a href="https://www.youtube.com/results?search_query=' + encodeURIComponent(q + ' tutorial') + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Search STEM Videos</a></div>';
+            '<div class="video-box" style="margin-top:0; margin-bottom:14px; background:var(--bg-input);"><div><h3>@Mathtutor1 Search: "' + safeQ + '"</h3></div><a href="https://www.youtube.com/@Mathtutor1/search?query=' + encQ + '" target="_blank" rel="noopener noreferrer" class="btn video-cta-btn">Open @Mathtutor1 Videos</a></div>' +
+            '<div class="video-box" style="background:var(--bg-input); color:var(--text-main); border-color:var(--border);"><div><h3>Broader STEM Videos: "' + safeQ + '"</h3></div><a href="https://www.youtube.com/results?search_query=' + encodeURIComponent(q + ' tutorial') + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Search STEM Videos</a></div>';
         });
       } catch (err) {
         console.error("Sigma Atom init error:", err);
