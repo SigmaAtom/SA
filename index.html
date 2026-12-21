@@ -79,7 +79,6 @@
 
     body {
       background-color: var(--bg-dark);
-      background-image: radial-gradient(circle at 75% 0%, var(--primary-soft), transparent 44%);
       color: var(--text-main);
       display: flex;
       min-height: 100vh;
@@ -87,6 +86,62 @@
       -moz-osx-font-smoothing: grayscale;
       font-variant-numeric: tabular-nums;
       transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Drifting ambient background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-blob {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(96px);
+      will-change: transform;
+    }
+
+    .ambient-blob--one {
+      width: 52vw;
+      height: 44vh;
+      top: -14vh;
+      right: -8vw;
+      opacity: 0.34;
+      background: radial-gradient(circle, var(--primary-vivid), transparent 70%);
+      animation: sigmaDriftOne 26s ease-in-out infinite alternate;
+    }
+
+    .ambient-blob--two {
+      width: 44vw;
+      height: 38vh;
+      bottom: -16vh;
+      left: 18vw;
+      opacity: 0.18;
+      background: radial-gradient(circle, var(--physics), transparent 72%);
+      animation: sigmaDriftTwo 34s ease-in-out infinite alternate;
+    }
+
+    body.dark-mode .ambient-blob--one {
+      opacity: 0.22;
+    }
+
+    body.dark-mode .ambient-blob--two {
+      opacity: 0.14;
+    }
+
+    @keyframes sigmaDriftOne {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(-28vw, 18vh, 0) scale(1.08); }
+      100% { transform: translate3d(-12vw, 38vh, 0) scale(0.96); }
+    }
+
+    @keyframes sigmaDriftTwo {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(24vw, -22vh, 0) scale(1.1); }
+      100% { transform: translate3d(8vw, -42vh, 0) scale(0.95); }
     }
 
     /* Sidebar */
@@ -249,6 +304,8 @@
 
     /* Main Workspace */
     .workspace-shell {
+      position: relative;
+      z-index: 1;
       margin-left: 264px;
       flex: 1;
       display: flex;
@@ -1084,6 +1141,9 @@
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
       }
+      .ambient-blob {
+        animation: none;
+      }
     }
 
     @media (max-width: 1120px) {
@@ -1106,7 +1166,7 @@
     }
 
     @media print {
-      .sidebar, .ad-rail, .ad-banner-mobile, .output-toolbar, footer, #status-toast { display: none !important; }
+      .sidebar, .ad-rail, .ad-banner-mobile, .ambient-bg, .output-toolbar, footer, #status-toast { display: none !important; }
       .workspace-shell { margin-left: 0 !important; width: 100% !important; }
       .latex-paper { box-shadow: none !important; border: none !important; padding: 0 !important; }
     }
@@ -1114,6 +1174,12 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1557789574314038" crossorigin="anonymous"></script>
 </head>
 <body>
+
+  <!-- DRIFTING AMBIENT BACKGROUND -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-blob ambient-blob--one"></div>
+    <div class="ambient-blob ambient-blob--two"></div>
+  </div>
 
   <!-- 7-TAB SIDEBAR + LIGHT/DARK MODE TOGGLE -->
   <div class="sidebar">
