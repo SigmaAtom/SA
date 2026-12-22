@@ -217,23 +217,39 @@
       color: var(--text-main);
       border-color: var(--border-strong);
     }
-    .nav-reopen-btn {
-      position: fixed;
-      top: 16px;
-      left: 16px;
-      z-index: 115;
+    .desktop-topbar {
       display: none;
+      position: sticky;
+      top: 0;
+      z-index: 105;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 36px;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    body.nav-collapsed .desktop-topbar {
+      display: flex;
+    }
+    .nav-reopen-btn {
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 12px;
-      border-radius: 10px;
+      padding: 7px 12px;
+      border-radius: 9px;
       border: 1px solid var(--border-strong);
       background: var(--bg-card);
       color: var(--text-main);
       font-weight: 600;
       font-size: 0.84rem;
       cursor: pointer;
-      box-shadow: 0 6px 18px var(--hover-shadow);
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+    .desktop-topbar-title {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 500;
     }
     body.nav-collapsed .sidebar {
       transform: translateX(-100%);
@@ -241,9 +257,6 @@
     body.nav-collapsed .workspace-shell {
       margin-left: 0;
       width: 100%;
-    }
-    body.nav-collapsed .nav-reopen-btn {
-      display: inline-flex;
     }
 
     /* Sidebar */
@@ -1258,7 +1271,7 @@
 
     @media (max-width: 850px) {
       .mobile-topbar { display: flex; }
-      .nav-reopen-btn { display: none !important; }
+      .desktop-topbar { display: none !important; }
       .sidebar { width: 272px; transform: translateX(-100%); box-shadow: 0 18px 44px var(--hover-shadow); }
       body.mobile-drawer-open .sidebar { transform: translateX(0); }
       body.nav-collapsed .sidebar { transform: translateX(-100%); }
@@ -1288,9 +1301,6 @@
     <div class="ambient-blob ambient-blob--two"></div>
   </div>
 
-  <button type="button" class="nav-reopen-btn" id="btn-reopen-nav" aria-label="Show navigation menu">
-    <i class="fa-solid fa-bars"></i> <span>Pages</span>
-  </button>
   <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" aria-hidden="true"></div>
 
   <!-- 7-TAB SIDEBAR + LIGHT/DARK MODE TOGGLE -->
@@ -1355,6 +1365,12 @@
 
   <!-- MAIN CONTENT -->
   <div class="workspace-shell">
+    <div class="desktop-topbar" id="desktop-topbar">
+      <button type="button" class="nav-reopen-btn" id="btn-reopen-nav" aria-label="Show navigation menu">
+        <i class="fa-solid fa-bars"></i> <span>Pages</span>
+      </button>
+      <span class="desktop-topbar-title">Sigma Atom Workspace</span>
+    </div>
     <header class="mobile-topbar">
       <div class="logo" style="margin-bottom:0; padding:0; font-size:1.05rem; gap:8px;">
         <span class="logo-mark" style="width:30px; height:30px;" aria-hidden="true">
