@@ -1290,6 +1290,132 @@
       .workspace-shell { margin-left: 0 !important; width: 100% !important; }
       .latex-paper { box-shadow: none !important; border: none !important; padding: 0 !important; }
     }
+
+    /* === LITE LIQUID GLASS (Performance-First) ===
+       - Frosted backdrop-filter ONLY on large persistent shells (sidebar, topbars, modals)
+       - ZERO backdrop-filter on repeated cards, buttons, inputs, flashcards, quiz options, or binder items
+       - Crisp specular rim borders + inner top highlights mimic glass on cards/controls at near-zero GPU cost
+       - Auto-disabled on mobile (<=850px) and prefers-reduced-motion
+    */
+    :root {
+      --glass-shell: rgba(249, 248, 245, 0.72);
+      --glass-topbar: rgba(249, 248, 245, 0.76);
+      --glass-modal: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(18, 19, 22, 0.03);
+      --glass-shadow: 0 8px 24px rgba(18, 19, 22, 0.05);
+    }
+
+    body.dark-mode {
+      --glass-shell: rgba(16, 18, 22, 0.74);
+      --glass-topbar: rgba(16, 18, 22, 0.78);
+      --glass-modal: rgba(20, 22, 27, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+      --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+    }
+
+    /* Slightly richer ambient glow behind the glass shells without extra blur passes */
+    .ambient-blob--one { opacity: 0.40; }
+    .ambient-blob--two { opacity: 0.22; }
+    body.dark-mode .ambient-blob--one { opacity: 0.28; }
+    body.dark-mode .ambient-blob--two { opacity: 0.18; }
+
+    /* Selective blur: ONLY on large persistent shells */
+    .sidebar {
+      background-color: var(--glass-shell);
+      border-right: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      box-shadow: var(--glass-rim);
+    }
+
+    .desktop-topbar {
+      background: var(--glass-topbar);
+      border-bottom: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+    }
+
+    .modal-box,
+    .confirm-modal-box,
+    .fullscreen-doc-topbar {
+      background: var(--glass-modal);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px) saturate(145%);
+      -webkit-backdrop-filter: blur(16px) saturate(145%);
+      box-shadow: var(--glass-rim), 0 24px 60px var(--hover-shadow);
+    }
+
+    /* Faux-glass specular depth on cards & controls (NO backdrop-filter = zero GPU lag) */
+    .card {
+      background-color: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: var(--glass-rim), var(--glass-shadow);
+    }
+    body.dark-mode .card {
+      background-color: rgba(20, 22, 27, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .card.flat-sheet {
+      background-color: transparent;
+      border: none;
+      border-top: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .ad-slot,
+    .ad-banner-mobile {
+      background: rgba(249, 248, 245, 0.78);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim);
+    }
+    body.dark-mode .ad-slot,
+    body.dark-mode .ad-banner-mobile {
+      background: rgba(16, 18, 22, 0.78);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-item.active,
+    .sub-pill.active,
+    .binder-filter-btn.active {
+      box-shadow: var(--glass-rim), 0 2px 8px var(--shadow);
+    }
+
+    /* Mobile & Reduced-Motion Safety: turn off blur & pause blobs for smooth scrolling */
+    @media (max-width: 850px) {
+      .sidebar,
+      .mobile-topbar,
+      .desktop-topbar,
+      .modal-box,
+      .confirm-modal-box,
+      .fullscreen-doc-topbar {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background-color: var(--bg-sidebar);
+      }
+      .modal-box,
+      .confirm-modal-box,
+      .fullscreen-doc-topbar {
+        background-color: var(--bg-card);
+      }
+      .ambient-blob {
+        animation: none !important;
+        opacity: 0.18 !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar,
+      .mobile-topbar,
+      .desktop-topbar,
+      .modal-box,
+      .confirm-modal-box,
+      .fullscreen-doc-topbar {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+    }
   </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1557789574314038" crossorigin="anonymous"></script>
 </head>
