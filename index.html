@@ -1253,12 +1253,6 @@
       margin: 0 auto;
     }
 
-    body.hide-ads .ad-rail,
-    body.hide-ads .ad-banner-mobile,
-    body.hide-ads .adsbygoogle {
-      display: none !important;
-    }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
@@ -1508,37 +1502,6 @@
             </div>
             <div class="latex-paper" id="output-studio"></div>
           </div>
-          <div class="card" id="studio-reference-index">
-            <div class="workspace-kicker">Reference Handouts</div>
-            <h2 style="font-size:1.25rem; margin-bottom:8px;">Core STEM Formula &amp; Concept Notes</h2>
-            <p class="subtitle" style="margin-bottom:16px;">
-              Curated study summaries for quick review before generating custom practice sets.
-            </p>
-            <div class="grid-3">
-              <div class="card" style="background:var(--bg-input); margin-bottom:0;">
-                <h3 style="font-size:1rem; margin-bottom:6px;">Calculus: Tangent &amp; Rate</h3>
-                <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:8px;">
-                  Local linearization around $x = a$ approximates smooth curves over small intervals.
-                </p>
-                <div>$$L(x) = f(a) + f'(a)(x - a)$$</div>
-              </div>
-              <div class="card" style="background:var(--bg-input); margin-bottom:0;">
-                <h3 style="font-size:1rem; margin-bottom:6px;">Mechanics: Projectile Range</h3>
-                <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:8px;">
-                  Neglecting drag on level ground, horizontal displacement depends on launch speed and angle.
-                </p>
-                <div>$$R = \frac{v_0^2 \sin(2\theta)}{g}$$</div>
-              </div>
-              <div class="card" style="background:var(--bg-input); margin-bottom:0;">
-                <h3 style="font-size:1rem; margin-bottom:6px;">Chemistry: Stoichiometry</h3>
-                <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:8px;">
-                  Convert mass to moles via molar mass before applying stoichiometric ratios.
-                </p>
-                <div>$$n = \frac{m}{M}, \quad \mathrm{pH} = -\log_{10}[\mathrm{H}^+]$$</div>
-              </div>
-            </div>
-          </div>
-
         </div>
 
         <!-- TAB 2: DEDICATED HOMEWORK SOLVER -->
@@ -1781,15 +1744,28 @@
             </div>
           </div>
 
+          <div class="card" style="text-align:center;">
+            <div class="ad-slot-label" style="margin-bottom:10px;">Advertisement</div>
+            <div style="min-height:120px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); background:var(--bg-input); border-radius:10px; color:var(--text-muted); font-size:0.84rem;">
+              <!-- Paste your Google AdSense <ins class="adsbygoogle"> unit here -->
+              Responsive AdSense display unit goes here
+            </div>
+          </div>
         </div>
 
       </div>
       <aside class="ad-rail" aria-label="Sponsored Placements">
-        <div class="ad-slot" id="sigma-ad-rail-1" style="display:none;"></div>
+        <div class="ad-slot" id="sigma-ad-rail-1">
+          <span class="ad-slot-label">Advertisement</span>
+          <strong>Ad Slot Ready</strong>
+          <span>160x600 / responsive slot</span>
+        </div>
       </aside>
     </div>
 
-    <div class="ad-banner-mobile" id="sigma-ad-mobile" aria-label="Sponsored Banner" style="display:none;"></div>
+    <div class="ad-banner-mobile" id="sigma-ad-mobile" aria-label="Sponsored Banner">
+      <span class="ad-slot-label">Advertisement</span> • Responsive ad slot ready for mobile &amp; compact screens
+    </div>
 
     <footer>
       <div>&copy; 2026 Sigma Atom Education • Video Partner: <strong>@Mathtutor1</strong></div>
@@ -2210,16 +2186,6 @@
           if (topicSelect.value) studioInput.value = topicSelect.value;
         });
         populatePresets(true);
-        const refEl = document.getElementById('studio-reference-index');
-        if (refEl && typeof window.renderMathInElement === 'function') {
-          renderMathInElement(refEl, {
-            delimiters: [
-              { left: '$$', right: '$$', display: true },
-              { left: '$', right: '$', display: false }
-            ],
-            throwOnError: false
-          });
-        }
 
         /* RK4 Simulation Engine */
         const rk4Canvas = document.getElementById('rk4-canvas');
@@ -2638,8 +2604,6 @@
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
             document.getElementById('sec-' + tabId).classList.add('active');
             nav.classList.add('active');
-            const adFreeTabs = new Set(['binder', 'thanks', 'graph']);
-            document.body.classList.toggle('hide-ads', adFreeTabs.has(tabId));
             setMobileDrawer(false);
 
             if (tabId === 'graph' && !fullCalc && window.Desmos && typeof Desmos.GraphingCalculator === 'function') {
