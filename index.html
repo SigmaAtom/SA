@@ -124,13 +124,8 @@
       animation: sigmaDriftTwo 34s ease-in-out infinite alternate;
     }
 
-    body.dark-mode .ambient-blob--one {
-      opacity: 0.22;
-    }
-
-    body.dark-mode .ambient-blob--two {
-      opacity: 0.14;
-    }
+    body.dark-mode .ambient-blob--one { opacity: 0.22; }
+    body.dark-mode .ambient-blob--two { opacity: 0.14; }
 
     @keyframes sigmaDriftOne {
       0%   { transform: translate3d(0, 0, 0) scale(1); }
@@ -184,9 +179,7 @@
       backdrop-filter: blur(2px);
       z-index: 110;
     }
-    body.mobile-drawer-open .mobile-drawer-backdrop {
-      display: block;
-    }
+    body.mobile-drawer-open .mobile-drawer-backdrop { display: block; }
     .sidebar-header {
       display: flex;
       align-items: center;
@@ -223,15 +216,14 @@
       top: 0;
       z-index: 105;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
       padding: 12px 36px;
       background: var(--bg-sidebar);
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(10px);
     }
-    body.nav-collapsed .desktop-topbar {
-      display: flex;
-    }
+    body.nav-collapsed .desktop-topbar { display: flex; }
     .nav-reopen-btn {
       display: inline-flex;
       align-items: center;
@@ -251,13 +243,8 @@
       color: var(--text-muted);
       font-weight: 500;
     }
-    body.nav-collapsed .sidebar {
-      transform: translateX(-100%);
-    }
-    body.nav-collapsed .workspace-shell {
-      margin-left: 0;
-      width: 100%;
-    }
+    body.nav-collapsed .sidebar { transform: translateX(-100%); }
+    body.nav-collapsed .workspace-shell { margin-left: 0; width: 100%; }
 
     /* Sidebar */
     .sidebar {
@@ -300,15 +287,8 @@
       transition: transform 0.2s ease;
     }
 
-    .logo:hover .logo-mark {
-      transform: rotate(-5deg) scale(1.04);
-    }
-
-    .logo-mark svg {
-      width: 34px;
-      height: 34px;
-      display: block;
-    }
+    .logo:hover .logo-mark { transform: rotate(-5deg) scale(1.04); }
+    .logo-mark svg { width: 34px; height: 34px; display: block; }
 
     .nav-item {
       position: relative;
@@ -370,11 +350,7 @@
       color: var(--primary);
     }
 
-    .nav-item i {
-      width: 18px;
-      text-align: center;
-      font-size: 0.86rem;
-    }
+    .nav-item i { width: 18px; text-align: center; font-size: 0.86rem; }
 
     .sidebar-footer {
       margin-top: auto;
@@ -495,15 +471,8 @@
       text-align: center;
     }
 
-    .section {
-      display: none;
-      flex: 1;
-    }
-
-    .section.active {
-      display: block;
-      animation: sectionFade 0.18s ease-out;
-    }
+    .section { display: none; flex: 1; }
+    .section.active { display: block; animation: sectionFade 0.18s ease-out; }
 
     @keyframes sectionFade {
       from { opacity: 0; transform: translateY(4px); }
@@ -565,9 +534,7 @@
       max-width: 640px;
     }
 
-    .workspace-header.centered .subtitle {
-      margin: 0 auto;
-    }
+    .workspace-header.centered .subtitle { margin: 0 auto; }
 
     .card {
       position: relative;
@@ -589,17 +556,8 @@
       padding: 22px 0 6px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 16px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
 
     label {
       display: block;
@@ -625,11 +583,7 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
 
-    textarea {
-      min-height: 185px;
-      resize: vertical;
-      line-height: 1.6;
-    }
+    textarea { min-height: 160px; resize: vertical; line-height: 1.6; }
 
     select:focus,
     input:focus,
@@ -639,11 +593,7 @@
       box-shadow: 0 0 0 3px var(--ring);
     }
 
-    input[type="range"] {
-      accent-color: var(--physics);
-      cursor: pointer;
-      height: 5px;
-    }
+    input[type="range"] { accent-color: var(--physics); cursor: pointer; height: 5px; }
 
     .anim-toggle-pill {
       display: inline-flex;
@@ -661,24 +611,10 @@
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .anim-toggle-pill:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-elevated);
-    }
+    .anim-toggle-pill:hover { border-color: var(--border-strong); background: var(--bg-elevated); }
+    .anim-toggle-pill input { accent-color: var(--physics); width: 14px; height: 14px; cursor: pointer; }
 
-    .anim-toggle-pill input {
-      accent-color: var(--physics);
-      width: 14px;
-      height: 14px;
-      cursor: pointer;
-    }
-
-    .subject-pills {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
+    .subject-pills { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
 
     .sub-pill {
       position: relative;
@@ -700,10 +636,7 @@
       gap: 8px;
     }
 
-    .sub-pill:hover {
-      border-color: var(--border-strong);
-      color: var(--text-main);
-    }
+    .sub-pill:hover { border-color: var(--border-strong); color: var(--text-main); }
 
     .sub-pill.active {
       border-color: var(--border-strong);
@@ -712,31 +645,16 @@
       box-shadow: var(--card-highlight), 0 1px 3px var(--shadow);
     }
 
-    .sub-pill.active[data-sub="Math"] {
-      border-color: rgba(21, 128, 61, 0.45);
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    .sub-pill.active[data-sub="Physics"] {
-      border-color: rgba(15, 118, 110, 0.45);
-      background: var(--physics-soft);
-      color: var(--physics);
-    }
-    .sub-pill.active[data-sub="Chemistry"] {
-      border-color: rgba(67, 56, 202, 0.45);
-      background: var(--chem-soft);
-      color: var(--chem);
-    }
+    .sub-pill.active[data-sub="Math"] { border-color: rgba(21, 128, 61, 0.45); background: var(--primary-soft); color: var(--primary); }
+    .sub-pill.active[data-sub="Physics"] { border-color: rgba(15, 118, 110, 0.45); background: var(--physics-soft); color: var(--physics); }
+    .sub-pill.active[data-sub="Chemistry"] { border-color: rgba(67, 56, 202, 0.45); background: var(--chem-soft); color: var(--chem); }
 
-    .toggle-group {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
+    .toggle-group { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
 
     .toggle-btn {
       position: relative;
       flex: 1;
+      min-width: 170px;
       padding: 14px 16px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -748,16 +666,8 @@
       transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
 
-    .toggle-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--text-main);
-    }
-
-    .toggle-btn.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--text-main);
-    }
+    .toggle-btn:hover { border-color: var(--border-strong); color: var(--text-main); }
+    .toggle-btn.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--text-main); }
 
     .btn {
       background-color: var(--primary);
@@ -776,31 +686,70 @@
       text-decoration: none;
     }
 
-    .btn:hover:not(:disabled) {
-      background-color: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
+    .btn:hover:not(:disabled) { background-color: var(--primary-hover); transform: translateY(-1px); }
     .btn:active:not(:disabled) { transform: translateY(0); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-accent {
-      background-color: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--card-highlight);
-    }
+    .btn-accent { background-color: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border-strong); box-shadow: var(--card-highlight); }
     .btn-accent:hover:not(:disabled) { background-color: var(--bg-input); }
     .btn-physics { background-color: var(--physics); color: #ffffff; }
     .btn-physics:hover:not(:disabled) { opacity: 0.92; }
     .btn-pdf { background-color: #dc2626; color: #ffffff; }
     .btn-pdf:hover:not(:disabled) { background-color: #b91c1c; }
-    .btn-outline {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      box-shadow: var(--card-highlight);
-    }
+    .btn-outline { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); box-shadow: var(--card-highlight); }
     .btn-outline:hover:not(:disabled) { border-color: var(--border-strong); background: var(--bg-input); }
+
+    .try-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .try-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .try-chip:hover {
+      border-color: var(--physics);
+      background: var(--physics-soft);
+      color: var(--physics);
+    }
+
+    .grace-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      background: rgba(217, 119, 6, 0.08);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .guide-mini {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+    .guide-mini strong { color: var(--text-main); display: block; margin-bottom: 4px; font-size: 0.9rem; }
 
     .symbol-bar {
       display: flex;
@@ -825,10 +774,7 @@
       transition: border-color 0.14s ease, background-color 0.14s ease;
     }
 
-    .sym-btn:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-elevated);
-    }
+    .sym-btn:hover { border-color: var(--border-strong); background: var(--bg-elevated); }
 
     .output-toolbar {
       display: none;
@@ -858,78 +804,24 @@
     }
 
     .latex-paper * { font-family: 'Crimson Pro', Georgia, 'Times New Roman', serif; }
-    .latex-paper .katex,
-    .latex-paper .katex * { font-family: KaTeX_Main, 'Times New Roman', serif !important; }
-
-    .latex-paper .katex-error {
-      color: #111827 !important;
-      background: #fef3c7;
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-family: 'JetBrains Mono', monospace !important;
-      font-size: 0.88em;
-    }
-
-    .latex-paper h1.doc-title {
-      font-size: 1.85rem;
-      text-align: center;
-      font-weight: 700;
-      color: #000;
-      margin-bottom: 6px;
-    }
-
-    .latex-paper .doc-meta {
-      text-align: center;
-      font-size: 0.95rem;
-      color: #4b5563;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
+    .latex-paper .katex, .latex-paper .katex * { font-family: KaTeX_Main, 'Times New Roman', serif !important; }
+    .latex-paper .katex-error { color: #111827 !important; background: #fef3c7; padding: 1px 5px; border-radius: 4px; font-family: 'JetBrains Mono', monospace !important; font-size: 0.88em; }
+    .latex-paper h1.doc-title { font-size: 1.85rem; text-align: center; font-weight: 700; color: #000; margin-bottom: 6px; }
+    .latex-paper .doc-meta { text-align: center; font-size: 0.95rem; color: #4b5563; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #e5e7eb; }
     .latex-paper h2 { font-size: 1.35rem; font-weight: 700; color: #000; margin: 22px 0 10px; }
     .latex-paper h3 { font-size: 1.15rem; font-weight: 700; color: #1f2937; margin: 16px 0 8px; }
     .latex-paper p { margin-bottom: 12px; text-align: justify; }
     .latex-paper .katex-display { margin: 18px 0; overflow-x: auto; text-align: center; }
 
-    .commons-media-box {
-      margin: 0 0 22px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .commons-media-box img {
-      max-width: 100%;
-      max-height: 400px;
-      width: auto;
-      height: auto;
-      border-radius: 8px;
-      display: block;
-      margin: 0 auto 10px;
-      border: 1px solid #e5e7eb;
-    }
-
+    .commons-media-box { margin: 0 0 22px; padding-bottom: 18px; border-bottom: 1px solid #e5e7eb; }
+    .commons-media-box img { max-width: 100%; max-height: 400px; width: auto; height: auto; border-radius: 8px; display: block; margin: 0 auto 10px; border: 1px solid #e5e7eb; }
     .commons-credit-text { font-size: 0.9rem; color: #374151; text-align: center; }
     .commons-credit-text a { color: #1d4ed8; text-decoration: underline; }
     .commons-note-text { font-size: 0.86rem; color: #6b7280; text-align: center; font-style: italic; }
 
-    .rk4-canvas {
-      width: 100%;
-      height: 360px;
-      background: #090c12;
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      display: block;
-      margin-bottom: 14px;
-    }
+    .rk4-canvas { width: 100%; height: 360px; background: #090c12; border: 1px solid var(--border-strong); border-radius: 10px; display: block; margin-bottom: 14px; }
 
-    .flashcard-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
-    }
-
+    .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
     .flashcard {
       position: relative;
       background: var(--bg-input);
@@ -945,45 +837,13 @@
       align-items: center;
       text-align: center;
     }
-
-    .flashcard:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-
-    .flashcard::after {
-      content: "↻";
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      opacity: 0;
-      transition: opacity 0.15s ease;
-    }
-
+    .flashcard:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .flashcard::after { content: "↻"; position: absolute; top: 10px; right: 12px; font-size: 0.85rem; color: var(--text-muted); opacity: 0; transition: opacity 0.15s ease; }
     .flashcard:hover::after { opacity: 0.8; }
     .flashcard.flipped { background: var(--bg-card); border-color: var(--primary); }
 
-    .quiz-question {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      padding: 18px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-    }
-
-    .quiz-option {
-      display: block;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 9px;
-      margin-top: 8px;
-      cursor: pointer;
-      transition: border-color 0.14s ease, background-color 0.14s ease;
-    }
-
+    .quiz-question { background: var(--bg-input); border: 1px solid var(--border); padding: 18px; border-radius: 12px; margin-bottom: 14px; }
+    .quiz-option { display: block; background: var(--bg-card); border: 1px solid var(--border); padding: 10px 14px; border-radius: 9px; margin-top: 8px; cursor: pointer; transition: border-color 0.14s ease, background-color 0.14s ease; }
     .quiz-option:hover { border-color: var(--border-strong); }
     .quiz-option.correct { background: var(--primary-soft); border-color: var(--primary); }
     .quiz-option.wrong { background: rgba(220, 38, 38, 0.1); border-color: #dc2626; }
@@ -1008,43 +868,11 @@
     .title-highlight { color: var(--primary); }
     .title-highlight-alt { color: var(--physics); }
 
-    .binder-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .binder-toolbar input {
-      flex: 1;
-      min-width: 220px;
-      margin-bottom: 0;
-    }
-
-    .binder-filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .binder-filter-btn {
-      padding: 7px 13px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .binder-filter-btn.active {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border-color: var(--border-strong);
-      box-shadow: var(--card-highlight);
-    }
+    .binder-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+    .binder-toolbar input { flex: 1; min-width: 220px; margin-bottom: 0; }
+    .binder-filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .binder-filter-btn { padding: 7px 13px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-muted); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .binder-filter-btn.active { background: var(--bg-card); color: var(--text-main); border-color: var(--border-strong); box-shadow: var(--card-highlight); }
 
     .binder-item {
       position: relative;
@@ -1055,34 +883,90 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 10px;
       transition: border-color 0.15s ease;
     }
+    .binder-item:hover { border-color: var(--border-strong); }
 
-    .binder-item:hover {
-      border-color: var(--border-strong);
-    }
-
-    .loader {
-      display: none;
-      align-items: center;
-      gap: 12px;
+    .status-tag-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
       color: var(--text-muted);
-      font-weight: 500;
-      margin: 18px 0;
-      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .status-tag-btn[data-status="Solid"] { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .status-tag-btn[data-status="Exam"] { border-color: #d97706; background: rgba(217, 119, 6, 0.12); color: #b45309; }
+    .status-tag-btn[data-status="Review"] { border-color: var(--chem); background: var(--chem-soft); color: var(--chem); }
+
+    /* Formula & Constants Slide-Over Drawer */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 11, 16, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 1250;
+    }
+    .formula-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(420px, 92vw);
+      height: 100vh;
+      background: var(--bg-card);
+      border-left: 1px solid var(--border-strong);
+      z-index: 1300;
+      transform: translateX(100%);
+      transition: transform 0.24s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 36px var(--hover-shadow);
+    }
+    body.formula-drawer-open .drawer-backdrop { display: block; }
+    body.formula-drawer-open .formula-drawer { transform: translateX(0); }
+    .formula-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .formula-drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+    .formula-group { margin-bottom: 18px; }
+    .formula-group h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .formula-row {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .spinner {
-      width: 18px;
-      height: 18px;
-      border: 2px solid var(--border);
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-    }
-
+    .loader { display: none; align-items: center; gap: 12px; color: var(--text-muted); font-weight: 500; margin: 18px 0; font-size: 0.9rem; }
+    .spinner { width: 18px; height: 18px; border: 2px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.75s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .file-drop {
@@ -1097,7 +981,6 @@
       font-size: 0.88rem;
       color: var(--text-muted);
     }
-
     .file-drop:hover { border-color: var(--primary); background: var(--bg-elevated); }
 
     .hw-image-preview {
@@ -1112,14 +995,7 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-
-    .hw-image-preview img {
-      max-height: 96px;
-      max-width: 180px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      object-fit: contain;
-    }
+    .hw-image-preview img { max-height: 96px; max-width: 180px; border-radius: 8px; border: 1px solid var(--border); object-fit: contain; }
 
     .status-toast {
       position: fixed;
@@ -1148,119 +1024,24 @@
       color: var(--text-muted);
       font-size: 0.82rem;
     }
-
-    footer a {
-      color: var(--text-main);
-      text-decoration: none;
-      cursor: pointer;
-      margin-left: 14px;
-    }
-
+    footer a { color: var(--text-main); text-decoration: none; cursor: pointer; margin-left: 14px; }
     footer a:hover { text-decoration: underline; }
 
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 11, 16, 0.62);
-      backdrop-filter: blur(4px);
-      z-index: 999;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(9, 11, 16, 0.62); backdrop-filter: blur(4px); z-index: 999; justify-content: center; align-items: center; padding: 20px; }
+    .modal-box { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-strong); border-radius: 14px; max-width: 650px; width: 100%; padding: 28px; max-height: 85vh; overflow-y: auto; box-shadow: 0 24px 60px var(--hover-shadow); }
 
-    .modal-box {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      max-width: 650px;
-      width: 100%;
-      padding: 28px;
-      max-height: 85vh;
-      overflow-y: auto;
-      box-shadow: 0 24px 60px var(--hover-shadow);
-    }
+    .confirm-modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(9, 11, 16, 0.56); backdrop-filter: blur(3px); z-index: 1100; justify-content: center; align-items: center; padding: 20px; }
+    .confirm-modal-box { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-strong); border-radius: 14px; max-width: 460px; width: 100%; padding: 22px 24px; box-shadow: 0 20px 48px var(--hover-shadow); }
+    .confirm-modal-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
-    .confirm-modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 11, 16, 0.56);
-      backdrop-filter: blur(3px);
-      z-index: 1100;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    .confirm-modal-box {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      max-width: 460px;
-      width: 100%;
-      padding: 22px 24px;
-      box-shadow: 0 20px 48px var(--hover-shadow);
-    }
-
-    .confirm-modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .fullscreen-doc-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 11, 16, 0.88);
-      backdrop-filter: blur(6px);
-      z-index: 1150;
-      flex-direction: column;
-      padding: 16px;
-    }
-
-    .fullscreen-doc-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px 12px 0 0;
-      padding: 12px 18px;
-    }
-
-    .fullscreen-doc-scroll {
-      flex: 1;
-      overflow-y: auto;
-      background: #e5e7eb;
-      padding: 20px;
-      border-radius: 0 0 12px 12px;
-    }
-
-    .fullscreen-doc-scroll .latex-paper {
-      display: block !important;
-      border-radius: 10px;
-      max-width: 960px;
-      margin: 0 auto;
-    }
+    .fullscreen-doc-backdrop { display: none; position: fixed; inset: 0; background: rgba(9, 11, 16, 0.88); backdrop-filter: blur(6px); z-index: 1150; flex-direction: column; padding: 16px; }
+    .fullscreen-doc-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-strong); border-radius: 12px 12px 0 0; padding: 12px 18px; }
+    .fullscreen-doc-scroll { flex: 1; overflow-y: auto; background: #e5e7eb; padding: 20px; border-radius: 0 0 12px 12px; }
+    .fullscreen-doc-scroll .latex-paper { display: block !important; border-radius: 10px; max-width: 960px; margin: 0 auto; }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-      .ambient-blob {
-        animation: none;
-      }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+      .ambient-blob { animation: none; }
     }
 
     @media (max-width: 1120px) {
@@ -1279,14 +1060,14 @@
       .ad-banner-mobile { margin: 0 16px 12px; }
       .main-content { padding: 18px 16px; }
       h1 { font-size: 1.8rem; }
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .guide-grid { grid-template-columns: 1fr; }
       .latex-paper { padding: 24px 18px; }
       .fullscreen-doc-backdrop { padding: 6px; }
       .fullscreen-doc-scroll { padding: 10px; }
     }
 
     @media print {
-      .sidebar, .ad-rail, .ad-banner-mobile, .ambient-bg, .output-toolbar, footer, #status-toast { display: none !important; }
+      .sidebar, .ad-rail, .ad-banner-mobile, .ambient-bg, .output-toolbar, footer, #status-toast, .formula-drawer { display: none !important; }
       .workspace-shell { margin-left: 0 !important; width: 100% !important; }
       .latex-paper { box-shadow: none !important; border: none !important; padding: 0 !important; }
     }
@@ -1303,7 +1084,7 @@
 
   <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" aria-hidden="true"></div>
 
-  <!-- 7-TAB SIDEBAR + LIGHT/DARK MODE TOGGLE -->
+  <!-- 7-TAB SIDEBAR + LIGHT/DARK MODE TOGGLE + FORMULA DRAWER -->
   <div class="sidebar" id="sidebar-nav">
     <div class="sidebar-header">
       <div class="logo">
@@ -1352,13 +1133,17 @@
     </div>
 
     <div class="sidebar-footer">
+      <button type="button" class="theme-btn" id="btn-open-formulas">
+        <i class="fa-solid fa-book-open" style="color:var(--physics);"></i>
+        <span>Formulas &amp; Constants</span>
+      </button>
       <button type="button" class="theme-btn" id="btn-theme-toggle">
         <i class="fa-solid fa-moon" id="theme-icon"></i>
         <span id="theme-label">Dark Mode</span>
       </button>
       <div class="badge-free">
         Math • Physics • Chemistry<br>
-        <span style="font-size:0.7rem; opacity:0.85;">Interactive Labs & Desmos</span>
+        <span style="font-size:0.7rem; opacity:0.85;">Interactive Labs &amp; Desmos</span>
       </div>
     </div>
   </div>
@@ -1366,10 +1151,15 @@
   <!-- MAIN CONTENT -->
   <div class="workspace-shell">
     <div class="desktop-topbar" id="desktop-topbar">
-      <button type="button" class="nav-reopen-btn" id="btn-reopen-nav" aria-label="Show navigation menu">
-        <i class="fa-solid fa-bars"></i> <span>Pages</span>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <button type="button" class="nav-reopen-btn" id="btn-reopen-nav" aria-label="Show navigation menu">
+          <i class="fa-solid fa-bars"></i> <span>Pages</span>
+        </button>
+        <span class="desktop-topbar-title">Sigma Atom Workspace</span>
+      </div>
+      <button type="button" class="nav-reopen-btn" id="btn-open-formulas-desktop">
+        <i class="fa-solid fa-book-open" style="color:var(--physics);"></i> <span>Formulas</span>
       </button>
-      <span class="desktop-topbar-title">Sigma Atom Workspace</span>
     </div>
     <header class="mobile-topbar">
       <div class="logo" style="margin-bottom:0; padding:0; font-size:1.05rem; gap:8px;">
@@ -1384,6 +1174,9 @@
         <span>Sigma Atom</span>
       </div>
       <div class="mobile-topbar-actions">
+        <button type="button" class="mobile-nav-toggle" id="btn-open-formulas-mobile" title="Formulas & Constants">
+          <i class="fa-solid fa-book-open" style="color:var(--physics);"></i>
+        </button>
         <button type="button" class="mobile-nav-toggle" id="btn-mobile-nav" aria-expanded="false" aria-controls="sidebar-nav">
           <i class="fa-solid fa-bars" id="mobile-nav-icon"></i> <span id="mobile-nav-label">Pages</span>
         </button>
@@ -1397,7 +1190,7 @@
           <div class="workspace-header centered">
             <div class="workspace-kicker">Workspace • Math, Physics & Chemistry</div>
             <h1>Your <span class="title-highlight">interactive</span> STEM <em class="serif-accent">Academy</em></h1>
-            <p class="subtitle">Pick a subject, work through a topic or derivation, and toggle animations on whenever a visual helps.</p>
+            <p class="subtitle">Pick a subject, work through a topic or derivation, generate an Exam Cram Pack, and toggle animations whenever a visual helps.</p>
           </div>
 
           <div class="card">
@@ -1412,14 +1205,17 @@
             <select id="topic-presets"></select>
 
             <label for="studio-input">2. Type Your Topic, Question, or Simulation Here</label>
-            <textarea id="studio-input" rows="7" placeholder="Click here and type anything you want to learn, solve, or simulate (or pick an optional starter topic above)..."></textarea>
+            <textarea id="studio-input" rows="6" placeholder="Click here and type anything you want to learn, solve, or simulate (or pick an optional starter topic above)..."></textarea>
 
             <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
               <button type="button" class="btn" id="btn-lesson">
                 <i class="fa-solid fa-chalkboard-user"></i> Create Lesson
               </button>
               <button type="button" class="btn btn-accent" id="btn-practice">
-                <i class="fa-solid fa-dumbbell"></i> Generate 5 Practice Problems
+                <i class="fa-solid fa-dumbbell"></i> 5 Practice Problems
+              </button>
+              <button type="button" class="btn btn-physics" id="btn-cram">
+                <i class="fa-solid fa-bolt"></i> Exam Cram Pack
               </button>
               <label class="anim-toggle-pill">
                 <input type="checkbox" id="toggle-animation">
@@ -1431,10 +1227,17 @@
               </button>
             </div>
 
+            <div class="grace-banner" id="grace-studio">
+              <strong>AI tutor is briefly busy:</strong> Please wait a few seconds and retry, or jump straight into
+              <a href="javascript:void(0)" onclick="document.querySelector('[data-tab=studypath]').click()" style="color:var(--primary); font-weight:600;">Study Path, Quiz &amp; Cards</a>
+              or the <a href="javascript:void(0)" onclick="document.querySelector('[data-tab=graph]').click()" style="color:var(--physics); font-weight:600;">Graphing Calculator</a>.
+            </div>
+
             <div class="video-box" id="lesson-video-box" style="display:none;">
               <div>
                 <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); font-weight:600;">Recommended Video Lesson</div>
                 <h3 id="video-topic-title" style="margin:4px 0; font-size:1rem;">Watch @Mathtutor1</h3>
+                <div style="font-size:0.8rem; color:var(--text-muted);">Watched a video? Save your notes to <strong>My Saved Binder</strong> or support via <strong>Super Thanks</strong>.</div>
               </div>
               <a id="yt-direct-link" href="https://www.youtube.com/@Mathtutor1" target="_blank" rel="noopener noreferrer" class="btn video-cta-btn">
                 <i class="fa-brands fa-youtube"></i> Watch Video
@@ -1461,6 +1264,14 @@
                   </select>
                   <button type="button" class="btn btn-outline" id="btn-close-sim" style="padding:6px 12px; font-size:0.82rem;">Hide</button>
                 </div>
+              </div>
+
+              <div class="try-strip" aria-label="Quick Lab Presets">
+                <span style="font-size:0.75rem; font-weight:600; color:var(--text-muted); margin-right:2px;">Try This:</span>
+                <button type="button" class="try-chip" data-preset="chaos">Chaos (N=3)</button>
+                <button type="button" class="try-chip" data-preset="low-g">Low Gravity</button>
+                <button type="button" class="try-chip" data-preset="orbit">3-Body Orbit</button>
+                <button type="button" class="try-chip" data-preset="tangent">Tangent Sweep</button>
               </div>
 
               <div id="rk4-wrapper">
@@ -1502,13 +1313,35 @@
             </div>
             <div class="latex-paper" id="output-studio"></div>
           </div>
+
+          <!-- STATIC EDUCATIONAL OVERVIEW (FOR SEO & ADSENSE CONTEXT) -->
+          <div class="card flat-sheet">
+            <h2 style="font-size:1.15rem; margin-bottom:6px;">How Students Use Sigma Atom</h2>
+            <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.6;">
+              Sigma Atom is a free, browser-based study workspace built for high school and college students taking algebra, calculus, classical mechanics, and general chemistry. All saved notes and binder items remain locally in your browser.
+            </p>
+            <div class="guide-grid">
+              <div class="guide-mini">
+                <strong>Structured Derivations</strong>
+                Generate typeset LaTeX handouts, worked examples, and printable Exam Cram Packs with key equations and common test traps.
+              </div>
+              <div class="guide-mini">
+                <strong>Error-First Problem Checking</strong>
+                Use the Homework Solver's <em>Explain My Mistake</em> mode to pinpoint sign, algebra, or unit slips in your own written attempt.
+              </div>
+              <div class="guide-mini">
+                <strong>Interactive Labs</strong>
+                Explore multi-link chaotic pendulums, 3-body Newtonian orbits, and live Desmos graphs directly alongside your lesson notes.
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- TAB 2: DEDICATED HOMEWORK SOLVER -->
         <div id="sec-homework" class="section">
           <div class="workspace-header">
             <div>
-              <div class="workspace-kicker">Problem Check & Walkthrough</div>
+              <div class="workspace-kicker">Problem Check &amp; Walkthrough</div>
               <h1>Smart <span class="title-highlight-alt">homework</span> <em class="serif-accent">solver</em></h1>
               <p class="subtitle">Upload a photo or screenshot, attach a PDF or Word doc, or type a problem directly.</p>
             </div>
@@ -1518,8 +1351,12 @@
             <label>1. Choose Learning Mode</label>
             <div class="toggle-group">
               <div class="toggle-btn selected" id="mode-step">
-                <i class="fa-solid fa-shoe-prints"></i> Step-by-Step Tutor Mode<br>
+                <i class="fa-solid fa-shoe-prints"></i> Step-by-Step Tutor<br>
                 <span style="font-size:0.78rem; font-weight:400; color:var(--text-muted);">Walks through each step clearly</span>
+              </div>
+              <div class="toggle-btn" id="mode-mistake">
+                <i class="fa-solid fa-magnifying-glass-chart"></i> Explain My Mistake<br>
+                <span style="font-size:0.78rem; font-weight:400; color:var(--text-muted);">Finds where your attempt slipped</span>
               </div>
               <div class="toggle-btn" id="mode-simple">
                 <i class="fa-solid fa-bolt"></i> Simple Answer Mode<br>
@@ -1559,11 +1396,21 @@
               <button type="button" class="sym-btn" data-ins="\pi">π</button>
             </div>
 
-            <textarea id="hw-input" rows="7" placeholder="Paste or type your Math, Physics, or Chemistry homework problem here..."></textarea>
+            <textarea id="hw-input" rows="6" placeholder="Paste or type your Math, Physics, or Chemistry homework problem here..."></textarea>
+
+            <div id="hw-attempt-wrap" style="display:none;">
+              <label for="hw-attempt">3. Paste Your Own Attempt (So Sigma Atom Can Spot the Mistake)</label>
+              <textarea id="hw-attempt" rows="4" placeholder="Paste the steps you tried so far—even if you got stuck halfway through..."></textarea>
+            </div>
 
             <button type="button" class="btn" id="btn-solve-hw">
-              <i class="fa-solid fa-wand-magic-sparkles"></i> Solve Homework
+              <i class="fa-solid fa-wand-magic-sparkles"></i> <span id="btn-solve-hw-label">Solve Homework</span>
             </button>
+
+            <div class="grace-banner" id="grace-hw">
+              <strong>AI tutor is briefly busy:</strong> Please wait a few seconds and retry, or check your equations in the
+              <a href="javascript:void(0)" onclick="document.querySelector('[data-tab=graph]').click()" style="color:var(--physics); font-weight:600;">Graphing Calculator</a>.
+            </div>
 
             <div class="loader" id="loader-hw">
               <div class="spinner"></div>
@@ -1648,11 +1495,16 @@
             <div>
               <div class="workspace-kicker">Local Browser Archive</div>
               <h1>My saved <span class="title-highlight">binder</span></h1>
-              <p class="subtitle">Lessons and solutions saved on this device.</p>
+              <p class="subtitle">Lessons and solutions saved on this device. Click any status badge to cycle <em>Review → Solid → Exam</em>.</p>
             </div>
-            <button type="button" class="btn btn-outline" id="btn-clear-binder" style="border-color:rgba(220,38,38,0.45); color:#dc2626;">
-              <i class="fa-solid fa-trash-can"></i> Clear All Saved Items
-            </button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline" id="btn-export-binder">
+                <i class="fa-solid fa-download"></i> Export JSON
+              </button>
+              <button type="button" class="btn btn-outline" id="btn-clear-binder" style="border-color:rgba(220,38,38,0.45); color:#dc2626;">
+                <i class="fa-solid fa-trash-can"></i> Clear All
+              </button>
+            </div>
           </div>
           <div class="card flat-sheet">
             <div class="binder-toolbar">
@@ -1662,6 +1514,7 @@
                 <button type="button" class="binder-filter-btn" data-filter="Math">Math</button>
                 <button type="button" class="binder-filter-btn" data-filter="Physics">Physics</button>
                 <button type="button" class="binder-filter-btn" data-filter="Chemistry">Chemistry</button>
+                <button type="button" class="binder-filter-btn" data-filter="status:Exam">Exam</button>
               </div>
             </div>
             <div id="binder-list"></div>
@@ -1777,6 +1630,48 @@
     </footer>
   </div>
 
+  <!-- FORMULA & CONSTANTS SLIDE-OVER DRAWER -->
+  <div class="drawer-backdrop" id="formula-backdrop"></div>
+  <aside class="formula-drawer" id="formula-drawer" aria-label="Formulas and Constants Reference">
+    <div class="formula-drawer-head">
+      <div style="font-weight:700; font-size:1rem;"><i class="fa-solid fa-book-open" style="color:var(--physics);"></i> Formulas &amp; Constants</div>
+      <button type="button" class="btn btn-outline" id="btn-close-formulas" style="padding:5px 10px; font-size:0.8rem;">Close</button>
+    </div>
+    <div class="formula-drawer-body">
+      <div class="formula-group">
+        <h4>Calculus &amp; Algebra</h4>
+        <div class="formula-row"><strong>Quadratic</strong><span>x = (−b ± √(b² − 4ac)) / 2a</span></div>
+        <div class="formula-row"><strong>Power Rule</strong><span>d/dx(xⁿ) = n·xⁿ⁻¹</span></div>
+        <div class="formula-row"><strong>Product Rule</strong><span>(fg)' = f'g + fg'</span></div>
+        <div class="formula-row"><strong>Chain Rule</strong><span>d/dx f(g(x)) = f'(g(x))·g'(x)</span></div>
+        <div class="formula-row"><strong>Integral Power</strong><span>∫ xⁿ dx = xⁿ⁺¹/(n+1) + C</span></div>
+      </div>
+      <div class="formula-group">
+        <h4>Physics (Kinematics &amp; Energy)</h4>
+        <div class="formula-row"><strong>Velocity</strong><span>v = v₀ + a·t</span></div>
+        <div class="formula-row"><strong>Position</strong><span>Δx = v₀t + ½at²</span></div>
+        <div class="formula-row"><strong>Newton's 2nd</strong><span>F_net = m·a</span></div>
+        <div class="formula-row"><strong>Kinetic Energy</strong><span>K = ½mv²</span></div>
+        <div class="formula-row"><strong>Work-Energy</strong><span>W_net = ΔK</span></div>
+      </div>
+      <div class="formula-group">
+        <h4>Chemistry &amp; Solutions</h4>
+        <div class="formula-row"><strong>Ideal Gas Law</strong><span>PV = nRT</span></div>
+        <div class="formula-row"><strong>Molarity</strong><span>M = n / V (mol/L)</span></div>
+        <div class="formula-row"><strong>Dilution</strong><span>M₁V₁ = M₂V₂</span></div>
+        <div class="formula-row"><strong>pH Definition</strong><span>pH = −log[H⁺]</span></div>
+      </div>
+      <div class="formula-group">
+        <h4>SI Constants</h4>
+        <div class="formula-row"><strong>g (Earth)</strong><span>9.81 m/s²</span></div>
+        <div class="formula-row"><strong>c (Light)</strong><span>2.998 × 10⁸ m/s</span></div>
+        <div class="formula-row"><strong>R (Gas)</strong><span>0.08206 L·atm/(mol·K)</span></div>
+        <div class="formula-row"><strong>N_A (Avogadro)</strong><span>6.022 × 10²³ mol⁻¹</span></div>
+        <div class="formula-row"><strong>h (Planck)</strong><span>6.626 × 10⁻³⁴ J·s</span></div>
+      </div>
+    </div>
+  </aside>
+
   <!-- STATUS TOAST -->
   <div class="status-toast" id="status-toast"></div>
 
@@ -1861,9 +1756,7 @@
     }
 
     function normalizePromptKey(parts) {
-      return parts
-        .map(p => String(p || "").trim().toLowerCase().replace(/\s+/g, " "))
-        .join("::");
+      return parts.map(p => String(p || "").trim().toLowerCase().replace(/\s+/g, " ")).join("::");
     }
 
     function readPromptCache(cacheKey) {
@@ -1873,9 +1766,7 @@
         const list = JSON.parse(raw);
         if (!Array.isArray(list)) return null;
         return list.find(entry => entry && entry.key === cacheKey) || null;
-      } catch (e) {
-        return null;
-      }
+      } catch (e) { return null; }
     }
 
     function writePromptCache(cacheKey, payload) {
@@ -1883,33 +1774,28 @@
         const raw = localStorage.getItem(PROMPT_CACHE_KEY);
         const list = raw ? JSON.parse(raw) : [];
         const filtered = Array.isArray(list) ? list.filter(entry => entry && entry.key !== cacheKey) : [];
-        filtered.unshift({
-          key: cacheKey,
-          data: payload.data,
-          image: null,
-          imageSearched: Boolean(payload.imageSearched),
-          savedAt: Date.now()
-        });
+        filtered.unshift({ key: cacheKey, data: payload.data, image: null, imageSearched: Boolean(payload.imageSearched), savedAt: Date.now() });
         localStorage.setItem(PROMPT_CACHE_KEY, JSON.stringify(filtered.slice(0, PROMPT_CACHE_MAX)));
-      } catch (e) {
-        // Ignore storage quota errors safely
-      }
+      } catch (e) {}
     }
 
     function buildDiagramGenerationPrompt(topicText, subject) {
-      const cleanTopic = String(topicText || "").trim();
-      const cleanSub = String(subject || "STEM").trim();
-      return (
-        "Clean, high-resolution educational diagram on a solid white background for a " +
-        cleanSub +
-        " handout illustrating: " +
-        cleanTopic +
-        ". Use crisp dark lines, clear high-contrast labels, accurate scientific/mathematical structure, and no cluttered background."
-      );
+      return "Clean, high-resolution educational diagram on a solid white background for a " +
+        String(subject || "STEM").trim() + " handout illustrating: " + String(topicText || "").trim() +
+        ". Use crisp dark lines, clear high-contrast labels, accurate scientific/mathematical structure, and no cluttered background.";
     }
 
     document.addEventListener("DOMContentLoaded", function() {
       try {
+        /* Formula Drawer Controls */
+        const openFormulas = () => document.body.classList.add('formula-drawer-open');
+        const closeFormulas = () => document.body.classList.remove('formula-drawer-open');
+        document.getElementById('btn-open-formulas')?.addEventListener('click', openFormulas);
+        document.getElementById('btn-open-formulas-desktop')?.addEventListener('click', openFormulas);
+        document.getElementById('btn-open-formulas-mobile')?.addEventListener('click', openFormulas);
+        document.getElementById('btn-close-formulas')?.addEventListener('click', closeFormulas);
+        document.getElementById('formula-backdrop')?.addEventListener('click', closeFormulas);
+
         const themeBtn = document.getElementById('btn-theme-toggle');
         const themeIcon = document.getElementById('theme-icon');
         const themeLabel = document.getElementById('theme-label');
@@ -1928,9 +1814,7 @@
         }
 
         applyTheme(localStorage.getItem('sigmaatom_theme') || 'light');
-        themeBtn.addEventListener('click', () => {
-          applyTheme(document.body.classList.contains('dark-mode') ? 'light' : 'dark');
-        });
+        themeBtn.addEventListener('click', () => applyTheme(document.body.classList.contains('dark-mode') ? 'light' : 'dark'));
 
         const mobileNavBtn = document.getElementById('btn-mobile-nav');
         const mobileNavLabel = document.getElementById('mobile-nav-label');
@@ -1976,6 +1860,7 @@
         const actionButtons = [
           document.getElementById('btn-lesson'),
           document.getElementById('btn-practice'),
+          document.getElementById('btn-cram'),
           document.getElementById('btn-solve-hw'),
           document.getElementById('btn-gen-path'),
           document.getElementById('btn-gen-quiz'),
@@ -1984,9 +1869,7 @@
 
         function setRequestBusy(busy) {
           isRequestInFlight = busy;
-          actionButtons.forEach(btn => {
-            btn.disabled = busy;
-          });
+          actionButtons.forEach(btn => { btn.disabled = busy; });
         }
 
         function showConfirmModal(message, options) {
@@ -2003,16 +1886,10 @@
           msgEl.textContent = message;
           cancelBtn.textContent = opts.cancelText || 'Keep OFF';
           okBtn.textContent = opts.okText || 'Turn ON Anyway';
-
-          if (hasThreeChoices) {
-            extraBtn.style.display = 'inline-flex';
-            extraBtn.textContent = opts.extraText;
-          } else {
-            extraBtn.style.display = 'none';
-          }
+          extraBtn.style.display = hasThreeChoices ? 'inline-flex' : 'none';
+          if (hasThreeChoices) extraBtn.textContent = opts.extraText;
 
           backdrop.style.display = 'flex';
-
           return new Promise(resolve => {
             function cleanup(result) {
               backdrop.style.display = 'none';
@@ -2026,9 +1903,7 @@
             function onOk() { cleanup(hasThreeChoices ? 'recreate' : true); }
             function onExtra() { cleanup('reload'); }
             function onCancel() { cleanup(hasThreeChoices ? 'cancel' : false); }
-            function onBackdrop(e) {
-              if (e.target === backdrop) cleanup(hasThreeChoices ? 'cancel' : false);
-            }
+            function onBackdrop(e) { if (e.target === backdrop) cleanup(hasThreeChoices ? 'cancel' : false); }
 
             okBtn.addEventListener('click', onOk);
             cancelBtn.addEventListener('click', onCancel);
@@ -2043,20 +1918,12 @@
             return { action: "busy" };
           }
           const hit = cacheKey ? readPromptCache(cacheKey) : null;
-          if (!hit || !hit.data) {
-            return { action: "fresh", cachedEntry: null };
-          }
+          if (!hit || !hit.data) return { action: "fresh", cachedEntry: null };
 
           const choice = await showConfirmModal(
             "You already generated this " + (itemLabel || "item") + " earlier. Reload the saved text or recreate it?",
-            {
-              title: "Saved Result Found",
-              cancelText: "Cancel",
-              extraText: "Reload Old",
-              okText: "Recreate"
-            }
+            { title: "Saved Result Found", cancelText: "Cancel", extraText: "Reload Old", okText: "Recreate" }
           );
-
           if (choice === "cancel") return { action: "cancel" };
           if (choice === "reload") return { action: "reload", cachedEntry: hit };
           return { action: "recreate", cachedEntry: hit };
@@ -2107,9 +1974,7 @@
 
         function openFullscreenDoc(elementId, docTitle, filename) {
           const el = document.getElementById(elementId);
-          if (!el || el.style.display === 'none') {
-            return showToast("Generate a lesson or solution first.");
-          }
+          if (!el || el.style.display === 'none') return showToast("Generate a lesson or solution first.");
           activeFsElementId = elementId;
           activeFsFilename = filename || docTitle || 'SigmaAtom_Handout';
           fsTitle.innerHTML = '<i class="fa-solid fa-expand"></i> ' + escapeHtml(docTitle || 'Full Screen Handout');
@@ -2119,20 +1984,10 @@
           fsBody.appendChild(clone);
           fsBackdrop.style.display = 'flex';
         }
-
-        function closeFullscreenDoc() {
-          fsBackdrop.style.display = 'none';
-          fsBody.innerHTML = '';
-          activeFsElementId = null;
-        }
-
+        function closeFullscreenDoc() { fsBackdrop.style.display = 'none'; fsBody.innerHTML = ''; activeFsElementId = null; }
         document.getElementById('sigma-fs-close').addEventListener('click', closeFullscreenDoc);
-        fsBackdrop.addEventListener('click', e => {
-          if (e.target === fsBackdrop) closeFullscreenDoc();
-        });
-        document.getElementById('sigma-fs-download-pdf').addEventListener('click', () => {
-          if (activeFsElementId) exportCleanPDF(activeFsElementId, activeFsFilename);
-        });
+        fsBackdrop.addEventListener('click', e => { if (e.target === fsBackdrop) closeFullscreenDoc(); });
+        document.getElementById('sigma-fs-download-pdf').addEventListener('click', () => { if (activeFsElementId) exportCleanPDF(activeFsElementId, activeFsFilename); });
 
         function looksNonGraphingOrChemistry(subject, text) {
           const combined = ((subject || "") + " " + (text || "")).toLowerCase();
@@ -2145,16 +2000,13 @@
         const animToggle = document.getElementById('toggle-animation');
         if (animToggle) animToggle.checked = false;
 
-        if (animToggle) {
-          animToggle.addEventListener('change', async () => {
-            if (!animToggle.checked) return;
-            const userText = studioInput.value.trim();
-            if (looksNonGraphingOrChemistry(currentSubject, userText)) {
-              const ok = await showConfirmModal(ANIMATION_WARNING_TEXT);
-              if (!ok) animToggle.checked = false;
-            }
-          });
-        }
+        animToggle?.addEventListener('change', async () => {
+          if (!animToggle.checked) return;
+          if (looksNonGraphingOrChemistry(currentSubject, studioInput.value.trim())) {
+            const ok = await showConfirmModal(ANIMATION_WARNING_TEXT);
+            if (!ok) animToggle.checked = false;
+          }
+        });
 
         function populatePresets(clearInput) {
           const list = presetsBySubject[currentSubject] || [];
@@ -2181,10 +2033,7 @@
             populatePresets(false);
           });
         });
-
-        topicSelect.addEventListener('change', () => {
-          if (topicSelect.value) studioInput.value = topicSelect.value;
-        });
+        topicSelect.addEventListener('change', () => { if (topicSelect.value) studioInput.value = topicSelect.value; });
         populatePresets(true);
 
         /* RK4 Simulation Engine */
@@ -2196,22 +2045,14 @@
         const rk4P2 = document.getElementById('rk4-p2');
         const rk4P3 = document.getElementById('rk4-p3');
 
-        let rk4Paused = false;
-        let N = 2;
-        let bobMass = 10;
-        let grav = 9.8;
-        let angles = [];
-        let omegas = [];
-        let trail = [];
-        let bodies = [];
+        let rk4Paused = false, N = 2, bobMass = 10, grav = 9.8, angles = [], omegas = [], trail = [], bodies = [];
 
         function initNPendulum(nLinks) {
           N = Math.max(1, Math.min(4, nLinks));
           rk4P1.value = N;
           const names = ["", "Single", "Double", "Triple", "Quadruple"];
           document.getElementById('rk4-lbl1').innerHTML = 'Pendulum Links (N): <span id="rk4-val1">' + N + '</span> (' + names[N] + ')';
-          angles = [];
-          omegas = [];
+          angles = []; omegas = [];
           for (let i = 0; i < N; i++) {
             angles.push(Math.PI / 1.45 + (i * 0.22) + (Math.random() - 0.5) * 0.12);
             omegas.push(0);
@@ -2232,9 +2073,7 @@
           const M = A.map((row, i) => [...row, b[i]]);
           for (let i = 0; i < n; i++) {
             let maxRow = i;
-            for (let k = i + 1; k < n; k++) {
-              if (Math.abs(M[k][i]) > Math.abs(M[maxRow][i])) maxRow = k;
-            }
+            for (let k = i + 1; k < n; k++) if (Math.abs(M[k][i]) > Math.abs(M[maxRow][i])) maxRow = k;
             [M[i], M[maxRow]] = [M[maxRow], M[i]];
             for (let k = i + 1; k < n; k++) {
               const factor = M[k][i] / M[i][i];
@@ -2260,30 +2099,20 @@
             for (let j = 0; j < N; j++) {
               const massFactor = (N - Math.max(i, j)) * bobMass;
               A[i][j] = massFactor * L * Math.cos(th[i] - th[j]);
-              if (i !== j) {
-                b[i] -= massFactor * L * w[j] * w[j] * Math.sin(th[i] - th[j]);
-              }
+              if (i !== j) b[i] -= massFactor * L * w[j] * w[j] * Math.sin(th[i] - th[j]);
             }
           }
           return solveLinearSystem(A, b);
         }
 
         function stepNPendulumRK4(dt) {
-          const k1_th = [...omegas];
-          const k1_w = computeNPendulumAccel(angles, omegas);
-          const th2 = angles.map((a, i) => a + 0.5 * dt * k1_th[i]);
-          const w2 = omegas.map((w, i) => w + 0.5 * dt * k1_w[i]);
-          const k2_th = [...w2];
-          const k2_w = computeNPendulumAccel(th2, w2);
-          const th3 = angles.map((a, i) => a + 0.5 * dt * k2_th[i]);
-          const w3 = omegas.map((w, i) => w + 0.5 * dt * k2_w[i]);
-          const k3_th = [...w3];
-          const k3_w = computeNPendulumAccel(th3, w3);
-          const th4 = angles.map((a, i) => a + dt * k3_th[i]);
-          const w4 = omegas.map((w, i) => w + dt * k3_w[i]);
-          const k4_th = [...w4];
-          const k4_w = computeNPendulumAccel(th4, w4);
-
+          const k1_th = [...omegas], k1_w = computeNPendulumAccel(angles, omegas);
+          const th2 = angles.map((a, i) => a + 0.5 * dt * k1_th[i]), w2 = omegas.map((w, i) => w + 0.5 * dt * k1_w[i]);
+          const k2_th = [...w2], k2_w = computeNPendulumAccel(th2, w2);
+          const th3 = angles.map((a, i) => a + 0.5 * dt * k2_th[i]), w3 = omegas.map((w, i) => w + 0.5 * dt * k2_w[i]);
+          const k3_th = [...w3], k3_w = computeNPendulumAccel(th3, w3);
+          const th4 = angles.map((a, i) => a + dt * k3_th[i]), w4 = omegas.map((w, i) => w + dt * k3_w[i]);
+          const k4_th = [...w4], k4_w = computeNPendulumAccel(th4, w4);
           for (let i = 0; i < N; i++) {
             angles[i] += (dt / 6) * (k1_th[i] + 2 * k2_th[i] + 2 * k3_th[i] + k4_th[i]);
             omegas[i] += (dt / 6) * (k1_w[i] + 2 * k2_w[i] + 2 * k3_w[i] + k4_w[i]);
@@ -2293,24 +2122,18 @@
         function stepOrbit(dt) {
           const G = 0.65;
           for (let i = 0; i < bodies.length; i++) {
-            let ax = 0;
-            let ay = 0;
+            let ax = 0, ay = 0;
             for (let j = 0; j < bodies.length; j++) {
               if (i === j) continue;
-              const dx = bodies[j].x - bodies[i].x;
-              const dy = bodies[j].y - bodies[i].y;
-              const distSq = dx * dx + dy * dy + 400;
-              const dist = Math.sqrt(distSq);
+              const dx = bodies[j].x - bodies[i].x, dy = bodies[j].y - bodies[i].y;
+              const distSq = dx * dx + dy * dy + 400, dist = Math.sqrt(distSq);
               const f = (G * bodies[j].m) / distSq;
-              ax += f * (dx / dist);
-              ay += f * (dy / dist);
+              ax += f * (dx / dist); ay += f * (dy / dist);
             }
-            bodies[i].vx += ax * dt;
-            bodies[i].vy += ay * dt;
+            bodies[i].vx += ax * dt; bodies[i].vy += ay * dt;
           }
           bodies.forEach(b => {
-            b.x += b.vx * dt;
-            b.y += b.vy * dt;
+            b.x += b.vx * dt; b.y += b.vy * dt;
             b.trail.push({ x: b.x, y: b.y });
             if (b.trail.length > 110) b.trail.shift();
           });
@@ -2324,109 +2147,91 @@
 
             if (mode === 'rk4-pendulum') {
               for (let s = 0; s < 4; s++) stepNPendulumRK4(0.05);
-              const cx = rk4Canvas.width / 2;
-              const cy = 90;
-              const L = 240 / N;
-              let curX = cx;
-              let curY = cy;
+              const cx = rk4Canvas.width / 2, cy = 90, L = 240 / N;
+              let curX = cx, curY = cy;
               const pts = [{ x: cx, y: cy }];
-
-              for (let i = 0; i < N; i++) {
-                curX += L * Math.sin(angles[i]);
-                curY += L * Math.cos(angles[i]);
-                pts.push({ x: curX, y: curY });
-              }
-
+              for (let i = 0; i < N; i++) { curX += L * Math.sin(angles[i]); curY += L * Math.cos(angles[i]); pts.push({ x: curX, y: curY }); }
               trail.push({ x: curX, y: curY });
               if (trail.length > 150) trail.shift();
-
               if (trail.length > 1) {
-                rk4Ctx.beginPath();
-                rk4Ctx.moveTo(trail[0].x, trail[0].y);
+                rk4Ctx.beginPath(); rk4Ctx.moveTo(trail[0].x, trail[0].y);
                 for (let i = 1; i < trail.length; i++) rk4Ctx.lineTo(trail[i].x, trail[i].y);
-                rk4Ctx.strokeStyle = '#38bdf8';
-                rk4Ctx.lineWidth = 2.5;
-                rk4Ctx.stroke();
+                rk4Ctx.strokeStyle = '#38bdf8'; rk4Ctx.lineWidth = 2.5; rk4Ctx.stroke();
               }
-
-              rk4Ctx.strokeStyle = '#e2e8f0';
-              rk4Ctx.lineWidth = 3;
-              rk4Ctx.beginPath();
-              rk4Ctx.moveTo(pts[0].x, pts[0].y);
+              rk4Ctx.strokeStyle = '#e2e8f0'; rk4Ctx.lineWidth = 3;
+              rk4Ctx.beginPath(); rk4Ctx.moveTo(pts[0].x, pts[0].y);
               for (let i = 1; i < pts.length; i++) rk4Ctx.lineTo(pts[i].x, pts[i].y);
               rk4Ctx.stroke();
-
               const colors = ['#94a3b8', '#22c55e', '#ec4899', '#38bdf8', '#f59e0b'];
               pts.forEach((p, idx) => {
                 rk4Ctx.fillStyle = colors[idx % colors.length];
-                rk4Ctx.beginPath();
-                rk4Ctx.arc(p.x, p.y, idx === 0 ? 6 : 7 + bobMass * 0.3, 0, Math.PI * 2);
-                rk4Ctx.fill();
+                rk4Ctx.beginPath(); rk4Ctx.arc(p.x, p.y, idx === 0 ? 6 : 7 + bobMass * 0.3, 0, Math.PI * 2); rk4Ctx.fill();
               });
-
-              rk4Ctx.fillStyle = '#e2e8f0';
-              rk4Ctx.font = '13px JetBrains Mono';
+              rk4Ctx.fillStyle = '#e2e8f0'; rk4Ctx.font = '13px JetBrains Mono';
               rk4Ctx.fillText('Lagrangian RK4 Solver | Links N = ' + N + ' | m = ' + bobMass + ' kg | g = ' + grav.toFixed(1) + ' m/s²', 20, 26);
             } else if (mode === 'rk4-orbit') {
               for (let s = 0; s < 3; s++) stepOrbit(0.45);
-              const cx = rk4Canvas.width / 2;
-              const cy = rk4Canvas.height / 2;
+              const cx = rk4Canvas.width / 2, cy = rk4Canvas.height / 2;
               bodies.forEach(b => {
                 if (b.trail.length > 1) {
-                  rk4Ctx.beginPath();
-                  rk4Ctx.moveTo(cx + b.trail[0].x, cy + b.trail[0].y);
+                  rk4Ctx.beginPath(); rk4Ctx.moveTo(cx + b.trail[0].x, cy + b.trail[0].y);
                   for (let i = 1; i < b.trail.length; i++) rk4Ctx.lineTo(cx + b.trail[i].x, cy + b.trail[i].y);
-                  rk4Ctx.strokeStyle = b.color;
-                  rk4Ctx.lineWidth = 2;
-                  rk4Ctx.stroke();
+                  rk4Ctx.strokeStyle = b.color; rk4Ctx.lineWidth = 2; rk4Ctx.stroke();
                 }
                 rk4Ctx.fillStyle = b.color;
-                rk4Ctx.beginPath();
-                rk4Ctx.arc(cx + b.x, cy + b.y, b.m > 500 ? 12 : 7, 0, Math.PI * 2);
-                rk4Ctx.fill();
+                rk4Ctx.beginPath(); rk4Ctx.arc(cx + b.x, cy + b.y, b.m > 500 ? 12 : 7, 0, Math.PI * 2); rk4Ctx.fill();
               });
-              rk4Ctx.fillStyle = '#e2e8f0';
-              rk4Ctx.font = '13px JetBrains Mono';
+              rk4Ctx.fillStyle = '#e2e8f0'; rk4Ctx.font = '13px JetBrains Mono';
               rk4Ctx.fillText('Three-Body Gravitational Chaos Simulation (Newtonian RK4)', 20, 26);
             }
           }
           requestAnimationFrame(animateRK4);
         }
 
-        initNPendulum(2);
-        initOrbit();
-        animateRK4();
+        initNPendulum(2); initOrbit(); animateRK4();
 
         rk4P1.addEventListener('input', () => initNPendulum(parseInt(rk4P1.value, 10)));
-        rk4P2.addEventListener('input', () => {
-          bobMass = +rk4P2.value;
-          document.getElementById('rk4-val2').textContent = bobMass;
-        });
-        rk4P3.addEventListener('input', () => {
-          grav = +rk4P3.value;
-          document.getElementById('rk4-val3').textContent = grav.toFixed(1);
-        });
-        document.getElementById('btn-rk4-reset').addEventListener('click', () => {
-          if (simModeSelect.value === 'rk4-orbit') initOrbit();
-          else initNPendulum(N);
-        });
-        document.getElementById('btn-rk4-pause').addEventListener('click', () => {
-          rk4Paused = !rk4Paused;
+        rk4P2.addEventListener('input', () => { bobMass = +rk4P2.value; document.getElementById('rk4-val2').textContent = bobMass; });
+        rk4P3.addEventListener('input', () => { grav = +rk4P3.value; document.getElementById('rk4-val3').textContent = grav.toFixed(1); });
+        document.getElementById('btn-rk4-reset').addEventListener('click', () => { if (simModeSelect.value === 'rk4-orbit') initOrbit(); else initNPendulum(N); });
+        document.getElementById('btn-rk4-pause').addEventListener('click', () => { rk4Paused = !rk4Paused; });
+
+        /* Try This Chips */
+        document.querySelectorAll('.try-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const p = chip.getAttribute('data-preset');
+            rk4Paused = false;
+            if (p === 'chaos') {
+              switchVisualEngine('rk4-pendulum', 'Triple Pendulum (N = 3) Chaotic Simulation');
+              initNPendulum(3);
+              grav = 9.8; rk4P3.value = 9.8; document.getElementById('rk4-val3').textContent = '9.8';
+            } else if (p === 'low-g') {
+              switchVisualEngine('rk4-pendulum', 'Double Pendulum in Low Gravity (g = 2.4 m/s²)');
+              initNPendulum(2);
+              grav = 2.4; rk4P3.value = 2.4; document.getElementById('rk4-val3').textContent = '2.4';
+            } else if (p === 'orbit') {
+              switchVisualEngine('rk4-orbit', 'Three-Body Gravitational Orbit Simulation');
+            } else if (p === 'tangent') {
+              switchVisualEngine('desmos', 'Animated Derivative Tangent Line (Drag or Play t)');
+              setDesmosExprs([
+                { latex: 'f(x) = x^2' },
+                { latex: 't = 1', sliderBounds: { min: -3, max: 3, step: 0.05 }, playing: true },
+                { latex: "y = f(t) + f'(t)(x - t)", color: '#dc2626' },
+                { latex: '(t, f(t))', color: '#0284c7' }
+              ], { left: -4, right: 4, bottom: -3, top: 9 });
+            }
+          });
         });
 
         /* Desmos Helpers */
-        let studioCalc = null;
-        let fullCalc = null;
+        let studioCalc = null, fullCalc = null;
 
         function ensureStudioCalc() {
           if (!studioCalc && window.Desmos && typeof Desmos.GraphingCalculator === 'function') {
             const el = document.getElementById('desmos-studio-calc');
             if (el) {
-              try {
-                studioCalc = Desmos.GraphingCalculator(el, { expressions: true, settingsMenu: true });
-              } catch (e) {
-                studioCalc = null;
-              }
+              try { studioCalc = Desmos.GraphingCalculator(el, { expressions: true, settingsMenu: true }); }
+              catch (e) { studioCalc = null; }
             }
           }
           return studioCalc;
@@ -2451,9 +2256,7 @@
         }
 
         simModeSelect.addEventListener('change', () => switchVisualEngine(simModeSelect.value));
-        document.getElementById('btn-close-sim').addEventListener('click', () => {
-          simCard.style.display = 'none';
-        });
+        document.getElementById('btn-close-sim').addEventListener('click', () => { simCard.style.display = 'none'; });
 
         document.getElementById('btn-toggle-sim').addEventListener('click', async () => {
           if (simCard.style.display === 'none') {
@@ -2477,9 +2280,7 @@
             exprs.forEach((item, idx) => {
               const latexStr = typeof item === 'string' ? item : item.latex;
               c.setExpression({
-                id: 'm_' + idx,
-                latex: latexStr,
-                color: item.color || undefined,
+                id: 'm_' + idx, latex: latexStr, color: item.color || undefined,
                 sliderBounds: item.sliderBounds || undefined,
                 playing: item.playing !== undefined ? item.playing : /^t\s*=/.test(latexStr)
               });
@@ -2491,106 +2292,35 @@
         function cleanDesmosLines(rawText) {
           const match = rawText.match(/\[DESMOS\]([\s\S]*?)\[\/DESMOS\]/i);
           if (!match) return [];
-          return match[1]
-            .split('\n')
-            .map(line => line.replace(/^\s*[-*•\d.)]+\s*/, '').replace(/`/g, '').replace(/\$/g, '').trim())
-            .filter(line => line.length > 0 && (line.includes('=') || line.includes('(') || line.includes('\\')));
+          return match[1].split('\n').map(line => line.replace(/^\s*[-*•\d.)]+\s*/, '').replace(/`/g, '').replace(/\$/g, '').trim()).filter(line => line.length > 0 && (line.includes('=') || line.includes('(') || line.includes('\\')));
         }
 
         function matchPresetSimulation(promptText) {
           const q = promptText.toLowerCase();
-
-          if (q.includes('quadruple pendulum') || q.includes('4-link pendulum')) {
-            switchVisualEngine('rk4-pendulum', 'Quadruple Pendulum (N = 4) Chaotic Simulation');
-            initNPendulum(4);
-            return true;
-          }
-          if (q.includes('triple pendulum') || q.includes('3-link pendulum')) {
-            switchVisualEngine('rk4-pendulum', 'Triple Pendulum (N = 3) Chaotic Simulation');
-            initNPendulum(3);
-            return true;
-          }
-          if (q.includes('double pendulum') || q.includes('2-link pendulum')) {
-            switchVisualEngine('rk4-pendulum', 'Double Pendulum (N = 2) Chaotic Simulation');
-            initNPendulum(2);
-            return true;
-          }
-          if (q.includes('pendulum')) {
-            switchVisualEngine('rk4-pendulum', 'Simple Pendulum (N = 1) Harmonic Simulation');
-            initNPendulum(1);
-            return true;
-          }
-          if (q.includes('three-body') || q.includes('3-body') || q.includes('orbit')) {
-            switchVisualEngine('rk4-orbit', 'Three-Body Gravitational Orbit Simulation');
-            return true;
-          }
+          if (q.includes('quadruple pendulum') || q.includes('4-link pendulum')) { switchVisualEngine('rk4-pendulum', 'Quadruple Pendulum (N = 4) Chaotic Simulation'); initNPendulum(4); return true; }
+          if (q.includes('triple pendulum') || q.includes('3-link pendulum')) { switchVisualEngine('rk4-pendulum', 'Triple Pendulum (N = 3) Chaotic Simulation'); initNPendulum(3); return true; }
+          if (q.includes('double pendulum') || q.includes('2-link pendulum')) { switchVisualEngine('rk4-pendulum', 'Double Pendulum (N = 2) Chaotic Simulation'); initNPendulum(2); return true; }
+          if (q.includes('pendulum')) { switchVisualEngine('rk4-pendulum', 'Simple Pendulum (N = 1) Harmonic Simulation'); initNPendulum(1); return true; }
+          if (q.includes('three-body') || q.includes('3-body') || q.includes('orbit')) { switchVisualEngine('rk4-orbit', 'Three-Body Gravitational Orbit Simulation'); return true; }
           if (q.includes('tangent') || q.includes('derivative')) {
             switchVisualEngine('desmos', 'Animated Derivative Tangent Line (Drag or Play t)');
-            setDesmosExprs([
-              { latex: 'f(x) = x^2' },
-              { latex: 't = 1', sliderBounds: { min: -3, max: 3, step: 0.05 }, playing: true },
-              { latex: "y = f(t) + f'(t)(x - t)", color: '#dc2626' },
-              { latex: '(t, f(t))', color: '#0284c7' }
-            ], { left: -4, right: 4, bottom: -3, top: 9 });
+            setDesmosExprs([{ latex: 'f(x) = x^2' }, { latex: 't = 1', sliderBounds: { min: -3, max: 3, step: 0.05 }, playing: true }, { latex: "y = f(t) + f'(t)(x - t)", color: '#dc2626' }, { latex: '(t, f(t))', color: '#0284c7' }], { left: -4, right: 4, bottom: -3, top: 9 });
             return true;
           }
           if (q.includes('projectile')) {
             switchVisualEngine('desmos', 'Animated 2D Projectile Trajectory');
-            setDesmosExprs([
-              { latex: 'v_0 = 32', sliderBounds: { min: 5, max: 60, step: 1 } },
-              { latex: 'a = 45', sliderBounds: { min: 5, max: 85, step: 1 } },
-              { latex: 't = 0', sliderBounds: { min: 0, max: 6, step: 0.05 }, playing: true },
-              { latex: 'y = x\\tan(a\\pi/180) - \\frac{9.8 x^2}{2(v_0\\cos(a\\pi/180))^2} \\{y \\ge 0\\}', color: '#0284c7' },
-              { latex: '(v_0\\cos(a\\pi/180)t, v_0\\sin(a\\pi/180)t - 4.9t^2)', color: '#dc2626' }
-            ], { left: -5, right: 115, bottom: -8, top: 65 });
+            setDesmosExprs([{ latex: 'v_0 = 32', sliderBounds: { min: 5, max: 60, step: 1 } }, { latex: 'a = 45', sliderBounds: { min: 5, max: 85, step: 1 } }, { latex: 't = 0', sliderBounds: { min: 0, max: 6, step: 0.05 }, playing: true }, { latex: 'y = x\\tan(a\\pi/180) - \\frac{9.8 x^2}{2(v_0\\cos(a\\pi/180))^2} \\{y \\ge 0\\}', color: '#0284c7' }, { latex: '(v_0\\cos(a\\pi/180)t, v_0\\sin(a\\pi/180)t - 4.9t^2)', color: '#dc2626' }], { left: -5, right: 115, bottom: -8, top: 65 });
             return true;
           }
-          if (q.includes('wave') || q.includes('trig') || q.includes('sine') || q.includes('cosine')) {
-            switchVisualEngine('desmos', 'Animated Wave Interference & Trig Graph');
-            setDesmosExprs([
-              { latex: 'f_1 = 2.0', sliderBounds: { min: 0.5, max: 5, step: 0.1 } },
-              { latex: 'f_2 = 2.4', sliderBounds: { min: 0.5, max: 5, step: 0.1 } },
-              { latex: 't = 0', sliderBounds: { min: 0, max: 20, step: 0.05 }, playing: true },
-              { latex: 'y = \\sin(f_1 x - 3t) + \\sin(f_2 x - 3t)', color: '#16a34a' }
-            ], { left: 0, right: 18, bottom: -3.5, top: 3.5 });
-            return true;
-          }
-          if (q.includes('titration') || q.includes('ph')) {
-            switchVisualEngine('desmos', 'Acid–Base Titration Curve');
-            setDesmosExprs([
-              { latex: 'V_e = 25', sliderBounds: { min: 10, max: 40, step: 1 } },
-              { latex: 'y = 7 + \\frac{14}{\\pi}\\arctan(0.6(x - V_e)) \\{0 \\le x \\le 50\\}', color: '#4338ca' },
-              { latex: '(V_e, 7)', color: '#16a34a' }
-            ], { left: -2, right: 55, bottom: -1, top: 15 });
-            return true;
-          }
-          if (q.includes('kinetics') || q.includes('rate')) {
-            switchVisualEngine('desmos', 'Animated First-Order Reaction Kinetics');
-            setDesmosExprs([
-              { latex: 'k = 0.45', sliderBounds: { min: 0.1, max: 1.5, step: 0.05 } },
-              { latex: 't = 0', sliderBounds: { min: 0, max: 10, step: 0.05 }, playing: true },
-              { latex: 'y = e^{-kx} \\{x \\ge 0\\}', color: '#4338ca' },
-              { latex: '(t, e^{-kt})', color: '#0284c7' }
-            ], { left: -0.5, right: 10, bottom: -0.1, top: 1.2 });
-            return true;
-          }
-
           return false;
         }
 
         function maybeShowSimulation(promptText, rawAiReply) {
-          if (!animToggle || !animToggle.checked) {
-            simCard.style.display = 'none';
-            return false;
-          }
+          if (!animToggle || !animToggle.checked) { simCard.style.display = 'none'; return false; }
           if (matchPresetSimulation(promptText)) return true;
           if (rawAiReply) {
             const lines = cleanDesmosLines(rawAiReply);
-            if (lines.length > 0) {
-              switchVisualEngine('desmos', 'Animated Desmos Model: ' + promptText.slice(0, 42));
-              setDesmosExprs(lines);
-              return true;
-            }
+            if (lines.length > 0) { switchVisualEngine('desmos', 'Animated Desmos Model: ' + promptText.slice(0, 42)); setDesmosExprs(lines); return true; }
           }
           simCard.style.display = 'none';
           return false;
@@ -2611,9 +2341,7 @@
                 fullCalc = Desmos.GraphingCalculator(document.getElementById('desmos-full-calc'), { expressions: true, settingsMenu: true });
                 fullCalc.setExpression({ id: 'g1', latex: 'y = x^2 - 4' });
                 fullCalc.setExpression({ id: 'g2', latex: 'y = 2x - 1' });
-              } catch (e) {
-                fullCalc = null;
-              }
+              } catch (e) { fullCalc = null; }
             }
             if (tabId === 'binder') renderBinder();
           });
@@ -2621,17 +2349,23 @@
 
         /* Homework Mode & Symbol Bar */
         const modeStepBtn = document.getElementById('mode-step');
+        const modeMistakeBtn = document.getElementById('mode-mistake');
         const modeSimpleBtn = document.getElementById('mode-simple');
-        modeStepBtn.addEventListener('click', () => {
-          hwMode = 'step';
-          modeStepBtn.classList.add('selected');
-          modeSimpleBtn.classList.remove('selected');
-        });
-        modeSimpleBtn.addEventListener('click', () => {
-          hwMode = 'simple';
-          modeSimpleBtn.classList.add('selected');
-          modeStepBtn.classList.remove('selected');
-        });
+        const attemptWrap = document.getElementById('hw-attempt-wrap');
+        const solveBtnLabel = document.getElementById('btn-solve-hw-label');
+
+        function setHwMode(mode) {
+          hwMode = mode;
+          [modeStepBtn, modeMistakeBtn, modeSimpleBtn].forEach(b => b.classList.remove('selected'));
+          if (mode === 'step') modeStepBtn.classList.add('selected');
+          else if (mode === 'mistake') modeMistakeBtn.classList.add('selected');
+          else modeSimpleBtn.classList.add('selected');
+          attemptWrap.style.display = mode === 'mistake' ? 'block' : 'none';
+          solveBtnLabel.textContent = mode === 'mistake' ? 'Check My Mistake' : 'Solve Homework';
+        }
+        modeStepBtn.addEventListener('click', () => setHwMode('step'));
+        modeMistakeBtn.addEventListener('click', () => setHwMode('mistake'));
+        modeSimpleBtn.addEventListener('click', () => setHwMode('simple'));
 
         const hwInput = document.getElementById('hw-input');
         document.querySelectorAll('.sym-btn').forEach(btn => {
@@ -2646,79 +2380,42 @@
 
         function clearHwImage() {
           hwImagePayload = null;
-          const preview = document.getElementById('hw-image-preview');
-          const imgEl = document.getElementById('hw-preview-img');
-          const label = document.getElementById('hw-file-label');
-          const input = document.getElementById('hw-file');
-          if (preview) preview.style.display = 'none';
-          if (imgEl) imgEl.removeAttribute('src');
-          if (input) input.value = '';
-          if (label) label.textContent = ' Click to upload Image (.png, .jpg), PDF (.pdf), Word (.docx), or Text (.txt)';
+          document.getElementById('hw-image-preview').style.display = 'none';
+          document.getElementById('hw-preview-img').removeAttribute('src');
+          document.getElementById('hw-file').value = '';
+          document.getElementById('hw-file-label').textContent = ' Click to upload Image (.png, .jpg), PDF (.pdf), Word (.docx), or Text (.txt)';
         }
-
         document.getElementById('btn-clear-hw-image').addEventListener('click', clearHwImage);
 
         async function prepareImageForBackend(file, maxDimension = 1280, jpegQuality = 0.75) {
-          if (!file || !file.type || !file.type.startsWith("image/")) {
-            throw new Error("Please select a valid image file.");
-          }
-
           const dataUrl = await new Promise((resolve, reject) => {
             const reader = new FileReader();
             reader.onload = () => resolve(String(reader.result || ""));
             reader.onerror = () => reject(new Error("Could not read image file."));
             reader.readAsDataURL(file);
           });
-
           const img = await new Promise((resolve, reject) => {
             const el = new Image();
             el.onload = () => resolve(el);
             el.onerror = () => reject(new Error("Could not decode image."));
             el.src = dataUrl;
           });
-
-          let width = img.naturalWidth || img.width || 1;
-          let height = img.naturalHeight || img.height || 1;
-
+          let width = img.naturalWidth || img.width || 1, height = img.naturalHeight || img.height || 1;
           if (width > maxDimension || height > maxDimension) {
-            if (width >= height) {
-              height = Math.max(1, Math.round((height * maxDimension) / width));
-              width = maxDimension;
-            } else {
-              width = Math.max(1, Math.round((width * maxDimension) / height));
-              height = maxDimension;
-            }
+            if (width >= height) { height = Math.max(1, Math.round((height * maxDimension) / width)); width = maxDimension; }
+            else { width = Math.max(1, Math.round((width * maxDimension) / height)); height = maxDimension; }
           }
-
           const canvas = document.createElement("canvas");
-          canvas.width = width;
-          canvas.height = height;
-
+          canvas.width = width; canvas.height = height;
           const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, width, height);
-          ctx.drawImage(img, 0, 0, width, height);
-
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, width, height); ctx.drawImage(img, 0, 0, width, height);
           const compressedDataUrl = canvas.toDataURL("image/jpeg", jpegQuality);
-          const commaIndex = compressedDataUrl.indexOf(",");
-          const base64 = commaIndex >= 0 ? compressedDataUrl.slice(commaIndex + 1) : "";
-
-          return {
-            dataUrl: compressedDataUrl,
-            base64,
-            mimeType: "image/jpeg",
-            fileName: file.name,
-            width,
-            height
-          };
+          return { dataUrl: compressedDataUrl, base64: compressedDataUrl.slice(compressedDataUrl.indexOf(",") + 1), mimeType: "image/jpeg", fileName: file.name, width, height };
         }
 
         function bindUniversalUpload(dropId, inputId, textareaId, labelId, isHomework) {
-          const drop = document.getElementById(dropId);
-          const input = document.getElementById(inputId);
-          const label = document.getElementById(labelId);
-          const textarea = document.getElementById(textareaId);
-
+          const drop = document.getElementById(dropId), input = document.getElementById(inputId);
+          const label = document.getElementById(labelId), textarea = document.getElementById(textareaId);
           drop.addEventListener('click', () => input.click());
           input.addEventListener('change', async () => {
             const file = input.files[0];
@@ -2727,19 +2424,13 @@
             try {
               if (file.type.startsWith('image/')) {
                 if (isHomework) {
-                  label.innerHTML = ' <strong style="color:#d97706;">Resizing &amp; compressing photo (' + escapeHtml(file.name) + ')...</strong>';
+                  label.innerHTML = ' <strong style="color:#d97706;">Compressing photo (' + escapeHtml(file.name) + ')...</strong>';
                   const prepared = await prepareImageForBackend(file, 1280, 0.75);
-                  hwImagePayload = {
-                    base64: prepared.base64,
-                    mimeType: prepared.mimeType,
-                    fileName: prepared.fileName,
-                    width: prepared.width,
-                    height: prepared.height
-                  };
+                  hwImagePayload = { base64: prepared.base64, mimeType: prepared.mimeType, fileName: prepared.fileName, width: prepared.width, height: prepared.height };
                   document.getElementById('hw-preview-img').src = prepared.dataUrl;
-                  document.getElementById('hw-preview-name').textContent = prepared.fileName + ' (' + prepared.width + 'x' + prepared.height + ' JPEG) ready for Vision';
+                  document.getElementById('hw-preview-name').textContent = prepared.fileName + ' (' + prepared.width + 'x' + prepared.height + ' JPEG) ready';
                   document.getElementById('hw-image-preview').style.display = 'flex';
-                  label.innerHTML = ' <strong style="color:#15803d;">Photo compressed: ' + escapeHtml(prepared.fileName) + ' (' + prepared.width + 'x' + prepared.height + ')</strong>';
+                  label.innerHTML = ' <strong style="color:#15803d;">Photo ready: ' + escapeHtml(prepared.fileName) + '</strong>';
                 } else {
                   label.innerHTML = ' <strong style="color:#d97706;">Scanning image (' + escapeHtml(file.name) + ')...</strong>';
                   const res = await Tesseract.recognize(file, 'eng');
@@ -2765,10 +2456,7 @@
                 label.innerHTML = ' <strong style="color:#15803d;">Word Doc Loaded: ' + escapeHtml(file.name) + '</strong>';
               } else {
                 const reader = new FileReader();
-                reader.onload = e => {
-                  textarea.value = e.target.result;
-                  label.innerHTML = ' <strong style="color:#15803d;">File Loaded: ' + escapeHtml(file.name) + '</strong>';
-                };
+                reader.onload = e => { textarea.value = e.target.result; label.innerHTML = ' <strong style="color:#15803d;">File Loaded: ' + escapeHtml(file.name) + '</strong>'; };
                 reader.readAsText(file);
               }
             } catch (err) {
@@ -2776,48 +2464,23 @@
             }
           });
         }
-
         bindUniversalUpload('hw-dropzone', 'hw-file', 'hw-input', 'hw-file-label', true);
         bindUniversalUpload('study-dropzone', 'study-file', 'study-notes', 'study-file-label', false);
 
         /* LaTeX & KaTeX Rendering */
         function normalizeLatexString(str) {
-          return String(str || '')
-            .replace(/\\\\(?=[a-zA-Z0-9{}\[\]()^_])/g, '\\')
-            .replace(/\\ce\{([^{}]+)\}/g, (match, inner) => {
-              if (window.katex && window.katex.__mhchemLoaded) return match;
-              return inner
-                .replace(/->/g, ' \\rightarrow ')
-                .replace(/<=>|<->/g, ' \\rightleftharpoons ')
-                .replace(/([A-Za-z)\]])(\d+)/g, '$1_{$2}');
-            });
+          return String(str || '').replace(/\\\\(?=[a-zA-Z0-9{}\[\]()^_])/g, '\\');
         }
 
         function safeRenderKatex(tex, displayMode) {
           const cleanTex = String(tex || '').trim();
           if (!cleanTex) return '';
-          if (!window.katex) {
-            return displayMode
-              ? '<div class="katex-display">' + escapeHtml(cleanTex) + '</div>'
-              : escapeHtml(cleanTex);
-          }
+          if (!window.katex) return displayMode ? '<div class="katex-display">' + escapeHtml(cleanTex) + '</div>' : escapeHtml(cleanTex);
           try {
-            const out = katex.renderToString(cleanTex, {
-              displayMode: Boolean(displayMode),
-              throwOnError: true,
-              strict: false
-            });
+            const out = katex.renderToString(cleanTex, { displayMode: Boolean(displayMode), throwOnError: true, strict: false });
             return displayMode ? '<div class="katex-display">' + out + '</div>' : out;
           } catch (err) {
-            const fallbackTex = cleanTex
-              .replace(/\\ce\{([^{}]+)\}/g, '$1')
-              .replace(/\\text\{([^{}]+)\}/g, '$1')
-              .replace(/\\mathrm\{([^{}]+)\}/g, '$1')
-              .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1)/($2)')
-              .replace(/\\/g, '');
-            return displayMode
-              ? '<div class="katex-display"><span>' + escapeHtml(fallbackTex) + '</span></div>'
-              : '<span>' + escapeHtml(fallbackTex) + '</span>';
+            return displayMode ? '<div class="katex-display"><span>' + escapeHtml(cleanTex) + '</span></div>' : '<span>' + escapeHtml(cleanTex) + '</span>';
           }
         }
 
@@ -2832,58 +2495,29 @@
             return tok;
           });
           let html = escapeHtml(protectedStr);
-          tokens.forEach(item => {
-            html = html.split(item.tok).join(safeRenderKatex(item.tex, item.isDisplay));
-          });
+          tokens.forEach(item => { html = html.split(item.tok).join(safeRenderKatex(item.tex, item.isDisplay)); });
           return html;
         }
 
         function buildGeneratedImageHtml(imageObj, imageSearched, imageError) {
           if (!imageObj || !imageObj.url) {
             if (!imageSearched) return '';
-            const msg = imageError
-              ? ('Diagram note: ' + escapeHtml(imageError))
-              : 'Diagram generation did not return an image for this run—try Recreate.';
+            const msg = imageError ? ('Diagram note: ' + escapeHtml(imageError)) : 'Diagram generation did not return an image for this run—try Recreate.';
             return '<div class="commons-media-box"><div class="commons-note-text">' + msg + '</div></div>';
           }
-          const safeUrl = String(imageObj.url).replace(/"/g, '&quot;');
-          const safeTitle = escapeHtml(imageObj.title || 'Generated STEM diagram');
-          const safeArtist = escapeHtml(imageObj.artist || 'Generated Diagram');
-          const safeSource = imageObj.sourceUrl
-            ? ' • <a href="' + String(imageObj.sourceUrl).replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer">Source</a>'
-            : '';
-
-          return (
-            '<div class="commons-media-box">' +
-            '<img src="' + safeUrl + '" alt="' + safeTitle + '">' +
-            '<div class="commons-credit-text">' +
-            '<strong>Diagram:</strong> ' + safeTitle + ' • ' +
-            '<strong>By:</strong> ' + safeArtist +
-            safeSource +
-            '</div>' +
-            '</div>'
-          );
+          return '<div class="commons-media-box"><img src="' + String(imageObj.url).replace(/"/g, '&quot;') + '" alt="' + escapeHtml(imageObj.title || 'Generated STEM diagram') + '"><div class="commons-credit-text"><strong>Diagram:</strong> ' + escapeHtml(imageObj.title || 'STEM Diagram') + '</div></div>';
         }
 
         function renderDocument(key, docTitle, subtitleText, subjectTag, rawText, originalQuery, allowSim, imageObj, imageSearched, imageError) {
           if (allowSim && originalQuery) maybeShowSimulation(originalQuery, rawText);
-
           rawText = normalizeLatexString(rawText).replace(/\[DESMOS\][\s\S]*?\[\/DESMOS\]/gi, '').trim();
           const displayMatches = rawText.match(/\$\$/g);
           if (displayMatches && displayMatches.length % 2 !== 0) rawText += "\n$$";
 
-          rawStore[key] = {
-            title: docTitle,
-            subtitle: subtitleText,
-            subject: subjectTag || currentSubject,
-            content: rawText,
-            image: imageObj || null,
-            imageSearched: Boolean(imageSearched)
-          };
+          rawStore[key] = { title: docTitle, subtitle: subtitleText, subject: subjectTag || currentSubject, content: rawText, image: imageObj || null, imageSearched: Boolean(imageSearched) };
 
           const outputEl = document.getElementById('output-' + key);
           const toolbarEl = document.getElementById('toolbar-' + key);
-
           const mathTokens = [];
           let protectedText = rawText.replace(/\$\$([\s\S]*?)\$\$|\\\[([\s\S]*?)\\\]|\$([^$\n]+?)\$|\\\(([^)\n]+?)\\\)/g, (match, d1, d2, i1, i2) => {
             const isDisplay = d1 !== undefined || d2 !== undefined;
@@ -2892,11 +2526,8 @@
             mathTokens.push({ token, tex, isDisplay });
             return token;
           });
-
           protectedText = protectedText.replace(/\$/g, '');
-
-          const safeText = escapeHtml(protectedText);
-          const html = safeText
+          const html = escapeHtml(protectedText)
             .replace(/^### (.*$)/gim, '<h3>$1</h3>')
             .replace(/^## (.*$)/gim, '<h2>$1</h2>')
             .replace(/^# (.*$)/gim, '<h2>$1</h2>')
@@ -2909,35 +2540,25 @@
             if (b.startsWith('<h2>') || b.startsWith('<h3>') || /^___MATH_TOKEN_\d+___$/.test(b)) return b;
             return '<p>' + b.replace(/\n/g, '<br>') + '</p>';
           }).join('');
+          mathTokens.forEach(item => { formattedBlocks = formattedBlocks.split(item.token).join(safeRenderKatex(item.tex, item.isDisplay)); });
 
-          mathTokens.forEach(item => {
-            formattedBlocks = formattedBlocks.split(item.token).join(safeRenderKatex(item.tex, item.isDisplay));
-          });
-
-          outputEl.innerHTML =
-            '<h1 class="doc-title">' + escapeHtml(docTitle) + '</h1>' +
-            '<div class="doc-meta">' + escapeHtml(subtitleText) + '</div>' +
-            buildGeneratedImageHtml(imageObj, imageSearched, imageError) +
-            formattedBlocks;
-
+          outputEl.innerHTML = '<h1 class="doc-title">' + escapeHtml(docTitle) + '</h1><div class="doc-meta">' + escapeHtml(subtitleText) + '</div>' + buildGeneratedImageHtml(imageObj, imageSearched, imageError) + formattedBlocks;
           toolbarEl.style.display = 'flex';
           outputEl.style.display = 'block';
         }
 
-        /* API Client */
+        /* API Client with Graceful Retry Banner */
         async function runAI(systemPrompt, userPrompt, loaderId, onSuccess, includeImage, cacheKey, imageData, options) {
           const wantsImg = Boolean(includeImage);
           const opts = options || {};
-          const forceRecreate = Boolean(opts.forceRecreate);
-          const preloadedEntry = opts.preloadedEntry || null;
-          const diagramPrompt = opts.diagramPrompt || "";
-          const mode = opts.mode || "";
+          const graceId = opts.graceId || null;
+          if (graceId) { const g = document.getElementById(graceId); if (g) g.style.display = 'none'; }
 
-          if (!forceRecreate && preloadedEntry && preloadedEntry.data) {
-            onSuccess(preloadedEntry.data, preloadedEntry.image || null, Boolean(preloadedEntry.imageSearched), true, null);
+          if (!opts.forceRecreate && opts.preloadedEntry && opts.preloadedEntry.data) {
+            onSuccess(opts.preloadedEntry.data, opts.preloadedEntry.image || null, Boolean(opts.preloadedEntry.imageSearched), true, null);
             return;
           }
-          if (!forceRecreate && cacheKey) {
+          if (!opts.forceRecreate && cacheKey) {
             const hit = readPromptCache(cacheKey);
             if (hit && hit.data) {
               onSuccess(hit.data, hit.image || null, Boolean(hit.imageSearched), true, null);
@@ -2952,26 +2573,20 @@
           function finishWithResult(text, imageObj, imageError) {
             loader.style.display = 'none';
             setRequestBusy(false);
-            if (cacheKey) {
-              writePromptCache(cacheKey, {
-                data: text,
-                image: null,
-                imageSearched: wantsImg
-              });
-            }
+            if (cacheKey) writePromptCache(cacheKey, { data: text, image: null, imageSearched: wantsImg });
             onSuccess(text, imageObj || null, wantsImg, false, imageError || null);
+          }
+
+          function handleGracefulError(msg) {
+            loader.style.display = 'none';
+            setRequestBusy(false);
+            if (graceId) { const g = document.getElementById(graceId); if (g) g.style.display = 'block'; }
+            showToast(msg || "AI tutor is temporarily busy—please try again in a few seconds.");
           }
 
           if (SIGMA_ATOM_API_URL && SIGMA_ATOM_API_URL.startsWith("https://script.google.com/")) {
             try {
-              const payload = {
-                mode,
-                systemPrompt,
-                userPrompt,
-                includeImage: wantsImg,
-                generateImage: wantsImg,
-                diagramPrompt
-              };
+              const payload = { mode: opts.mode || "", systemPrompt, userPrompt, includeImage: wantsImg, generateImage: wantsImg, diagramPrompt: opts.diagramPrompt || "" };
               if (imageData && imageData.base64) {
                 payload.imageBase64 = imageData.base64;
                 payload.imageMimeType = imageData.mimeType || 'image/jpeg';
@@ -2983,59 +2598,24 @@
                 body: JSON.stringify(payload)
               });
               const data = await res.json();
-              if (data && data.success && data.data) {
-                finishWithResult(data.data, data.image || null, data.imageError || null);
-                return;
-              }
-              loader.style.display = 'none';
-              setRequestBusy(false);
-              showToast(data && data.error ? data.error : "AI tutor is temporarily busy—please try again in a few seconds.");
+              if (data && data.success && data.data) { finishWithResult(data.data, data.image || null, data.imageError || null); return; }
+              handleGracefulError(data && data.error);
               return;
-            } catch (err) {
-              // Fall through to Apps Script iframe or browser fallback
-            }
+            } catch (err) {}
           }
 
-          if (window.google && google.script && google.script.run) {
-            google.script.run
-              .withSuccessHandler(async res => {
-                if (res && res.success) finishWithResult(res.data, res.image || null, null);
-                else await fallbackBrowserAI(systemPrompt, userPrompt, loader, finishWithResult);
-              })
-              .withFailureHandler(async () => {
-                await fallbackBrowserAI(systemPrompt, userPrompt, loader, finishWithResult);
-              })
-              .askAI(systemPrompt, userPrompt);
-          } else {
-            await fallbackBrowserAI(systemPrompt, userPrompt, loader, finishWithResult);
-          }
-        }
-
-        async function fallbackBrowserAI(systemPrompt, userPrompt, loader, finishWithResult) {
           try {
             const res = await fetch("https://text.pollinations.ai/", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                messages: [
-                  { role: "system", content: systemPrompt },
-                  { role: "user", content: userPrompt }
-                ],
-                model: "openai",
-                seed: Math.floor(Math.random() * 100000)
-              })
+              body: JSON.stringify({ messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userPrompt }], model: "openai", seed: Math.floor(Math.random() * 100000) })
             });
-            if (res.ok) {
-              finishWithResult(await res.text(), null, null);
-              return;
-            }
+            if (res.ok) { finishWithResult(await res.text(), null, null); return; }
           } catch (e) {}
-          loader.style.display = 'none';
-          setRequestBusy(false);
-          showToast("AI tutor is temporarily busy—please try again in a few seconds.");
+          handleGracefulError();
         }
 
-        /* Studio Actions */
+        /* Studio Actions (Lesson / Practice / Exam Cram Pack) */
         const desmosPromptAddon = "\nInclude [DESMOS]...[/DESMOS] at the end with 2–4 expressions and an animated parameter t (e.g., t = 0). No $ or backticks inside [DESMOS].";
 
         async function handleAcademy(type) {
@@ -3045,14 +2625,12 @@
           let wantsAnimation = !!(animToggle && animToggle.checked);
           if (wantsAnimation && looksNonGraphingOrChemistry(currentSubject, topic)) {
             const ok = await showConfirmModal(ANIMATION_WARNING_TEXT);
-            if (!ok) {
-              wantsAnimation = false;
-              if (animToggle) animToggle.checked = false;
-            }
+            if (!ok) { wantsAnimation = false; if (animToggle) animToggle.checked = false; }
           }
 
           const cacheKey = normalizePromptKey(["academy", currentSubject, type, topic, wantsAnimation ? "anim1" : "anim0"]);
-          const decision = await resolveCachedOrFresh(cacheKey, type === 'lesson' ? "lesson" : "practice set");
+          const labelName = type === 'cram' ? "exam cram pack" : (type === 'lesson' ? "lesson" : "practice set");
+          const decision = await resolveCachedOrFresh(cacheKey, labelName);
           if (decision.action === "cancel" || decision.action === "busy") return;
 
           if (wantsAnimation) matchPresetSimulation(topic);
@@ -3061,34 +2639,28 @@
           document.getElementById('lesson-video-box').style.display = 'flex';
           document.getElementById('video-topic-title').textContent = 'Watch @Mathtutor1: "' + topic.slice(0, 55) + '"';
           document.getElementById('yt-direct-link').href = 'https://www.youtube.com/@Mathtutor1/search?query=' + encodeURIComponent(topic);
-
           document.getElementById('output-studio').style.display = 'none';
           document.getElementById('toolbar-studio').style.display = 'none';
 
-          const animInstruction = wantsAnimation
-            ? " Include a brief ## Visual Animation Guide." + desmosPromptAddon
-            : " Omit [DESMOS].";
-          const sysPrompt = "Expert " + currentSubject + " educator. Write a clear, concise textbook handout using ASCII LaTeX ($...$, $$...$$; no Unicode subscripts). Use ## headings." + animInstruction;
-          const userPrompt = type === 'lesson'
-            ? 'Lesson on "' + topic + '" in ' + currentSubject + ': ## Concept & Intuition, ## Governing Equations, ## Worked Examples, ## Key Takeaways.'
-            : '5 practice problems on "' + topic + '" in ' + currentSubject + ' with ## Complete Step-by-Step Answer Key.';
+          const animInstruction = wantsAnimation ? " Include a brief ## Visual Animation Guide." + desmosPromptAddon : " Omit [DESMOS].";
+          const sysPrompt = "Expert " + currentSubject + " educator. Write a clear, concise textbook handout using ASCII LaTeX ($...$, $$...$$). Use ## headings." + animInstruction;
+          const userPrompt = type === 'cram'
+            ? 'Build a printable Exam Cram Pack for "' + topic + '" in ' + currentSubject + ': ## 60-Second Summary, ## 3–5 Must-Know Formulas, ## Common Exam Traps, ## 3-Question Rapid Self-Check (with brief answers).'
+            : (type === 'lesson'
+              ? 'Lesson on "' + topic + '" in ' + currentSubject + ': ## Concept & Intuition, ## Governing Equations, ## Worked Examples, ## Key Takeaways.'
+              : '5 practice problems on "' + topic + '" in ' + currentSubject + ' with ## Complete Step-by-Step Answer Key.');
 
           runAI(
-            sysPrompt,
-            userPrompt,
-            'loader-studio',
+            sysPrompt, userPrompt, 'loader-studio',
             (reply, imageObj, imageSearched, fromCache, imageError) => {
-              const title = (type === 'lesson' ? currentSubject + ' Lesson: ' : currentSubject + ' Practice: ') + topic.slice(0, 48);
-              renderDocument('studio', title, currentSubject + ' Studio', currentSubject, reply, topic, wantsAnimation, imageObj, imageSearched, imageError);
-              showToast(fromCache ? "Loaded saved handout (0 new tokens used)." : (type === 'lesson' ? "Fresh lesson ready!" : "Fresh practice problems ready!"));
-              const toolbarEl = document.getElementById('toolbar-studio');
-              if (window.innerWidth <= 850 && toolbarEl) toolbarEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              const prefix = type === 'cram' ? 'Exam Cram Pack: ' : (type === 'lesson' ? currentSubject + ' Lesson: ' : currentSubject + ' Practice: ');
+              renderDocument('studio', prefix + topic.slice(0, 48), currentSubject + ' Studio', currentSubject, reply, topic, wantsAnimation, imageObj, imageSearched, imageError);
+              showToast(fromCache ? "Loaded saved handout (0 new tokens used)." : "Handout ready!");
             },
-            true,
-            cacheKey,
-            null,
+            type !== 'cram', cacheKey, null,
             {
-              mode: type === 'lesson' ? 'lesson' : 'practice',
+              mode: type,
+              graceId: 'grace-studio',
               forceRecreate: decision.action === "recreate",
               preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null,
               diagramPrompt: buildDiagramGenerationPrompt(topic, currentSubject)
@@ -3098,14 +2670,16 @@
 
         document.getElementById('btn-lesson').addEventListener('click', () => handleAcademy('lesson'));
         document.getElementById('btn-practice').addEventListener('click', () => handleAcademy('practice'));
+        document.getElementById('btn-cram').addEventListener('click', () => handleAcademy('cram'));
 
-        /* Homework Action */
+        /* Homework Action (including Explain My Mistake) */
         document.getElementById('btn-solve-hw').addEventListener('click', async () => {
           const problem = hwInput.value.trim();
-          if (!problem && !hwImagePayload) {
-            return showToast("Please upload a photo or type a Math, Physics, or Chemistry problem.");
-          }
-          const cacheSeed = problem + (hwImagePayload ? "::img::" + hwImagePayload.fileName + "::" + hwImagePayload.base64.slice(0, 64) : "");
+          const attempt = (document.getElementById('hw-attempt')?.value || '').trim();
+          if (!problem && !hwImagePayload) return showToast("Please upload a photo or type a problem.");
+          if (hwMode === 'mistake' && !attempt && !hwImagePayload) return showToast("Paste your attempt below so Sigma Atom can check it.");
+
+          const cacheSeed = problem + "::" + attempt + (hwImagePayload ? "::img::" + hwImagePayload.fileName : "");
           const cacheKey = normalizePromptKey(["hw", hwMode, cacheSeed]);
           const decision = await resolveCachedOrFresh(cacheKey, "homework solution");
           if (decision.action === "cancel" || decision.action === "busy") return;
@@ -3113,37 +2687,38 @@
           document.getElementById('output-hw').style.display = 'none';
           document.getElementById('toolbar-hw').style.display = 'none';
 
-          const sysPrompt = hwMode === 'step'
-            ? "STEM tutor. Use ## Problem Transcription (transcribe attached image accurately; note unclear parts), ## Given & Unknowns, ## Step-by-Step Solution, and ## Final Answer with \\boxed{...}. Use ASCII LaTeX ($...$, $$...$$)."
-            : "Concise STEM solver. If image attached, transcribe briefly, then give final result in LaTeX with \\boxed{...}.";
+          const sysPrompt = hwMode === 'mistake'
+            ? "Patient STEM tutor. Compare the student's attempt against the problem. Use ## What You Did Right, ## Exact Step Where the Mistake Happened (highlight any sign, algebra, or unit slip), ## Corrected Derivation, and ## Final Answer with \\boxed{...}. Use ASCII LaTeX ($...$, $$...$$)."
+            : (hwMode === 'step'
+              ? "STEM tutor. Use ## Problem Transcription, ## Given & Unknowns, ## Step-by-Step Solution, and ## Final Answer with \\boxed{...}. Use ASCII LaTeX ($...$, $$...$$)."
+              : "Concise STEM solver. Give final result in LaTeX with \\boxed{...}.");
+
+          const userPrompt = hwMode === 'mistake'
+            ? "Problem:\n" + (problem || "(See attached image)") + "\n\nStudent's Attempt:\n" + (attempt || "(See attached image)")
+            : (problem ? "Solve clearly:\n\n" + problem : "Transcribe and solve the STEM problem in the attached image.");
 
           runAI(
-            sysPrompt,
-            problem ? "Solve clearly:\n\n" + problem : "Transcribe and solve the STEM problem in the attached image.",
-            'loader-hw',
+            sysPrompt, userPrompt, 'loader-hw',
             (reply, imageObj, imageSearched, fromCache, imageError) => {
-              const label = hwMode === 'step' ? 'Step-by-Step Derivation & Solution' : 'Quick Answer Check';
+              const label = hwMode === 'mistake' ? 'Mistake Diagnosis & Corrected Solution' : (hwMode === 'step' ? 'Step-by-Step Derivation & Solution' : 'Quick Answer Check');
               renderDocument('hw', 'Sigma Atom Homework Solution Sheet', label, currentSubject, reply, problem || null, false, imageObj, imageSearched, imageError);
-              showToast(fromCache ? "Loaded saved solution (0 new tokens used)." : "Fresh homework solution ready!");
+              showToast(fromCache ? "Loaded saved solution." : "Homework check ready!");
             },
-            false,
-            cacheKey,
-            hwImagePayload,
+            false, cacheKey, hwImagePayload,
             {
-              mode: hwMode === 'step' ? 'homework_step' : 'homework_simple',
+              mode: hwMode === 'mistake' ? 'homework_mistake' : (hwMode === 'step' ? 'homework_step' : 'homework_simple'),
+              graceId: 'grace-hw',
               forceRecreate: decision.action === "recreate",
               preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null
             }
           );
         });
 
-        /* Export & Binder */
+        /* Export & Binder with Status Tags + JSON Export */
         function copyLatex(key) {
           const item = rawStore[key];
           if (!item || !item.content) return showToast("Generate a document first.");
-          navigator.clipboard?.writeText(item.content)
-            .then(() => showToast("Copied LaTeX/Markdown to clipboard."))
-            .catch(() => showToast("Clipboard blocked by browser."));
+          navigator.clipboard?.writeText(item.content).then(() => showToast("Copied LaTeX/Markdown.")).catch(() => showToast("Clipboard blocked."));
         }
 
         function exportCleanPDF(elementId, filename) {
@@ -3161,11 +2736,9 @@
         function downloadTex(key, filename) {
           const item = rawStore[key];
           if (!item || !item.content) return showToast("Generate a document first.");
-          const blob = new Blob([item.content], { type: 'application/x-tex' });
           const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = filename;
-          a.click();
+          a.href = URL.createObjectURL(new Blob([item.content], { type: 'application/x-tex' }));
+          a.download = filename; a.click();
         }
 
         function saveToBinder(key) {
@@ -3173,20 +2746,17 @@
           if (!item || !item.content) return;
           const binder = JSON.parse(localStorage.getItem('sigmaatom_binder') || '[]');
           binder.unshift({
-            id: Date.now(),
-            date: new Date().toLocaleDateString(),
-            title: item.title,
-            subtitle: item.subtitle,
-            subject: item.subject || currentSubject,
-            content: item.content,
-            image: null,
-            imageSearched: false
+            id: Date.now(), date: new Date().toLocaleDateString(),
+            title: item.title, subtitle: item.subtitle,
+            subject: item.subject || currentSubject, status: 'Review',
+            content: item.content, image: null, imageSearched: false
           });
-          localStorage.setItem('sigmaatom_binder', JSON.stringify(binder.slice(0, 30)));
+          localStorage.setItem('sigmaatom_binder', JSON.stringify(binder.slice(0, 40)));
           updateBinderCount();
           showToast("Saved to My Saved Binder.");
         }
 
+        const STATUS_CYCLE = ['Review', 'Solid', 'Exam'];
         function renderBinder() {
           const binder = JSON.parse(localStorage.getItem('sigmaatom_binder') || '[]');
           updateBinderCount();
@@ -3194,10 +2764,10 @@
           const searchVal = (document.getElementById('binder-search')?.value || '').trim().toLowerCase();
 
           const filtered = binder.filter(entry => {
-            const subOk = binderFilter === 'all' || (entry.subject || '').toLowerCase() === binderFilter.toLowerCase();
-            const textOk = !searchVal
-              || String(entry.title || '').toLowerCase().includes(searchVal)
-              || String(entry.subtitle || '').toLowerCase().includes(searchVal);
+            const st = entry.status || 'Review';
+            const subOk = binderFilter === 'all'
+              || (binderFilter.startsWith('status:') ? st === binderFilter.split(':')[1] : (entry.subject || '').toLowerCase() === binderFilter.toLowerCase());
+            const textOk = !searchVal || String(entry.title || '').toLowerCase().includes(searchVal) || String(entry.subtitle || '').toLowerCase().includes(searchVal);
             return subOk && textOk;
           });
 
@@ -3208,17 +2778,28 @@
 
           container.innerHTML = '';
           filtered.forEach(entry => {
+            const st = entry.status || 'Review';
             const row = document.createElement('div');
             row.className = 'binder-item';
             row.innerHTML =
-              '<div><strong>' + escapeHtml(entry.title) + '</strong>' +
-              '<div style="font-size:0.82rem; color:var(--text-muted);">' +
-              escapeHtml(entry.subject || 'STEM') + ' • ' + escapeHtml(entry.subtitle) + ' • Saved ' + escapeHtml(entry.date) +
-              '</div></div>';
+              '<div style="flex:1; min-width:200px;"><strong>' + escapeHtml(entry.title) + '</strong>' +
+              '<div style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">' +
+              escapeHtml(entry.subject || 'STEM') + ' • ' + escapeHtml(entry.subtitle) + ' • Saved ' + escapeHtml(entry.date) + '</div></div>';
 
             const btns = document.createElement('div');
-            btns.style.display = 'flex';
-            btns.style.gap = '8px';
+            btns.style.cssText = 'display:flex; gap:8px; align-items:center; flex-wrap:wrap;';
+
+            const statusBtn = document.createElement('button');
+            statusBtn.className = 'status-tag-btn';
+            statusBtn.setAttribute('data-status', st);
+            statusBtn.textContent = st;
+            statusBtn.title = 'Click to cycle Review / Solid / Exam';
+            statusBtn.onclick = () => {
+              const next = STATUS_CYCLE[(STATUS_CYCLE.indexOf(st) + 1) % STATUS_CYCLE.length];
+              entry.status = next;
+              localStorage.setItem('sigmaatom_binder', JSON.stringify(binder));
+              renderBinder();
+            };
 
             const openBtn = document.createElement('button');
             openBtn.className = 'btn';
@@ -3236,6 +2817,7 @@
               renderBinder();
             };
 
+            btns.appendChild(statusBtn);
             btns.appendChild(openBtn);
             btns.appendChild(delBtn);
             row.appendChild(btns);
@@ -3251,6 +2833,15 @@
             binderFilter = btn.getAttribute('data-filter');
             renderBinder();
           });
+        });
+
+        document.getElementById('btn-export-binder').addEventListener('click', () => {
+          const data = localStorage.getItem('sigmaatom_binder') || '[]';
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+          a.download = 'sigmaatom_binder_backup.json';
+          a.click();
+          showToast("Binder backup exported as JSON.");
         });
 
         document.getElementById('btn-clear-binder').addEventListener('click', () => {
@@ -3284,23 +2875,11 @@
           const decision = await resolveCachedOrFresh(cacheKey, "study path");
           if (decision.action === "cancel" || decision.action === "busy") return;
 
-          runAI(
-            "Concise STEM Study Path with ## headings and ASCII LaTeX ($...$).",
-            "Study path from:\n\n" + notes,
-            'loader-study',
+          runAI("Concise STEM Study Path with ## headings and ASCII LaTeX ($...$).", "Study path from:\n\n" + notes, 'loader-study',
             (reply, imageObj, imageSearched, fromCache, imageError) => {
               renderDocument('path', 'Personalized STEM Study Roadmap', 'Generated from Course Notes', currentSubject, reply, null, false, imageObj, imageSearched, imageError);
-              showToast(fromCache ? "Loaded saved study path (0 new tokens used)." : "Fresh study path ready!");
-            },
-            false,
-            cacheKey,
-            null,
-            {
-              mode: 'study_path',
-              forceRecreate: decision.action === "recreate",
-              preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null
-            }
-          );
+              showToast(fromCache ? "Loaded saved study path." : "Fresh study path ready!");
+            }, false, cacheKey, null, { mode: 'study_path', forceRecreate: decision.action === "recreate", preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null });
         });
 
         document.getElementById('btn-gen-quiz').addEventListener('click', async () => {
@@ -3309,14 +2888,10 @@
           const cacheKey = normalizePromptKey(["quiz", notes]);
           const decision = await resolveCachedOrFresh(cacheKey, "quiz");
           if (decision.action === "cancel" || decision.action === "busy") return;
-
           const box = document.getElementById('interactive-quiz-container');
           box.innerHTML = '';
 
-          runAI(
-            'Return ONLY a raw JSON array of 4 STEM multiple-choice questions: [{"question":"...","options":["A","B","C","D"],"answerIndex":0,"explanation":"..."}]',
-            notes,
-            'loader-study',
+          runAI('Return ONLY a raw JSON array of 4 STEM multiple-choice questions: [{"question":"...","options":["A","B","C","D"],"answerIndex":0,"explanation":"..."}]', notes, 'loader-study',
             (raw, _img, _searched, fromCache) => {
               try {
                 const qs = JSON.parse(raw.replace(/```json|```/g, '').trim());
@@ -3339,26 +2914,13 @@
                       if (oIdx !== q.answerIndex && opts[q.answerIndex]) opts[q.answerIndex].classList.add('correct');
                       exp.style.display = 'block';
                     };
-                    opts.push(oDiv);
-                    qDiv.appendChild(oDiv);
+                    opts.push(oDiv); qDiv.appendChild(oDiv);
                   });
-                  qDiv.appendChild(exp);
-                  box.appendChild(qDiv);
+                  qDiv.appendChild(exp); box.appendChild(qDiv);
                 });
-                if (fromCache) showToast("Loaded saved quiz (0 new tokens used).");
-              } catch (e) {
-                box.innerHTML = '<p style="color:#dc2626;">Click Generate Interactive Quiz once more.</p>';
-              }
-            },
-            false,
-            cacheKey,
-            null,
-            {
-              mode: 'quiz',
-              forceRecreate: decision.action === "recreate",
-              preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null
-            }
-          );
+                if (fromCache) showToast("Loaded saved quiz.");
+              } catch (e) { box.innerHTML = '<p style="color:#dc2626;">Click Generate Interactive Quiz once more.</p>'; }
+            }, false, cacheKey, null, { mode: 'quiz', forceRecreate: decision.action === "recreate", preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null });
         });
 
         document.getElementById('btn-gen-cards').addEventListener('click', async () => {
@@ -3367,14 +2929,10 @@
           const cacheKey = normalizePromptKey(["cards", notes]);
           const decision = await resolveCachedOrFresh(cacheKey, "flashcards");
           if (decision.action === "cancel" || decision.action === "busy") return;
-
           const box = document.getElementById('flashcards-container');
           box.innerHTML = '';
 
-          runAI(
-            'Return ONLY a raw JSON array of 6 study flashcards: [{"front":"Term or Formula","back":"Definition or Rule"}]',
-            notes,
-            'loader-study',
+          runAI('Return ONLY a raw JSON array of 6 study flashcards: [{"front":"Term or Formula","back":"Definition or Rule"}]', notes, 'loader-study',
             (raw, _img, _searched, fromCache) => {
               try {
                 const cards = JSON.parse(raw.replace(/```json|```/g, '').trim());
@@ -3386,43 +2944,26 @@
                   let front = true;
                   el.innerHTML = '<div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px;">FRONT</div><strong>' + renderInlineMathText(c.front) + '</strong>';
                   el.onclick = () => {
-                    front = !front;
-                    el.classList.toggle('flipped', !front);
+                    front = !front; el.classList.toggle('flipped', !front);
                     el.innerHTML = front
                       ? '<div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px;">FRONT</div><strong>' + renderInlineMathText(c.front) + '</strong>'
                       : '<div style="font-size:0.75rem; color:var(--primary); margin-bottom:6px;">ANSWER</div><div>' + renderInlineMathText(c.back) + '</div>';
                   };
                   grid.appendChild(el);
                 });
-                if (fromCache) showToast("Loaded saved flashcards (0 new tokens used).");
-              } catch (e) {
-                box.innerHTML = '<p style="color:#dc2626;">Click Generate Flip Flashcards once more.</p>';
-              }
-            },
-            false,
-            cacheKey,
-            null,
-            {
-              mode: 'flashcards',
-              forceRecreate: decision.action === "recreate",
-              preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null
-            }
-          );
+                if (fromCache) showToast("Loaded saved flashcards.");
+              } catch (e) { box.innerHTML = '<p style="color:#dc2626;">Click Generate Flip Flashcards once more.</p>'; }
+            }, false, cacheKey, null, { mode: 'flashcards', forceRecreate: decision.action === "recreate", preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null });
         });
 
         /* Video Hub Search */
         document.getElementById('btn-search-videos').addEventListener('click', () => {
           const q = document.getElementById('video-search-input').value.trim();
           if (!q) return showToast("Enter a topic.");
-          const safeQ = escapeHtml(q);
-          const encQ = encodeURIComponent(q);
+          const safeQ = escapeHtml(q), encQ = encodeURIComponent(q);
           document.getElementById('video-results-area').innerHTML =
-            '<div class="video-box" style="margin-top:0; margin-bottom:14px; background:var(--bg-input);">' +
-            '<div><h3>@Mathtutor1 Search: "' + safeQ + '"</h3></div>' +
-            '<a href="https://www.youtube.com/@Mathtutor1/search?query=' + encQ + '" target="_blank" rel="noopener noreferrer" class="btn video-cta-btn">Open @Mathtutor1 Videos</a></div>' +
-            '<div class="video-box" style="background:var(--bg-input); color:var(--text-main); border-color:var(--border);">' +
-            '<div><h3>Broader STEM Videos: "' + safeQ + '"</h3></div>' +
-            '<a href="https://www.youtube.com/results?search_query=' + encodeURIComponent(q + ' tutorial') + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Search STEM Videos</a></div>';
+            '<div class="video-box" style="margin-top:0; margin-bottom:14px; background:var(--bg-input);"><div><h3>@Mathtutor1 Search: "' + safeQ + '"</h3></div><a href="https://www.youtube.com/@Mathtutor1/search?query=' + encQ + '" target="_blank" rel="noopener noreferrer" class="btn video-cta-btn">Open @Mathtutor1 Videos</a></div>' +
+            '<div class="video-box" style="background:var(--bg-input); color:var(--text-main); border-color:var(--border);"><div><h3>Broader STEM Videos: "' + safeQ + '"</h3></div><a href="https://www.youtube.com/results?search_query=' + encodeURIComponent(q + ' tutorial') + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Search STEM Videos</a></div>';
         });
       } catch (err) {
         console.error("Sigma Atom init error:", err);
