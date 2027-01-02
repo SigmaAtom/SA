@@ -690,6 +690,7 @@
     .latex-paper h3 { font-size: 1.15rem; font-weight: 700; color: #1f2937; margin: 16px 0 8px; break-after: avoid; page-break-after: avoid; }
     .latex-paper p { margin-bottom: 12px; text-align: justify; break-inside: avoid; page-break-inside: avoid; }
     .latex-paper .katex-display { margin: 18px 0; overflow-x: auto; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+    .sigma-doc-footer { margin-top: 24px; padding-top: 10px; border-top: 1px solid #e5e7eb; font-size: 0.88rem; color: #4b5563; text-align: center; font-style: italic; break-inside: avoid; page-break-inside: avoid; }
 
     .commons-media-box { margin: 0 0 22px; padding-bottom: 18px; border-bottom: 1px solid #e5e7eb; break-inside: avoid; page-break-inside: avoid; }
     .commons-media-box:empty, .commons-media-box:not(:has(img[src])) { display: none; }
@@ -1411,6 +1412,7 @@
     </div>
     <div class="fullscreen-doc-scroll" id="sigma-fs-body"></div>
   </div>
+
   <script>
     const SIGMA_ATOM_API_URL = "https://script.google.com/macros/s/AKfycbz_08Pssvj-GbKk32LwXHwqVwJ-s5dewQpCu80sS_zMdsMgnSRvKz5-LaZ8UXaoPYAnaA/exec";
 
@@ -2526,6 +2528,7 @@
         ) {
           if (allowSim && originalQuery) maybeShowSimulation(originalQuery, rawText);
           rawText = normalizeLatexString(rawText).replace(/\[DESMOS\][\s\S]*?\[\/DESMOS\]/gi, "").trim();
+          rawText = rawText.replace(/\bf\s*\n+\s*\[([^\]]+)\]/g, "f on [$1]");
           const displayMatches = rawText.match(/\$\$/g);
           if (displayMatches && displayMatches.length % 2 !== 0) rawText += "\n$$";
 
@@ -2957,6 +2960,18 @@
             }
           });
 
+          clone.querySelectorAll(".katex-display").forEach(eq => {
+            const prev = eq.previousElementSibling;
+            if (!prev || prev.classList.contains("keep-together")) return;
+            if (prev.tagName === "P" && (prev.textContent || "").trim().endsWith(":")) {
+              const group = doc.createElement("div");
+              group.className = "keep-together";
+              prev.parentNode.insertBefore(group, prev);
+              group.appendChild(prev);
+              group.appendChild(eq);
+            }
+          });
+
           doc.open();
           doc.write(`<!DOCTYPE html>
 <html>
@@ -3042,7 +3057,8 @@
     .latex-paper .katex-display + p {
       text-indent: 0;
     }
-    .katex-display {
+    .latex-paper .katex-display,
+    .latex-paper .katex-display > .katex {
       margin: 10px 0 !important;
       overflow: visible !important;
       break-inside: avoid !important;
