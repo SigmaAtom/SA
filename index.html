@@ -2862,13 +2862,20 @@
           clone.style.border = "none";
           clone.style.background = "#ffffff";
 
+          clone.querySelectorAll(".doc-meta").forEach(meta => {
+            meta.textContent = meta.textContent
+              .replace(/\s*•\s*Saved\s+[^•]+/i, "")
+              .replace(/\s*•\s*\d{1,2}\/\d{1,2}\/\d{2,4}/g, "")
+              .trim();
+          });
+
           clone.querySelectorAll("img").forEach(img => {
             if (!img.getAttribute("src")) {
               img.closest(".commons-media-box")?.remove();
               return;
             }
             img.style.maxWidth = "100%";
-            img.style.maxHeight = "320px";
+            img.style.maxHeight = "300px";
             img.style.width = "auto";
             img.style.height = "auto";
             img.style.objectFit = "contain";
@@ -2895,17 +2902,18 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title>${escapeHtml(filename || "SigmaAtom_Handout")}</title>
+  <title></title>
   ${headLinks}
   <style>
-    @page { size: letter portrait; margin: 0.6in; }
+    @page { size: letter portrait; margin: 0; }
     html, body {
       margin: 0 !important;
-      padding: 0 !important;
+      padding: 0.65in 0.75in !important;
       background: #ffffff !important;
       color: #111827 !important;
       width: 100% !important;
       overflow: visible !important;
+      font-family: "Computer Modern Serif", "Latin Modern Roman", "Crimson Pro", Georgia, serif !important;
     }
     .latex-paper {
       display: block !important;
@@ -2916,8 +2924,45 @@
       border: none !important;
       box-shadow: none !important;
       background: #ffffff !important;
+      font-size: 10.5pt !important;
+      line-height: 1.48 !important;
+    }
+    .latex-paper h1.doc-title {
+      font-size: 17pt !important;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px !important;
+    }
+    .latex-paper .doc-meta {
+      font-size: 9.5pt !important;
+      font-style: italic;
+      border-bottom: 0.75pt solid #111827 !important;
+      padding-bottom: 8px !important;
+      margin-bottom: 16px !important;
+    }
+    .latex-paper h2 {
+      font-size: 12.5pt !important;
+      margin: 16px 0 6px !important;
+      border-bottom: 0.5pt solid #d1d5db;
+      padding-bottom: 2px;
+    }
+    .latex-paper h3 {
+      font-size: 11pt !important;
+      margin: 12px 0 4px !important;
+    }
+    .latex-paper p {
+      text-indent: 1.4em;
+      margin-bottom: 7px !important;
+      text-align: justify;
+    }
+    .latex-paper h2 + p,
+    .latex-paper h3 + p,
+    .latex-paper .doc-meta + p,
+    .latex-paper .commons-media-box + p,
+    .latex-paper .katex-display + p {
+      text-indent: 0;
     }
     .katex-display {
+      margin: 10px 0 !important;
       overflow: visible !important;
       break-inside: avoid;
       page-break-inside: avoid;
@@ -2956,7 +3001,7 @@
             iframe.onload = triggerPrint;
           }
 
-          showToast("Opening clean print preview — choose 'Save as PDF'.");
+          showToast("Print preview opened — uncheck 'Headers and footers' if your browser still shows a date.");
         }
 
         function downloadTex(key, filename) {
