@@ -124,13 +124,8 @@
       animation: sigmaDriftTwo 34s ease-in-out infinite alternate;
     }
 
-    body.dark-mode .ambient-blob--one {
-      opacity: 0.22;
-    }
-
-    body.dark-mode .ambient-blob--two {
-      opacity: 0.14;
-    }
+    body.dark-mode .ambient-blob--one { opacity: 0.22; }
+    body.dark-mode .ambient-blob--two { opacity: 0.14; }
 
     @keyframes sigmaDriftOne {
       0%   { transform: translate3d(0, 0, 0) scale(1); }
@@ -158,11 +153,7 @@
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(10px);
     }
-    .mobile-topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .mobile-topbar-actions { display: flex; align-items: center; gap: 8px; }
     .mobile-nav-toggle {
       display: inline-flex;
       align-items: center;
@@ -184,9 +175,7 @@
       backdrop-filter: blur(2px);
       z-index: 110;
     }
-    body.mobile-drawer-open .mobile-drawer-backdrop {
-      display: block;
-    }
+    body.mobile-drawer-open .mobile-drawer-backdrop { display: block; }
     .sidebar-header {
       display: flex;
       align-items: center;
@@ -195,11 +184,7 @@
       margin-bottom: 18px;
       padding: 2px 4px;
     }
-    .sidebar-header .logo {
-      margin-bottom: 0;
-      padding: 4px 6px;
-      min-width: 0;
-    }
+    .sidebar-header .logo { margin-bottom: 0; padding: 4px 6px; min-width: 0; }
     .sidebar-collapse-btn {
       width: 32px;
       height: 32px;
@@ -213,10 +198,7 @@
       align-items: center;
       justify-content: center;
     }
-    .sidebar-collapse-btn:hover {
-      color: var(--text-main);
-      border-color: var(--border-strong);
-    }
+    .sidebar-collapse-btn:hover { color: var(--text-main); border-color: var(--border-strong); }
     .desktop-topbar {
       display: none;
       position: sticky;
@@ -229,9 +211,7 @@
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(10px);
     }
-    body.nav-collapsed .desktop-topbar {
-      display: flex;
-    }
+    body.nav-collapsed .desktop-topbar { display: flex; }
     .nav-reopen-btn {
       display: inline-flex;
       align-items: center;
@@ -246,18 +226,9 @@
       cursor: pointer;
       box-shadow: 0 2px 8px var(--shadow);
     }
-    .desktop-topbar-title {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-    body.nav-collapsed .sidebar {
-      transform: translateX(-100%);
-    }
-    body.nav-collapsed .workspace-shell {
-      margin-left: 0;
-      width: 100%;
-    }
+    .desktop-topbar-title { font-size: 0.86rem; color: var(--text-muted); font-weight: 500; }
+    body.nav-collapsed .sidebar { transform: translateX(-100%); }
+    body.nav-collapsed .workspace-shell { margin-left: 0; width: 100%; }
 
     /* Sidebar */
     .sidebar {
@@ -300,15 +271,8 @@
       transition: transform 0.2s ease;
     }
 
-    .logo:hover .logo-mark {
-      transform: rotate(-5deg) scale(1.04);
-    }
-
-    .logo-mark svg {
-      width: 34px;
-      height: 34px;
-      display: block;
-    }
+    .logo:hover .logo-mark { transform: rotate(-5deg) scale(1.04); }
+    .logo-mark svg { width: 34px; height: 34px; display: block; }
 
     .nav-item {
       position: relative;
@@ -327,12 +291,7 @@
       border: 1px solid transparent;
     }
 
-    .nav-item:hover {
-      background-color: var(--bg-input);
-      color: var(--text-main);
-      border-color: var(--border);
-    }
-
+    .nav-item:hover { background-color: var(--bg-input); color: var(--text-main); border-color: var(--border); }
     .nav-item.active {
       background-color: var(--bg-card);
       color: var(--text-main);
@@ -364,17 +323,8 @@
       color: var(--text-muted);
     }
 
-    .nav-item.active .nav-count {
-      background: var(--primary-soft);
-      border-color: transparent;
-      color: var(--primary);
-    }
-
-    .nav-item i {
-      width: 18px;
-      text-align: center;
-      font-size: 0.86rem;
-    }
+    .nav-item.active .nav-count { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
+    .nav-item i { width: 18px; text-align: center; font-size: 0.86rem; }
 
     .sidebar-footer {
       margin-top: auto;
@@ -403,10 +353,7 @@
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .theme-btn:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-elevated);
-    }
+    .theme-btn:hover { border-color: var(--border-strong); background: var(--bg-elevated); }
 
     .badge-free {
       background: var(--bg-input);
@@ -432,12 +379,7 @@
       max-width: none;
     }
 
-    .workspace-body {
-      display: flex;
-      flex: 1;
-      width: 100%;
-      align-items: flex-start;
-    }
+    .workspace-body { display: flex; flex: 1; width: 100%; align-items: flex-start; }
 
     .main-content {
       flex: 1;
@@ -495,15 +437,8 @@
       text-align: center;
     }
 
-    .section {
-      display: none;
-      flex: 1;
-    }
-
-    .section.active {
-      display: block;
-      animation: sectionFade 0.18s ease-out;
-    }
+    .section { display: none; flex: 1; }
+    .section.active { display: block; animation: sectionFade 0.18s ease-out; }
 
     @keyframes sectionFade {
       from { opacity: 0; transform: translateY(4px); }
@@ -542,32 +477,11 @@
       gap: 6px;
     }
 
-    h1 {
-      font-size: 2.25rem;
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.12;
-      margin-bottom: 8px;
-    }
+    h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.035em; line-height: 1.12; margin-bottom: 8px; }
+    h1 em.serif-accent { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: -0.01em; }
 
-    h1 em.serif-accent {
-      font-family: 'Newsreader', Georgia, serif;
-      font-style: italic;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-    }
-
-    .subtitle {
-      color: var(--text-muted);
-      margin-bottom: 0;
-      font-size: 0.96rem;
-      line-height: 1.55;
-      max-width: 640px;
-    }
-
-    .workspace-header.centered .subtitle {
-      margin: 0 auto;
-    }
+    .subtitle { color: var(--text-muted); margin-bottom: 0; font-size: 0.96rem; line-height: 1.55; max-width: 640px; }
+    .workspace-header.centered .subtitle { margin: 0 auto; }
 
     .card {
       position: relative;
@@ -589,17 +503,8 @@
       padding: 22px 0 6px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 16px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
 
     label {
       display: block;
@@ -610,9 +515,7 @@
       color: var(--label-color);
     }
 
-    select,
-    input[type="text"],
-    textarea {
+    select, input[type="text"], textarea {
       width: 100%;
       background-color: var(--bg-input);
       border: 1px solid var(--border);
@@ -625,25 +528,15 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
 
-    textarea {
-      min-height: 185px;
-      resize: vertical;
-      line-height: 1.6;
-    }
+    textarea { min-height: 185px; resize: vertical; line-height: 1.6; }
 
-    select:focus,
-    input:focus,
-    textarea:focus {
+    select:focus, input:focus, textarea:focus {
       background-color: var(--bg-card);
       border-color: var(--border-strong);
       box-shadow: 0 0 0 3px var(--ring);
     }
 
-    input[type="range"] {
-      accent-color: var(--physics);
-      cursor: pointer;
-      height: 5px;
-    }
+    input[type="range"] { accent-color: var(--physics); cursor: pointer; height: 5px; }
 
     .anim-toggle-pill {
       display: inline-flex;
@@ -661,24 +554,10 @@
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .anim-toggle-pill:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-elevated);
-    }
+    .anim-toggle-pill:hover { border-color: var(--border-strong); background: var(--bg-elevated); }
+    .anim-toggle-pill input { accent-color: var(--physics); width: 14px; height: 14px; cursor: pointer; }
 
-    .anim-toggle-pill input {
-      accent-color: var(--physics);
-      width: 14px;
-      height: 14px;
-      cursor: pointer;
-    }
-
-    .subject-pills {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
+    .subject-pills { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
 
     .sub-pill {
       position: relative;
@@ -700,11 +579,7 @@
       gap: 8px;
     }
 
-    .sub-pill:hover {
-      border-color: var(--border-strong);
-      color: var(--text-main);
-    }
-
+    .sub-pill:hover { border-color: var(--border-strong); color: var(--text-main); }
     .sub-pill.active {
       border-color: var(--border-strong);
       background: var(--bg-card);
@@ -712,27 +587,11 @@
       box-shadow: var(--card-highlight), 0 1px 3px var(--shadow);
     }
 
-    .sub-pill.active[data-sub="Math"] {
-      border-color: rgba(21, 128, 61, 0.45);
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    .sub-pill.active[data-sub="Physics"] {
-      border-color: rgba(15, 118, 110, 0.45);
-      background: var(--physics-soft);
-      color: var(--physics);
-    }
-    .sub-pill.active[data-sub="Chemistry"] {
-      border-color: rgba(67, 56, 202, 0.45);
-      background: var(--chem-soft);
-      color: var(--chem);
-    }
+    .sub-pill.active[data-sub="Math"] { border-color: rgba(21, 128, 61, 0.45); background: var(--primary-soft); color: var(--primary); }
+    .sub-pill.active[data-sub="Physics"] { border-color: rgba(15, 118, 110, 0.45); background: var(--physics-soft); color: var(--physics); }
+    .sub-pill.active[data-sub="Chemistry"] { border-color: rgba(67, 56, 202, 0.45); background: var(--chem-soft); color: var(--chem); }
 
-    .toggle-group {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
+    .toggle-group { display: flex; gap: 12px; margin-bottom: 18px; }
 
     .toggle-btn {
       position: relative;
@@ -748,16 +607,8 @@
       transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
 
-    .toggle-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--text-main);
-    }
-
-    .toggle-btn.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--text-main);
-    }
+    .toggle-btn:hover { border-color: var(--border-strong); color: var(--text-main); }
+    .toggle-btn.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--text-main); }
 
     .btn {
       background-color: var(--primary);
@@ -776,30 +627,16 @@
       text-decoration: none;
     }
 
-    .btn:hover:not(:disabled) {
-      background-color: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
+    .btn:hover:not(:disabled) { background-color: var(--primary-hover); transform: translateY(-1px); }
     .btn:active:not(:disabled) { transform: translateY(0); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-accent {
-      background-color: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--card-highlight);
-    }
+    .btn-accent { background-color: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border-strong); box-shadow: var(--card-highlight); }
     .btn-accent:hover:not(:disabled) { background-color: var(--bg-input); }
     .btn-physics { background-color: var(--physics); color: #ffffff; }
     .btn-physics:hover:not(:disabled) { opacity: 0.92; }
     .btn-pdf { background-color: #dc2626; color: #ffffff; }
     .btn-pdf:hover:not(:disabled) { background-color: #b91c1c; }
-    .btn-outline {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      box-shadow: var(--card-highlight);
-    }
+    .btn-outline { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); box-shadow: var(--card-highlight); }
     .btn-outline:hover:not(:disabled) { border-color: var(--border-strong); background: var(--bg-input); }
 
     .symbol-bar {
@@ -825,10 +662,7 @@
       transition: border-color 0.14s ease, background-color 0.14s ease;
     }
 
-    .sym-btn:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-elevated);
-    }
+    .sym-btn:hover { border-color: var(--border-strong); background: var(--bg-elevated); }
 
     .output-toolbar {
       display: none;
@@ -876,6 +710,8 @@
       font-weight: 700;
       color: #000;
       margin-bottom: 6px;
+      break-after: avoid;
+      page-break-after: avoid;
     }
 
     .latex-paper .doc-meta {
@@ -885,17 +721,54 @@
       margin-bottom: 20px;
       padding-bottom: 14px;
       border-bottom: 1px solid #e5e7eb;
+      break-after: avoid;
+      page-break-after: avoid;
     }
 
-    .latex-paper h2 { font-size: 1.35rem; font-weight: 700; color: #000; margin: 22px 0 10px; }
-    .latex-paper h3 { font-size: 1.15rem; font-weight: 700; color: #1f2937; margin: 16px 0 8px; }
-    .latex-paper p { margin-bottom: 12px; text-align: justify; }
-    .latex-paper .katex-display { margin: 18px 0; overflow-x: auto; text-align: center; }
+    .latex-paper h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #000;
+      margin: 22px 0 10px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .latex-paper h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin: 16px 0 8px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .latex-paper p {
+      margin-bottom: 12px;
+      text-align: justify;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .latex-paper .katex-display {
+      margin: 18px 0;
+      overflow-x: auto;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
 
     .commons-media-box {
       margin: 0 0 22px;
       padding-bottom: 18px;
       border-bottom: 1px solid #e5e7eb;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .commons-media-box:empty,
+    .commons-media-box:not(:has(img[src])) {
+      display: none;
     }
 
     .commons-media-box img {
@@ -946,44 +819,13 @@
       text-align: center;
     }
 
-    .flashcard:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-
-    .flashcard::after {
-      content: "↻";
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      opacity: 0;
-      transition: opacity 0.15s ease;
-    }
-
+    .flashcard:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .flashcard::after { content: "↻"; position: absolute; top: 10px; right: 12px; font-size: 0.85rem; color: var(--text-muted); opacity: 0; transition: opacity 0.15s ease; }
     .flashcard:hover::after { opacity: 0.8; }
     .flashcard.flipped { background: var(--bg-card); border-color: var(--primary); }
 
-    .quiz-question {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      padding: 18px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-    }
-
-    .quiz-option {
-      display: block;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 9px;
-      margin-top: 8px;
-      cursor: pointer;
-      transition: border-color 0.14s ease, background-color 0.14s ease;
-    }
-
+    .quiz-question { background: var(--bg-input); border: 1px solid var(--border); padding: 18px; border-radius: 12px; margin-bottom: 14px; }
+    .quiz-option { display: block; background: var(--bg-card); border: 1px solid var(--border); padding: 10px 14px; border-radius: 9px; margin-top: 8px; cursor: pointer; transition: border-color 0.14s ease, background-color 0.14s ease; }
     .quiz-option:hover { border-color: var(--border-strong); }
     .quiz-option.correct { background: var(--primary-soft); border-color: var(--primary); }
     .quiz-option.wrong { background: rgba(220, 38, 38, 0.1); border-color: #dc2626; }
@@ -1008,43 +850,11 @@
     .title-highlight { color: var(--primary); }
     .title-highlight-alt { color: var(--physics); }
 
-    .binder-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .binder-toolbar input {
-      flex: 1;
-      min-width: 220px;
-      margin-bottom: 0;
-    }
-
-    .binder-filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .binder-filter-btn {
-      padding: 7px 13px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .binder-filter-btn.active {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border-color: var(--border-strong);
-      box-shadow: var(--card-highlight);
-    }
+    .binder-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+    .binder-toolbar input { flex: 1; min-width: 220px; margin-bottom: 0; }
+    .binder-filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .binder-filter-btn { padding: 7px 13px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-muted); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .binder-filter-btn.active { background: var(--bg-card); color: var(--text-main); border-color: var(--border-strong); box-shadow: var(--card-highlight); }
 
     .binder-item {
       position: relative;
@@ -1060,29 +870,10 @@
       transition: border-color 0.15s ease;
     }
 
-    .binder-item:hover {
-      border-color: var(--border-strong);
-    }
+    .binder-item:hover { border-color: var(--border-strong); }
 
-    .loader {
-      display: none;
-      align-items: center;
-      gap: 12px;
-      color: var(--text-muted);
-      font-weight: 500;
-      margin: 18px 0;
-      font-size: 0.9rem;
-    }
-
-    .spinner {
-      width: 18px;
-      height: 18px;
-      border: 2px solid var(--border);
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-    }
-
+    .loader { display: none; align-items: center; gap: 12px; color: var(--text-muted); font-weight: 500; margin: 18px 0; font-size: 0.9rem; }
+    .spinner { width: 18px; height: 18px; border: 2px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.75s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .file-drop {
@@ -1113,13 +904,7 @@
       flex-wrap: wrap;
     }
 
-    .hw-image-preview img {
-      max-height: 96px;
-      max-width: 180px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      object-fit: contain;
-    }
+    .hw-image-preview img { max-height: 96px; max-width: 180px; border-radius: 8px; border: 1px solid var(--border); object-fit: contain; }
 
     .status-toast {
       position: fixed;
@@ -1149,118 +934,24 @@
       font-size: 0.82rem;
     }
 
-    footer a {
-      color: var(--text-main);
-      text-decoration: none;
-      cursor: pointer;
-      margin-left: 14px;
-    }
-
+    footer a { color: var(--text-main); text-decoration: none; cursor: pointer; margin-left: 14px; }
     footer a:hover { text-decoration: underline; }
 
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 11, 16, 0.62);
-      backdrop-filter: blur(4px);
-      z-index: 999;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(9, 11, 16, 0.62); backdrop-filter: blur(4px); z-index: 999; justify-content: center; align-items: center; padding: 20px; }
+    .modal-box { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-strong); border-radius: 14px; max-width: 650px; width: 100%; padding: 28px; max-height: 85vh; overflow-y: auto; box-shadow: 0 24px 60px var(--hover-shadow); }
 
-    .modal-box {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      max-width: 650px;
-      width: 100%;
-      padding: 28px;
-      max-height: 85vh;
-      overflow-y: auto;
-      box-shadow: 0 24px 60px var(--hover-shadow);
-    }
+    .confirm-modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(9, 11, 16, 0.56); backdrop-filter: blur(3px); z-index: 1100; justify-content: center; align-items: center; padding: 20px; }
+    .confirm-modal-box { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-strong); border-radius: 14px; max-width: 460px; width: 100%; padding: 22px 24px; box-shadow: 0 20px 48px var(--hover-shadow); }
+    .confirm-modal-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
-    .confirm-modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 11, 16, 0.56);
-      backdrop-filter: blur(3px);
-      z-index: 1100;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    .confirm-modal-box {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      max-width: 460px;
-      width: 100%;
-      padding: 22px 24px;
-      box-shadow: 0 20px 48px var(--hover-shadow);
-    }
-
-    .confirm-modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .fullscreen-doc-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 11, 16, 0.88);
-      backdrop-filter: blur(6px);
-      z-index: 1150;
-      flex-direction: column;
-      padding: 16px;
-    }
-
-    .fullscreen-doc-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px 12px 0 0;
-      padding: 12px 18px;
-    }
-
-    .fullscreen-doc-scroll {
-      flex: 1;
-      overflow-y: auto;
-      background: #e5e7eb;
-      padding: 20px;
-      border-radius: 0 0 12px 12px;
-    }
-
-    .fullscreen-doc-scroll .latex-paper {
-      display: block !important;
-      border-radius: 10px;
-      max-width: 960px;
-      margin: 0 auto;
-    }
+    .fullscreen-doc-backdrop { display: none; position: fixed; inset: 0; background: rgba(9, 11, 16, 0.88); backdrop-filter: blur(6px); z-index: 1150; flex-direction: column; padding: 16px; }
+    .fullscreen-doc-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-strong); border-radius: 12px 12px 0 0; padding: 12px 18px; }
+    .fullscreen-doc-scroll { flex: 1; overflow-y: auto; background: #e5e7eb; padding: 20px; border-radius: 0 0 12px 12px; }
+    .fullscreen-doc-scroll .latex-paper { display: block !important; border-radius: 10px; max-width: 960px; margin: 0 auto; }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-      .ambient-blob {
-        animation: none;
-      }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+      .ambient-blob { animation: none; }
     }
 
     @media (max-width: 1120px) {
@@ -1288,7 +979,14 @@
     @media print {
       .sidebar, .ad-rail, .ad-banner-mobile, .ambient-bg, .output-toolbar, footer, #status-toast { display: none !important; }
       .workspace-shell { margin-left: 0 !important; width: 100% !important; }
-      .latex-paper { box-shadow: none !important; border: none !important; padding: 0 !important; }
+      .latex-paper {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
     }
   </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1557789574314038" crossorigin="anonymous"></script>
@@ -1397,8 +1095,7 @@
           <div class="workspace-header centered">
             <div class="workspace-kicker">Workspace • Math, Physics & Chemistry</div>
             <h1>Your <span class="title-highlight">interactive</span> STEM <em class="serif-accent">Academy</em></h1>
-            <p class="subtitle">A free interactive STEM learning platform offering lesson creation, homework solving, graphing, and study tools for math, physics, and chemistry. Features include step-by-step tutoring, animated visual simulations (such as multi-pendulum and orbital mechanics), and study path generation from uploaded materials.</p>
-            <p> Pick a subject, work through a topic or derivation, and toggle animations on whenever a visual helps.</p>
+            <p class="subtitle">Pick a subject, work through a topic or derivation, and toggle animations on whenever a visual helps.</p>
           </div>
 
           <div class="card">
@@ -1748,7 +1445,6 @@
           <div class="card" style="text-align:center;">
             <div class="ad-slot-label" style="margin-bottom:10px;">Advertisement</div>
             <div style="min-height:120px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); background:var(--bg-input); border-radius:10px; color:var(--text-muted); font-size:0.84rem;">
-              <!-- Paste your Google AdSense <ins class="adsbygoogle"> unit here -->
               Responsive AdSense display unit goes here
             </div>
           </div>
@@ -1769,7 +1465,7 @@
     </div>
 
     <footer>
-      <div>&copy; 2026 Sigma Atom Education • Video Partner: <strong>@Mathtutor1</strong></div>
+      <div>&copy; 2027 Sigma Atom Education • Video Partner: <strong>@Mathtutor1</strong></div>
       <div style="display:flex; flex-wrap:wrap; gap:14px;">
         <a style="margin-left:0;" onclick="openPolicyModal('about')">About</a>
         <a style="margin-left:0;" onclick="openPolicyModal('privacy')">Privacy Policy</a>
@@ -1840,9 +1536,7 @@
       toast.textContent = msg;
       toast.style.display = 'block';
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.style.display = 'none';
-      }, 3800);
+      window._toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 3800);
     }
 
     function openPolicyModal(type) {
@@ -1862,9 +1556,7 @@
     }
 
     function normalizePromptKey(parts) {
-      return parts
-        .map(p => String(p || "").trim().toLowerCase().replace(/\s+/g, " "))
-        .join("::");
+      return parts.map(p => String(p || "").trim().toLowerCase().replace(/\s+/g, " ")).join("::");
     }
 
     function readPromptCache(cacheKey) {
@@ -1874,9 +1566,7 @@
         const list = JSON.parse(raw);
         if (!Array.isArray(list)) return null;
         return list.find(entry => entry && entry.key === cacheKey) || null;
-      } catch (e) {
-        return null;
-      }
+      } catch (e) { return null; }
     }
 
     function writePromptCache(cacheKey, payload) {
@@ -1892,9 +1582,7 @@
           savedAt: Date.now()
         });
         localStorage.setItem(PROMPT_CACHE_KEY, JSON.stringify(filtered.slice(0, PROMPT_CACHE_MAX)));
-      } catch (e) {
-        // Ignore storage quota errors safely
-      }
+      } catch (e) {}
     }
 
     function buildDiagramGenerationPrompt(topicText, subject) {
@@ -1929,9 +1617,7 @@
         }
 
         applyTheme(localStorage.getItem('sigmaatom_theme') || 'light');
-        themeBtn.addEventListener('click', () => {
-          applyTheme(document.body.classList.contains('dark-mode') ? 'light' : 'dark');
-        });
+        themeBtn.addEventListener('click', () => applyTheme(document.body.classList.contains('dark-mode') ? 'light' : 'dark'));
 
         const mobileNavBtn = document.getElementById('btn-mobile-nav');
         const mobileNavLabel = document.getElementById('mobile-nav-label');
@@ -1950,9 +1636,7 @@
           document.body.classList.toggle('nav-collapsed', collapsed);
           localStorage.setItem('sigmaatom_nav_collapsed', collapsed ? '1' : '0');
         }
-        if (window.innerWidth > 850 && localStorage.getItem('sigmaatom_nav_collapsed') === '1') {
-          setDesktopCollapsed(true);
-        }
+        if (window.innerWidth > 850 && localStorage.getItem('sigmaatom_nav_collapsed') === '1') setDesktopCollapsed(true);
         mobileNavBtn?.addEventListener('click', () => setMobileDrawer(!document.body.classList.contains('mobile-drawer-open')));
         mobileBackdrop?.addEventListener('click', () => setMobileDrawer(false));
         collapseNavBtn?.addEventListener('click', () => {
@@ -1985,9 +1669,7 @@
 
         function setRequestBusy(busy) {
           isRequestInFlight = busy;
-          actionButtons.forEach(btn => {
-            btn.disabled = busy;
-          });
+          actionButtons.forEach(btn => { btn.disabled = busy; });
         }
 
         function showConfirmModal(message, options) {
@@ -2027,9 +1709,7 @@
             function onOk() { cleanup(hasThreeChoices ? 'recreate' : true); }
             function onExtra() { cleanup('reload'); }
             function onCancel() { cleanup(hasThreeChoices ? 'cancel' : false); }
-            function onBackdrop(e) {
-              if (e.target === backdrop) cleanup(hasThreeChoices ? 'cancel' : false);
-            }
+            function onBackdrop(e) { if (e.target === backdrop) cleanup(hasThreeChoices ? 'cancel' : false); }
 
             okBtn.addEventListener('click', onOk);
             cancelBtn.addEventListener('click', onCancel);
@@ -2044,18 +1724,11 @@
             return { action: "busy" };
           }
           const hit = cacheKey ? readPromptCache(cacheKey) : null;
-          if (!hit || !hit.data) {
-            return { action: "fresh", cachedEntry: null };
-          }
+          if (!hit || !hit.data) return { action: "fresh", cachedEntry: null };
 
           const choice = await showConfirmModal(
             "You already generated this " + (itemLabel || "item") + " earlier. Reload the saved text or recreate it?",
-            {
-              title: "Saved Result Found",
-              cancelText: "Cancel",
-              extraText: "Reload Old",
-              okText: "Recreate"
-            }
+            { title: "Saved Result Found", cancelText: "Cancel", extraText: "Reload Old", okText: "Recreate" }
           );
 
           if (choice === "cancel") return { action: "cancel" };
@@ -2108,9 +1781,7 @@
 
         function openFullscreenDoc(elementId, docTitle, filename) {
           const el = document.getElementById(elementId);
-          if (!el || el.style.display === 'none') {
-            return showToast("Generate a lesson or solution first.");
-          }
+          if (!el || el.style.display === 'none') return showToast("Generate a lesson or solution first.");
           activeFsElementId = elementId;
           activeFsFilename = filename || docTitle || 'SigmaAtom_Handout';
           fsTitle.innerHTML = '<i class="fa-solid fa-expand"></i> ' + escapeHtml(docTitle || 'Full Screen Handout');
@@ -2128,9 +1799,7 @@
         }
 
         document.getElementById('sigma-fs-close').addEventListener('click', closeFullscreenDoc);
-        fsBackdrop.addEventListener('click', e => {
-          if (e.target === fsBackdrop) closeFullscreenDoc();
-        });
+        fsBackdrop.addEventListener('click', e => { if (e.target === fsBackdrop) closeFullscreenDoc(); });
         document.getElementById('sigma-fs-download-pdf').addEventListener('click', () => {
           if (activeFsElementId) exportCleanPDF(activeFsElementId, activeFsFilename);
         });
@@ -2183,9 +1852,7 @@
           });
         });
 
-        topicSelect.addEventListener('change', () => {
-          if (topicSelect.value) studioInput.value = topicSelect.value;
-        });
+        topicSelect.addEventListener('change', () => { if (topicSelect.value) studioInput.value = topicSelect.value; });
         populatePresets(true);
 
         /* RK4 Simulation Engine */
@@ -2198,21 +1865,15 @@
         const rk4P3 = document.getElementById('rk4-p3');
 
         let rk4Paused = false;
-        let N = 2;
-        let bobMass = 10;
-        let grav = 9.8;
-        let angles = [];
-        let omegas = [];
-        let trail = [];
-        let bodies = [];
+        let N = 2, bobMass = 10, grav = 9.8;
+        let angles = [], omegas = [], trail = [], bodies = [];
 
         function initNPendulum(nLinks) {
           N = Math.max(1, Math.min(4, nLinks));
           rk4P1.value = N;
           const names = ["", "Single", "Double", "Triple", "Quadruple"];
           document.getElementById('rk4-lbl1').innerHTML = 'Pendulum Links (N): <span id="rk4-val1">' + N + '</span> (' + names[N] + ')';
-          angles = [];
-          omegas = [];
+          angles = []; omegas = [];
           for (let i = 0; i < N; i++) {
             angles.push(Math.PI / 1.45 + (i * 0.22) + (Math.random() - 0.5) * 0.12);
             omegas.push(0);
@@ -2233,9 +1894,7 @@
           const M = A.map((row, i) => [...row, b[i]]);
           for (let i = 0; i < n; i++) {
             let maxRow = i;
-            for (let k = i + 1; k < n; k++) {
-              if (Math.abs(M[k][i]) > Math.abs(M[maxRow][i])) maxRow = k;
-            }
+            for (let k = i + 1; k < n; k++) if (Math.abs(M[k][i]) > Math.abs(M[maxRow][i])) maxRow = k;
             [M[i], M[maxRow]] = [M[maxRow], M[i]];
             for (let k = i + 1; k < n; k++) {
               const factor = M[k][i] / M[i][i];
@@ -2261,30 +1920,20 @@
             for (let j = 0; j < N; j++) {
               const massFactor = (N - Math.max(i, j)) * bobMass;
               A[i][j] = massFactor * L * Math.cos(th[i] - th[j]);
-              if (i !== j) {
-                b[i] -= massFactor * L * w[j] * w[j] * Math.sin(th[i] - th[j]);
-              }
+              if (i !== j) b[i] -= massFactor * L * w[j] * w[j] * Math.sin(th[i] - th[j]);
             }
           }
           return solveLinearSystem(A, b);
         }
 
         function stepNPendulumRK4(dt) {
-          const k1_th = [...omegas];
-          const k1_w = computeNPendulumAccel(angles, omegas);
-          const th2 = angles.map((a, i) => a + 0.5 * dt * k1_th[i]);
-          const w2 = omegas.map((w, i) => w + 0.5 * dt * k1_w[i]);
-          const k2_th = [...w2];
-          const k2_w = computeNPendulumAccel(th2, w2);
-          const th3 = angles.map((a, i) => a + 0.5 * dt * k2_th[i]);
-          const w3 = omegas.map((w, i) => w + 0.5 * dt * k2_w[i]);
-          const k3_th = [...w3];
-          const k3_w = computeNPendulumAccel(th3, w3);
-          const th4 = angles.map((a, i) => a + dt * k3_th[i]);
-          const w4 = omegas.map((w, i) => w + dt * k3_w[i]);
-          const k4_th = [...w4];
-          const k4_w = computeNPendulumAccel(th4, w4);
-
+          const k1_th = [...omegas], k1_w = computeNPendulumAccel(angles, omegas);
+          const th2 = angles.map((a, i) => a + 0.5 * dt * k1_th[i]), w2 = omegas.map((w, i) => w + 0.5 * dt * k1_w[i]);
+          const k2_th = [...w2], k2_w = computeNPendulumAccel(th2, w2);
+          const th3 = angles.map((a, i) => a + 0.5 * dt * k2_th[i]), w3 = omegas.map((w, i) => w + 0.5 * dt * k2_w[i]);
+          const k3_th = [...w3], k3_w = computeNPendulumAccel(th3, w3);
+          const th4 = angles.map((a, i) => a + dt * k3_th[i]), w4 = omegas.map((w, i) => w + dt * k3_w[i]);
+          const k4_th = [...w4], k4_w = computeNPendulumAccel(th4, w4);
           for (let i = 0; i < N; i++) {
             angles[i] += (dt / 6) * (k1_th[i] + 2 * k2_th[i] + 2 * k3_th[i] + k4_th[i]);
             omegas[i] += (dt / 6) * (k1_w[i] + 2 * k2_w[i] + 2 * k3_w[i] + k4_w[i]);
@@ -2294,24 +1943,18 @@
         function stepOrbit(dt) {
           const G = 0.65;
           for (let i = 0; i < bodies.length; i++) {
-            let ax = 0;
-            let ay = 0;
+            let ax = 0, ay = 0;
             for (let j = 0; j < bodies.length; j++) {
               if (i === j) continue;
-              const dx = bodies[j].x - bodies[i].x;
-              const dy = bodies[j].y - bodies[i].y;
-              const distSq = dx * dx + dy * dy + 400;
-              const dist = Math.sqrt(distSq);
+              const dx = bodies[j].x - bodies[i].x, dy = bodies[j].y - bodies[i].y;
+              const distSq = dx * dx + dy * dy + 400, dist = Math.sqrt(distSq);
               const f = (G * bodies[j].m) / distSq;
-              ax += f * (dx / dist);
-              ay += f * (dy / dist);
+              ax += f * (dx / dist); ay += f * (dy / dist);
             }
-            bodies[i].vx += ax * dt;
-            bodies[i].vy += ay * dt;
+            bodies[i].vx += ax * dt; bodies[i].vy += ay * dt;
           }
           bodies.forEach(b => {
-            b.x += b.vx * dt;
-            b.y += b.vy * dt;
+            b.x += b.vx * dt; b.y += b.vy * dt;
             b.trail.push({ x: b.x, y: b.y });
             if (b.trail.length > 110) b.trail.shift();
           });
@@ -2325,109 +1968,67 @@
 
             if (mode === 'rk4-pendulum') {
               for (let s = 0; s < 4; s++) stepNPendulumRK4(0.05);
-              const cx = rk4Canvas.width / 2;
-              const cy = 90;
-              const L = 240 / N;
-              let curX = cx;
-              let curY = cy;
+              const cx = rk4Canvas.width / 2, cy = 90, L = 240 / N;
+              let curX = cx, curY = cy;
               const pts = [{ x: cx, y: cy }];
-
               for (let i = 0; i < N; i++) {
-                curX += L * Math.sin(angles[i]);
-                curY += L * Math.cos(angles[i]);
+                curX += L * Math.sin(angles[i]); curY += L * Math.cos(angles[i]);
                 pts.push({ x: curX, y: curY });
               }
-
               trail.push({ x: curX, y: curY });
               if (trail.length > 150) trail.shift();
-
               if (trail.length > 1) {
-                rk4Ctx.beginPath();
-                rk4Ctx.moveTo(trail[0].x, trail[0].y);
+                rk4Ctx.beginPath(); rk4Ctx.moveTo(trail[0].x, trail[0].y);
                 for (let i = 1; i < trail.length; i++) rk4Ctx.lineTo(trail[i].x, trail[i].y);
-                rk4Ctx.strokeStyle = '#38bdf8';
-                rk4Ctx.lineWidth = 2.5;
-                rk4Ctx.stroke();
+                rk4Ctx.strokeStyle = '#38bdf8'; rk4Ctx.lineWidth = 2.5; rk4Ctx.stroke();
               }
-
-              rk4Ctx.strokeStyle = '#e2e8f0';
-              rk4Ctx.lineWidth = 3;
-              rk4Ctx.beginPath();
+              rk4Ctx.strokeStyle = '#e2e8f0'; rk4Ctx.lineWidth = 3; rk4Ctx.beginPath();
               rk4Ctx.moveTo(pts[0].x, pts[0].y);
               for (let i = 1; i < pts.length; i++) rk4Ctx.lineTo(pts[i].x, pts[i].y);
               rk4Ctx.stroke();
-
               const colors = ['#94a3b8', '#22c55e', '#ec4899', '#38bdf8', '#f59e0b'];
               pts.forEach((p, idx) => {
                 rk4Ctx.fillStyle = colors[idx % colors.length];
-                rk4Ctx.beginPath();
-                rk4Ctx.arc(p.x, p.y, idx === 0 ? 6 : 7 + bobMass * 0.3, 0, Math.PI * 2);
-                rk4Ctx.fill();
+                rk4Ctx.beginPath(); rk4Ctx.arc(p.x, p.y, idx === 0 ? 6 : 7 + bobMass * 0.3, 0, Math.PI * 2); rk4Ctx.fill();
               });
-
-              rk4Ctx.fillStyle = '#e2e8f0';
-              rk4Ctx.font = '13px JetBrains Mono';
+              rk4Ctx.fillStyle = '#e2e8f0'; rk4Ctx.font = '13px JetBrains Mono';
               rk4Ctx.fillText('Lagrangian RK4 Solver | Links N = ' + N + ' | m = ' + bobMass + ' kg | g = ' + grav.toFixed(1) + ' m/s²', 20, 26);
             } else if (mode === 'rk4-orbit') {
               for (let s = 0; s < 3; s++) stepOrbit(0.45);
-              const cx = rk4Canvas.width / 2;
-              const cy = rk4Canvas.height / 2;
+              const cx = rk4Canvas.width / 2, cy = rk4Canvas.height / 2;
               bodies.forEach(b => {
                 if (b.trail.length > 1) {
-                  rk4Ctx.beginPath();
-                  rk4Ctx.moveTo(cx + b.trail[0].x, cy + b.trail[0].y);
+                  rk4Ctx.beginPath(); rk4Ctx.moveTo(cx + b.trail[0].x, cy + b.trail[0].y);
                   for (let i = 1; i < b.trail.length; i++) rk4Ctx.lineTo(cx + b.trail[i].x, cy + b.trail[i].y);
-                  rk4Ctx.strokeStyle = b.color;
-                  rk4Ctx.lineWidth = 2;
-                  rk4Ctx.stroke();
+                  rk4Ctx.strokeStyle = b.color; rk4Ctx.lineWidth = 2; rk4Ctx.stroke();
                 }
-                rk4Ctx.fillStyle = b.color;
-                rk4Ctx.beginPath();
-                rk4Ctx.arc(cx + b.x, cy + b.y, b.m > 500 ? 12 : 7, 0, Math.PI * 2);
-                rk4Ctx.fill();
+                rk4Ctx.fillStyle = b.color; rk4Ctx.beginPath();
+                rk4Ctx.arc(cx + b.x, cy + b.y, b.m > 500 ? 12 : 7, 0, Math.PI * 2); rk4Ctx.fill();
               });
-              rk4Ctx.fillStyle = '#e2e8f0';
-              rk4Ctx.font = '13px JetBrains Mono';
+              rk4Ctx.fillStyle = '#e2e8f0'; rk4Ctx.font = '13px JetBrains Mono';
               rk4Ctx.fillText('Three-Body Gravitational Chaos Simulation (Newtonian RK4)', 20, 26);
             }
           }
           requestAnimationFrame(animateRK4);
         }
 
-        initNPendulum(2);
-        initOrbit();
-        animateRK4();
+        initNPendulum(2); initOrbit(); animateRK4();
 
         rk4P1.addEventListener('input', () => initNPendulum(parseInt(rk4P1.value, 10)));
-        rk4P2.addEventListener('input', () => {
-          bobMass = +rk4P2.value;
-          document.getElementById('rk4-val2').textContent = bobMass;
-        });
-        rk4P3.addEventListener('input', () => {
-          grav = +rk4P3.value;
-          document.getElementById('rk4-val3').textContent = grav.toFixed(1);
-        });
-        document.getElementById('btn-rk4-reset').addEventListener('click', () => {
-          if (simModeSelect.value === 'rk4-orbit') initOrbit();
-          else initNPendulum(N);
-        });
-        document.getElementById('btn-rk4-pause').addEventListener('click', () => {
-          rk4Paused = !rk4Paused;
-        });
+        rk4P2.addEventListener('input', () => { bobMass = +rk4P2.value; document.getElementById('rk4-val2').textContent = bobMass; });
+        rk4P3.addEventListener('input', () => { grav = +rk4P3.value; document.getElementById('rk4-val3').textContent = grav.toFixed(1); });
+        document.getElementById('btn-rk4-reset').addEventListener('click', () => { if (simModeSelect.value === 'rk4-orbit') initOrbit(); else initNPendulum(N); });
+        document.getElementById('btn-rk4-pause').addEventListener('click', () => { rk4Paused = !rk4Paused; });
 
         /* Desmos Helpers */
-        let studioCalc = null;
-        let fullCalc = null;
+        let studioCalc = null, fullCalc = null;
 
         function ensureStudioCalc() {
           if (!studioCalc && window.Desmos && typeof Desmos.GraphingCalculator === 'function') {
             const el = document.getElementById('desmos-studio-calc');
             if (el) {
-              try {
-                studioCalc = Desmos.GraphingCalculator(el, { expressions: true, settingsMenu: true });
-              } catch (e) {
-                studioCalc = null;
-              }
+              try { studioCalc = Desmos.GraphingCalculator(el, { expressions: true, settingsMenu: true }); }
+              catch (e) { studioCalc = null; }
             }
           }
           return studioCalc;
@@ -2440,21 +2041,16 @@
           const rk4Wrap = document.getElementById('rk4-wrapper');
           const desmosWrap = document.getElementById('desmos-wrapper');
           if (mode === 'desmos') {
-            rk4Wrap.style.display = 'none';
-            desmosWrap.style.display = 'block';
-            const sc = ensureStudioCalc();
-            if (sc) sc.resize();
+            rk4Wrap.style.display = 'none'; desmosWrap.style.display = 'block';
+            const sc = ensureStudioCalc(); if (sc) sc.resize();
           } else {
-            desmosWrap.style.display = 'none';
-            rk4Wrap.style.display = 'block';
+            desmosWrap.style.display = 'none'; rk4Wrap.style.display = 'block';
             if (mode === 'rk4-orbit') initOrbit();
           }
         }
 
         simModeSelect.addEventListener('change', () => switchVisualEngine(simModeSelect.value));
-        document.getElementById('btn-close-sim').addEventListener('click', () => {
-          simCard.style.display = 'none';
-        });
+        document.getElementById('btn-close-sim').addEventListener('click', () => { simCard.style.display = 'none'; });
 
         document.getElementById('btn-toggle-sim').addEventListener('click', async () => {
           if (simCard.style.display === 'none') {
@@ -2500,90 +2096,41 @@
 
         function matchPresetSimulation(promptText) {
           const q = promptText.toLowerCase();
-
-          if (q.includes('quadruple pendulum') || q.includes('4-link pendulum')) {
-            switchVisualEngine('rk4-pendulum', 'Quadruple Pendulum (N = 4) Chaotic Simulation');
-            initNPendulum(4);
-            return true;
-          }
-          if (q.includes('triple pendulum') || q.includes('3-link pendulum')) {
-            switchVisualEngine('rk4-pendulum', 'Triple Pendulum (N = 3) Chaotic Simulation');
-            initNPendulum(3);
-            return true;
-          }
-          if (q.includes('double pendulum') || q.includes('2-link pendulum')) {
-            switchVisualEngine('rk4-pendulum', 'Double Pendulum (N = 2) Chaotic Simulation');
-            initNPendulum(2);
-            return true;
-          }
-          if (q.includes('pendulum')) {
-            switchVisualEngine('rk4-pendulum', 'Simple Pendulum (N = 1) Harmonic Simulation');
-            initNPendulum(1);
-            return true;
-          }
-          if (q.includes('three-body') || q.includes('3-body') || q.includes('orbit')) {
-            switchVisualEngine('rk4-orbit', 'Three-Body Gravitational Orbit Simulation');
-            return true;
-          }
+          if (q.includes('quadruple pendulum') || q.includes('4-link pendulum')) { switchVisualEngine('rk4-pendulum', 'Quadruple Pendulum (N = 4) Chaotic Simulation'); initNPendulum(4); return true; }
+          if (q.includes('triple pendulum') || q.includes('3-link pendulum')) { switchVisualEngine('rk4-pendulum', 'Triple Pendulum (N = 3) Chaotic Simulation'); initNPendulum(3); return true; }
+          if (q.includes('double pendulum') || q.includes('2-link pendulum')) { switchVisualEngine('rk4-pendulum', 'Double Pendulum (N = 2) Chaotic Simulation'); initNPendulum(2); return true; }
+          if (q.includes('pendulum')) { switchVisualEngine('rk4-pendulum', 'Simple Pendulum (N = 1) Harmonic Simulation'); initNPendulum(1); return true; }
+          if (q.includes('three-body') || q.includes('3-body') || q.includes('orbit')) { switchVisualEngine('rk4-orbit', 'Three-Body Gravitational Orbit Simulation'); return true; }
           if (q.includes('tangent') || q.includes('derivative')) {
             switchVisualEngine('desmos', 'Animated Derivative Tangent Line (Drag or Play t)');
-            setDesmosExprs([
-              { latex: 'f(x) = x^2' },
-              { latex: 't = 1', sliderBounds: { min: -3, max: 3, step: 0.05 }, playing: true },
-              { latex: "y = f(t) + f'(t)(x - t)", color: '#dc2626' },
-              { latex: '(t, f(t))', color: '#0284c7' }
-            ], { left: -4, right: 4, bottom: -3, top: 9 });
+            setDesmosExprs([{ latex: 'f(x) = x^2' }, { latex: 't = 1', sliderBounds: { min: -3, max: 3, step: 0.05 }, playing: true }, { latex: "y = f(t) + f'(t)(x - t)", color: '#dc2626' }, { latex: '(t, f(t))', color: '#0284c7' }], { left: -4, right: 4, bottom: -3, top: 9 });
             return true;
           }
           if (q.includes('projectile')) {
             switchVisualEngine('desmos', 'Animated 2D Projectile Trajectory');
-            setDesmosExprs([
-              { latex: 'v_0 = 32', sliderBounds: { min: 5, max: 60, step: 1 } },
-              { latex: 'a = 45', sliderBounds: { min: 5, max: 85, step: 1 } },
-              { latex: 't = 0', sliderBounds: { min: 0, max: 6, step: 0.05 }, playing: true },
-              { latex: 'y = x\\tan(a\\pi/180) - \\frac{9.8 x^2}{2(v_0\\cos(a\\pi/180))^2} \\{y \\ge 0\\}', color: '#0284c7' },
-              { latex: '(v_0\\cos(a\\pi/180)t, v_0\\sin(a\\pi/180)t - 4.9t^2)', color: '#dc2626' }
-            ], { left: -5, right: 115, bottom: -8, top: 65 });
+            setDesmosExprs([{ latex: 'v_0 = 32', sliderBounds: { min: 5, max: 60, step: 1 } }, { latex: 'a = 45', sliderBounds: { min: 5, max: 85, step: 1 } }, { latex: 't = 0', sliderBounds: { min: 0, max: 6, step: 0.05 }, playing: true }, { latex: 'y = x\\tan(a\\pi/180) - \\frac{9.8 x^2}{2(v_0\\cos(a\\pi/180))^2} \\{y \\ge 0\\}', color: '#0284c7' }, { latex: '(v_0\\cos(a\\pi/180)t, v_0\\sin(a\\pi/180)t - 4.9t^2)', color: '#dc2626' }], { left: -5, right: 115, bottom: -8, top: 65 });
             return true;
           }
           if (q.includes('wave') || q.includes('trig') || q.includes('sine') || q.includes('cosine')) {
             switchVisualEngine('desmos', 'Animated Wave Interference & Trig Graph');
-            setDesmosExprs([
-              { latex: 'f_1 = 2.0', sliderBounds: { min: 0.5, max: 5, step: 0.1 } },
-              { latex: 'f_2 = 2.4', sliderBounds: { min: 0.5, max: 5, step: 0.1 } },
-              { latex: 't = 0', sliderBounds: { min: 0, max: 20, step: 0.05 }, playing: true },
-              { latex: 'y = \\sin(f_1 x - 3t) + \\sin(f_2 x - 3t)', color: '#16a34a' }
-            ], { left: 0, right: 18, bottom: -3.5, top: 3.5 });
+            setDesmosExprs([{ latex: 'f_1 = 2.0', sliderBounds: { min: 0.5, max: 5, step: 0.1 } }, { latex: 'f_2 = 2.4', sliderBounds: { min: 0.5, max: 5, step: 0.1 } }, { latex: 't = 0', sliderBounds: { min: 0, max: 20, step: 0.05 }, playing: true }, { latex: 'y = \\sin(f_1 x - 3t) + \\sin(f_2 x - 3t)', color: '#16a34a' }], { left: 0, right: 18, bottom: -3.5, top: 3.5 });
             return true;
           }
           if (q.includes('titration') || q.includes('ph')) {
             switchVisualEngine('desmos', 'Acid–Base Titration Curve');
-            setDesmosExprs([
-              { latex: 'V_e = 25', sliderBounds: { min: 10, max: 40, step: 1 } },
-              { latex: 'y = 7 + \\frac{14}{\\pi}\\arctan(0.6(x - V_e)) \\{0 \\le x \\le 50\\}', color: '#4338ca' },
-              { latex: '(V_e, 7)', color: '#16a34a' }
-            ], { left: -2, right: 55, bottom: -1, top: 15 });
+            setDesmosExprs([{ latex: 'V_e = 25', sliderBounds: { min: 10, max: 40, step: 1 } }, { latex: 'y = 7 + \\frac{14}{\\pi}\\arctan(0.6(x - V_e)) \\{0 \\le x \\le 50\\}', color: '#4338ca' }, { latex: '(V_e, 7)', color: '#16a34a' }], { left: -2, right: 55, bottom: -1, top: 15 });
             return true;
           }
           if (q.includes('kinetics') || q.includes('rate')) {
             switchVisualEngine('desmos', 'Animated First-Order Reaction Kinetics');
-            setDesmosExprs([
-              { latex: 'k = 0.45', sliderBounds: { min: 0.1, max: 1.5, step: 0.05 } },
-              { latex: 't = 0', sliderBounds: { min: 0, max: 10, step: 0.05 }, playing: true },
-              { latex: 'y = e^{-kx} \\{x \\ge 0\\}', color: '#4338ca' },
-              { latex: '(t, e^{-kt})', color: '#0284c7' }
-            ], { left: -0.5, right: 10, bottom: -0.1, top: 1.2 });
+            setDesmosExprs([{ latex: 'k = 0.45', sliderBounds: { min: 0.1, max: 1.5, step: 0.05 } }, { latex: 't = 0', sliderBounds: { min: 0, max: 10, step: 0.05 }, playing: true }, { latex: 'y = e^{-kx} \\{x \\ge 0\\}', color: '#4338ca' }, { latex: '(t, e^{-kt})', color: '#0284c7' }], { left: -0.5, right: 10, bottom: -0.1, top: 1.2 });
             return true;
           }
-
           return false;
         }
 
         function maybeShowSimulation(promptText, rawAiReply) {
-          if (!animToggle || !animToggle.checked) {
-            simCard.style.display = 'none';
-            return false;
-          }
+          if (!animToggle || !animToggle.checked) { simCard.style.display = 'none'; return false; }
           if (matchPresetSimulation(promptText)) return true;
           if (rawAiReply) {
             const lines = cleanDesmosLines(rawAiReply);
@@ -2612,9 +2159,7 @@
                 fullCalc = Desmos.GraphingCalculator(document.getElementById('desmos-full-calc'), { expressions: true, settingsMenu: true });
                 fullCalc.setExpression({ id: 'g1', latex: 'y = x^2 - 4' });
                 fullCalc.setExpression({ id: 'g2', latex: 'y = 2x - 1' });
-              } catch (e) {
-                fullCalc = null;
-              }
+              } catch (e) { fullCalc = null; }
             }
             if (tabId === 'binder') renderBinder();
           });
@@ -2623,16 +2168,8 @@
         /* Homework Mode & Symbol Bar */
         const modeStepBtn = document.getElementById('mode-step');
         const modeSimpleBtn = document.getElementById('mode-simple');
-        modeStepBtn.addEventListener('click', () => {
-          hwMode = 'step';
-          modeStepBtn.classList.add('selected');
-          modeSimpleBtn.classList.remove('selected');
-        });
-        modeSimpleBtn.addEventListener('click', () => {
-          hwMode = 'simple';
-          modeSimpleBtn.classList.add('selected');
-          modeStepBtn.classList.remove('selected');
-        });
+        modeStepBtn.addEventListener('click', () => { hwMode = 'step'; modeStepBtn.classList.add('selected'); modeSimpleBtn.classList.remove('selected'); });
+        modeSimpleBtn.addEventListener('click', () => { hwMode = 'simple'; modeSimpleBtn.classList.add('selected'); modeStepBtn.classList.remove('selected'); });
 
         const hwInput = document.getElementById('hw-input');
         document.querySelectorAll('.sym-btn').forEach(btn => {
@@ -2660,66 +2197,35 @@
         document.getElementById('btn-clear-hw-image').addEventListener('click', clearHwImage);
 
         async function prepareImageForBackend(file, maxDimension = 1280, jpegQuality = 0.75) {
-          if (!file || !file.type || !file.type.startsWith("image/")) {
-            throw new Error("Please select a valid image file.");
-          }
-
+          if (!file || !file.type || !file.type.startsWith("image/")) throw new Error("Please select a valid image file.");
           const dataUrl = await new Promise((resolve, reject) => {
             const reader = new FileReader();
             reader.onload = () => resolve(String(reader.result || ""));
             reader.onerror = () => reject(new Error("Could not read image file."));
             reader.readAsDataURL(file);
           });
-
           const img = await new Promise((resolve, reject) => {
             const el = new Image();
             el.onload = () => resolve(el);
             el.onerror = () => reject(new Error("Could not decode image."));
             el.src = dataUrl;
           });
-
-          let width = img.naturalWidth || img.width || 1;
-          let height = img.naturalHeight || img.height || 1;
-
+          let width = img.naturalWidth || img.width || 1, height = img.naturalHeight || img.height || 1;
           if (width > maxDimension || height > maxDimension) {
-            if (width >= height) {
-              height = Math.max(1, Math.round((height * maxDimension) / width));
-              width = maxDimension;
-            } else {
-              width = Math.max(1, Math.round((width * maxDimension) / height));
-              height = maxDimension;
-            }
+            if (width >= height) { height = Math.max(1, Math.round((height * maxDimension) / width)); width = maxDimension; }
+            else { width = Math.max(1, Math.round((width * maxDimension) / height)); height = maxDimension; }
           }
-
           const canvas = document.createElement("canvas");
-          canvas.width = width;
-          canvas.height = height;
-
+          canvas.width = width; canvas.height = height;
           const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, width, height);
-          ctx.drawImage(img, 0, 0, width, height);
-
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, width, height); ctx.drawImage(img, 0, 0, width, height);
           const compressedDataUrl = canvas.toDataURL("image/jpeg", jpegQuality);
           const commaIndex = compressedDataUrl.indexOf(",");
-          const base64 = commaIndex >= 0 ? compressedDataUrl.slice(commaIndex + 1) : "";
-
-          return {
-            dataUrl: compressedDataUrl,
-            base64,
-            mimeType: "image/jpeg",
-            fileName: file.name,
-            width,
-            height
-          };
+          return { dataUrl: compressedDataUrl, base64: commaIndex >= 0 ? compressedDataUrl.slice(commaIndex + 1) : "", mimeType: "image/jpeg", fileName: file.name, width, height };
         }
 
         function bindUniversalUpload(dropId, inputId, textareaId, labelId, isHomework) {
-          const drop = document.getElementById(dropId);
-          const input = document.getElementById(inputId);
-          const label = document.getElementById(labelId);
-          const textarea = document.getElementById(textareaId);
-
+          const drop = document.getElementById(dropId), input = document.getElementById(inputId), label = document.getElementById(labelId), textarea = document.getElementById(textareaId);
           drop.addEventListener('click', () => input.click());
           input.addEventListener('change', async () => {
             const file = input.files[0];
@@ -2730,13 +2236,7 @@
                 if (isHomework) {
                   label.innerHTML = ' <strong style="color:#d97706;">Resizing &amp; compressing photo (' + escapeHtml(file.name) + ')...</strong>';
                   const prepared = await prepareImageForBackend(file, 1280, 0.75);
-                  hwImagePayload = {
-                    base64: prepared.base64,
-                    mimeType: prepared.mimeType,
-                    fileName: prepared.fileName,
-                    width: prepared.width,
-                    height: prepared.height
-                  };
+                  hwImagePayload = { base64: prepared.base64, mimeType: prepared.mimeType, fileName: prepared.fileName, width: prepared.width, height: prepared.height };
                   document.getElementById('hw-preview-img').src = prepared.dataUrl;
                   document.getElementById('hw-preview-name').textContent = prepared.fileName + ' (' + prepared.width + 'x' + prepared.height + ' JPEG) ready for Vision';
                   document.getElementById('hw-image-preview').style.display = 'flex';
@@ -2766,10 +2266,7 @@
                 label.innerHTML = ' <strong style="color:#15803d;">Word Doc Loaded: ' + escapeHtml(file.name) + '</strong>';
               } else {
                 const reader = new FileReader();
-                reader.onload = e => {
-                  textarea.value = e.target.result;
-                  label.innerHTML = ' <strong style="color:#15803d;">File Loaded: ' + escapeHtml(file.name) + '</strong>';
-                };
+                reader.onload = e => { textarea.value = e.target.result; label.innerHTML = ' <strong style="color:#15803d;">File Loaded: ' + escapeHtml(file.name) + '</strong>'; };
                 reader.readAsText(file);
               }
             } catch (err) {
@@ -2787,38 +2284,20 @@
             .replace(/\\\\(?=[a-zA-Z0-9{}\[\]()^_])/g, '\\')
             .replace(/\\ce\{([^{}]+)\}/g, (match, inner) => {
               if (window.katex && window.katex.__mhchemLoaded) return match;
-              return inner
-                .replace(/->/g, ' \\rightarrow ')
-                .replace(/<=>|<->/g, ' \\rightleftharpoons ')
-                .replace(/([A-Za-z)\]])(\d+)/g, '$1_{$2}');
+              return inner.replace(/->/g, ' \\rightarrow ').replace(/<=>|<->/g, ' \\rightleftharpoons ').replace(/([A-Za-z)\]])(\d+)/g, '$1_{$2}');
             });
         }
 
         function safeRenderKatex(tex, displayMode) {
           const cleanTex = String(tex || '').trim();
           if (!cleanTex) return '';
-          if (!window.katex) {
-            return displayMode
-              ? '<div class="katex-display">' + escapeHtml(cleanTex) + '</div>'
-              : escapeHtml(cleanTex);
-          }
+          if (!window.katex) return displayMode ? '<div class="katex-display">' + escapeHtml(cleanTex) + '</div>' : escapeHtml(cleanTex);
           try {
-            const out = katex.renderToString(cleanTex, {
-              displayMode: Boolean(displayMode),
-              throwOnError: true,
-              strict: false
-            });
+            const out = katex.renderToString(cleanTex, { displayMode: Boolean(displayMode), throwOnError: true, strict: false });
             return displayMode ? '<div class="katex-display">' + out + '</div>' : out;
           } catch (err) {
-            const fallbackTex = cleanTex
-              .replace(/\\ce\{([^{}]+)\}/g, '$1')
-              .replace(/\\text\{([^{}]+)\}/g, '$1')
-              .replace(/\\mathrm\{([^{}]+)\}/g, '$1')
-              .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1)/($2)')
-              .replace(/\\/g, '');
-            return displayMode
-              ? '<div class="katex-display"><span>' + escapeHtml(fallbackTex) + '</span></div>'
-              : '<span>' + escapeHtml(fallbackTex) + '</span>';
+            const fallbackTex = cleanTex.replace(/\\ce\{([^{}]+)\}/g, '$1').replace(/\\text\{([^{}]+)\}/g, '$1').replace(/\\mathrm\{([^{}]+)\}/g, '$1').replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1)/($2)').replace(/\\/g, '');
+            return displayMode ? '<div class="katex-display"><span>' + escapeHtml(fallbackTex) + '</span></div>' : '<span>' + escapeHtml(fallbackTex) + '</span>';
           }
         }
 
@@ -2833,35 +2312,24 @@
             return tok;
           });
           let html = escapeHtml(protectedStr);
-          tokens.forEach(item => {
-            html = html.split(item.tok).join(safeRenderKatex(item.tex, item.isDisplay));
-          });
+          tokens.forEach(item => { html = html.split(item.tok).join(safeRenderKatex(item.tex, item.isDisplay)); });
           return html;
         }
 
         function buildGeneratedImageHtml(imageObj, imageSearched, imageError) {
           if (!imageObj || !imageObj.url) {
             if (!imageSearched) return '';
-            const msg = imageError
-              ? ('Diagram note: ' + escapeHtml(imageError))
-              : 'Diagram generation did not return an image for this run—try Recreate.';
+            const msg = imageError ? ('Diagram note: ' + escapeHtml(imageError)) : 'Diagram generation did not return an image for this run—try Recreate.';
             return '<div class="commons-media-box"><div class="commons-note-text">' + msg + '</div></div>';
           }
           const safeUrl = String(imageObj.url).replace(/"/g, '&quot;');
           const safeTitle = escapeHtml(imageObj.title || 'Generated STEM diagram');
           const safeArtist = escapeHtml(imageObj.artist || 'Generated Diagram');
-          const safeSource = imageObj.sourceUrl
-            ? ' • <a href="' + String(imageObj.sourceUrl).replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer">Source</a>'
-            : '';
-
+          const safeSource = imageObj.sourceUrl ? ' • <a href="' + String(imageObj.sourceUrl).replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer">Source</a>' : '';
           return (
             '<div class="commons-media-box">' +
             '<img src="' + safeUrl + '" alt="' + safeTitle + '">' +
-            '<div class="commons-credit-text">' +
-            '<strong>Diagram:</strong> ' + safeTitle + ' • ' +
-            '<strong>By:</strong> ' + safeArtist +
-            safeSource +
-            '</div>' +
+            '<div class="commons-credit-text"><strong>Diagram:</strong> ' + safeTitle + ' • <strong>By:</strong> ' + safeArtist + safeSource + '</div>' +
             '</div>'
           );
         }
@@ -2873,14 +2341,7 @@
           const displayMatches = rawText.match(/\$\$/g);
           if (displayMatches && displayMatches.length % 2 !== 0) rawText += "\n$$";
 
-          rawStore[key] = {
-            title: docTitle,
-            subtitle: subtitleText,
-            subject: subjectTag || currentSubject,
-            content: rawText,
-            image: imageObj || null,
-            imageSearched: Boolean(imageSearched)
-          };
+          rawStore[key] = { title: docTitle, subtitle: subtitleText, subject: subjectTag || currentSubject, content: rawText, image: imageObj || null, imageSearched: Boolean(imageSearched) };
 
           const outputEl = document.getElementById('output-' + key);
           const toolbarEl = document.getElementById('toolbar-' + key);
@@ -2895,7 +2356,6 @@
           });
 
           protectedText = protectedText.replace(/\$/g, '');
-
           const safeText = escapeHtml(protectedText);
           const html = safeText
             .replace(/^### (.*$)/gim, '<h3>$1</h3>')
@@ -2911,9 +2371,7 @@
             return '<p>' + b.replace(/\n/g, '<br>') + '</p>';
           }).join('');
 
-          mathTokens.forEach(item => {
-            formattedBlocks = formattedBlocks.split(item.token).join(safeRenderKatex(item.tex, item.isDisplay));
-          });
+          mathTokens.forEach(item => { formattedBlocks = formattedBlocks.split(item.token).join(safeRenderKatex(item.tex, item.isDisplay)); });
 
           outputEl.innerHTML =
             '<h1 class="doc-title">' + escapeHtml(docTitle) + '</h1>' +
@@ -2953,30 +2411,14 @@
           function finishWithResult(text, imageObj, imageError) {
             loader.style.display = 'none';
             setRequestBusy(false);
-            if (cacheKey) {
-              writePromptCache(cacheKey, {
-                data: text,
-                image: null,
-                imageSearched: wantsImg
-              });
-            }
+            if (cacheKey) writePromptCache(cacheKey, { data: text, image: null, imageSearched: wantsImg });
             onSuccess(text, imageObj || null, wantsImg, false, imageError || null);
           }
 
           if (SIGMA_ATOM_API_URL && SIGMA_ATOM_API_URL.startsWith("https://script.google.com/")) {
             try {
-              const payload = {
-                mode,
-                systemPrompt,
-                userPrompt,
-                includeImage: wantsImg,
-                generateImage: wantsImg,
-                diagramPrompt
-              };
-              if (imageData && imageData.base64) {
-                payload.imageBase64 = imageData.base64;
-                payload.imageMimeType = imageData.mimeType || 'image/jpeg';
-              }
+              const payload = { mode, systemPrompt, userPrompt, includeImage: wantsImg, generateImage: wantsImg, diagramPrompt };
+              if (imageData && imageData.base64) { payload.imageBase64 = imageData.base64; payload.imageMimeType = imageData.mimeType || 'image/jpeg'; }
               const res = await fetch(SIGMA_ATOM_API_URL, {
                 method: "POST",
                 redirect: "follow",
@@ -2984,28 +2426,17 @@
                 body: JSON.stringify(payload)
               });
               const data = await res.json();
-              if (data && data.success && data.data) {
-                finishWithResult(data.data, data.image || null, data.imageError || null);
-                return;
-              }
-              loader.style.display = 'none';
-              setRequestBusy(false);
+              if (data && data.success && data.data) { finishWithResult(data.data, data.image || null, data.imageError || null); return; }
+              loader.style.display = 'none'; setRequestBusy(false);
               showToast(data && data.error ? data.error : "AI tutor is temporarily busy—please try again in a few seconds.");
               return;
-            } catch (err) {
-              // Fall through to Apps Script iframe or browser fallback
-            }
+            } catch (err) {}
           }
 
           if (window.google && google.script && google.script.run) {
             google.script.run
-              .withSuccessHandler(async res => {
-                if (res && res.success) finishWithResult(res.data, res.image || null, null);
-                else await fallbackBrowserAI(systemPrompt, userPrompt, loader, finishWithResult);
-              })
-              .withFailureHandler(async () => {
-                await fallbackBrowserAI(systemPrompt, userPrompt, loader, finishWithResult);
-              })
+              .withSuccessHandler(async res => { if (res && res.success) finishWithResult(res.data, res.image || null, null); else await fallbackBrowserAI(systemPrompt, userPrompt, loader, finishWithResult); })
+              .withFailureHandler(async () => { await fallbackBrowserAI(systemPrompt, userPrompt, loader, finishWithResult); })
               .askAI(systemPrompt, userPrompt);
           } else {
             await fallbackBrowserAI(systemPrompt, userPrompt, loader, finishWithResult);
@@ -3017,22 +2448,11 @@
             const res = await fetch("https://text.pollinations.ai/", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                messages: [
-                  { role: "system", content: systemPrompt },
-                  { role: "user", content: userPrompt }
-                ],
-                model: "openai",
-                seed: Math.floor(Math.random() * 100000)
-              })
+              body: JSON.stringify({ messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userPrompt }], model: "openai", seed: Math.floor(Math.random() * 100000) })
             });
-            if (res.ok) {
-              finishWithResult(await res.text(), null, null);
-              return;
-            }
+            if (res.ok) { finishWithResult(await res.text(), null, null); return; }
           } catch (e) {}
-          loader.style.display = 'none';
-          setRequestBusy(false);
+          loader.style.display = 'none'; setRequestBusy(false);
           showToast("AI tutor is temporarily busy—please try again in a few seconds.");
         }
 
@@ -3046,10 +2466,7 @@
           let wantsAnimation = !!(animToggle && animToggle.checked);
           if (wantsAnimation && looksNonGraphingOrChemistry(currentSubject, topic)) {
             const ok = await showConfirmModal(ANIMATION_WARNING_TEXT);
-            if (!ok) {
-              wantsAnimation = false;
-              if (animToggle) animToggle.checked = false;
-            }
+            if (!ok) { wantsAnimation = false; if (animToggle) animToggle.checked = false; }
           }
 
           const cacheKey = normalizePromptKey(["academy", currentSubject, type, topic, wantsAnimation ? "anim1" : "anim0"]);
@@ -3066,9 +2483,7 @@
           document.getElementById('output-studio').style.display = 'none';
           document.getElementById('toolbar-studio').style.display = 'none';
 
-          const animInstruction = wantsAnimation
-            ? " Include a brief ## Visual Animation Guide." + desmosPromptAddon
-            : " Omit [DESMOS].";
+          const animInstruction = wantsAnimation ? " Include a brief ## Visual Animation Guide." + desmosPromptAddon : " Omit [DESMOS].";
           const sysPrompt = "Expert " + currentSubject + " educator. Write a clear, concise textbook handout using ASCII LaTeX ($...$, $$...$$; no Unicode subscripts). Use ## headings." + animInstruction;
           const userPrompt = type === 'lesson'
             ? 'Lesson on "' + topic + '" in ' + currentSubject + ': ## Concept & Intuition, ## Governing Equations, ## Worked Examples, ## Key Takeaways.'
@@ -3088,12 +2503,7 @@
             true,
             cacheKey,
             null,
-            {
-              mode: type === 'lesson' ? 'lesson' : 'practice',
-              forceRecreate: decision.action === "recreate",
-              preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null,
-              diagramPrompt: buildDiagramGenerationPrompt(topic, currentSubject)
-            }
+            { mode: type === 'lesson' ? 'lesson' : 'practice', forceRecreate: decision.action === "recreate", preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null, diagramPrompt: buildDiagramGenerationPrompt(topic, currentSubject) }
           );
         }
 
@@ -3103,9 +2513,7 @@
         /* Homework Action */
         document.getElementById('btn-solve-hw').addEventListener('click', async () => {
           const problem = hwInput.value.trim();
-          if (!problem && !hwImagePayload) {
-            return showToast("Please upload a photo or type a Math, Physics, or Chemistry problem.");
-          }
+          if (!problem && !hwImagePayload) return showToast("Please upload a photo or type a Math, Physics, or Chemistry problem.");
           const cacheSeed = problem + (hwImagePayload ? "::img::" + hwImagePayload.fileName + "::" + hwImagePayload.base64.slice(0, 64) : "");
           const cacheKey = normalizePromptKey(["hw", hwMode, cacheSeed]);
           const decision = await resolveCachedOrFresh(cacheKey, "homework solution");
@@ -3130,11 +2538,7 @@
             false,
             cacheKey,
             hwImagePayload,
-            {
-              mode: hwMode === 'step' ? 'homework_step' : 'homework_simple',
-              forceRecreate: decision.action === "recreate",
-              preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null
-            }
+            { mode: hwMode === 'step' ? 'homework_step' : 'homework_simple', forceRecreate: decision.action === "recreate", preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null }
           );
         });
 
@@ -3150,13 +2554,52 @@
         function exportCleanPDF(elementId, filename) {
           const el = document.getElementById(elementId);
           if (!el || el.style.display === 'none') return showToast("Generate a document first.");
-          html2pdf().set({
-            margin: [0.65, 0.65, 0.65, 0.65],
-            filename: filename.replace(/[^a-z0-9]/gi, '_').toLowerCase() + '.pdf',
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2, backgroundColor: '#ffffff', useCORS: true },
-            jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
-          }).from(el).save();
+
+          const clone = el.cloneNode(true);
+          clone.style.display = 'block';
+          clone.style.width = '780px';
+          clone.style.maxWidth = '780px';
+          clone.style.margin = '0 auto';
+          clone.style.padding = '28px 36px';
+          clone.style.boxShadow = 'none';
+          clone.style.border = 'none';
+          clone.style.background = '#ffffff';
+
+          clone.querySelectorAll('.commons-media-box').forEach(box => {
+            const img = box.querySelector('img');
+            if (!img || !img.getAttribute('src')) box.remove();
+          });
+
+          const stage = document.createElement('div');
+          stage.style.cssText = 'position:fixed; left:-10000px; top:0; width:780px; background:#ffffff; z-index:-1;';
+          stage.appendChild(clone);
+          document.body.appendChild(stage);
+
+          const safeName = (filename || 'SigmaAtom_Handout').replace(/[^a-z0-9]/gi, '_').toLowerCase() + '.pdf';
+
+          html2pdf()
+            .set({
+              margin: [0.55, 0.55, 0.55, 0.55],
+              filename: safeName,
+              image: { type: 'jpeg', quality: 0.96 },
+              pagebreak: { mode: ['css', 'legacy'], avoid: ['.katex-display', 'h2', 'h3', '.commons-media-box'] },
+              html2canvas: {
+                scale: 2,
+                backgroundColor: '#ffffff',
+                useCORS: true,
+                scrollX: 0,
+                scrollY: 0,
+                windowWidth: 820
+              },
+              jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            })
+            .from(clone)
+            .save()
+            .then(() => stage.remove())
+            .catch(() => {
+              stage.remove();
+              showToast("PDF export hit a snag—try Print to PDF from your browser.");
+            });
         }
 
         function downloadTex(key, filename) {
@@ -3173,16 +2616,7 @@
           const item = rawStore[key];
           if (!item || !item.content) return;
           const binder = JSON.parse(localStorage.getItem('sigmaatom_binder') || '[]');
-          binder.unshift({
-            id: Date.now(),
-            date: new Date().toLocaleDateString(),
-            title: item.title,
-            subtitle: item.subtitle,
-            subject: item.subject || currentSubject,
-            content: item.content,
-            image: null,
-            imageSearched: false
-          });
+          binder.unshift({ id: Date.now(), date: new Date().toLocaleDateString(), title: item.title, subtitle: item.subtitle, subject: item.subject || currentSubject, content: item.content, image: null, imageSearched: false });
           localStorage.setItem('sigmaatom_binder', JSON.stringify(binder.slice(0, 30)));
           updateBinderCount();
           showToast("Saved to My Saved Binder.");
@@ -3196,9 +2630,7 @@
 
           const filtered = binder.filter(entry => {
             const subOk = binderFilter === 'all' || (entry.subject || '').toLowerCase() === binderFilter.toLowerCase();
-            const textOk = !searchVal
-              || String(entry.title || '').toLowerCase().includes(searchVal)
-              || String(entry.subtitle || '').toLowerCase().includes(searchVal);
+            const textOk = !searchVal || String(entry.title || '').toLowerCase().includes(searchVal) || String(entry.subtitle || '').toLowerCase().includes(searchVal);
             return subOk && textOk;
           });
 
@@ -3211,36 +2643,27 @@
           filtered.forEach(entry => {
             const row = document.createElement('div');
             row.className = 'binder-item';
-            row.innerHTML =
-              '<div><strong>' + escapeHtml(entry.title) + '</strong>' +
-              '<div style="font-size:0.82rem; color:var(--text-muted);">' +
-              escapeHtml(entry.subject || 'STEM') + ' • ' + escapeHtml(entry.subtitle) + ' • Saved ' + escapeHtml(entry.date) +
-              '</div></div>';
+            row.innerHTML = '<div><strong>' + escapeHtml(entry.title) + '</strong><div style="font-size:0.82rem; color:var(--text-muted);">' + escapeHtml(entry.subject || 'STEM') + ' • ' + escapeHtml(entry.subtitle) + ' • Saved ' + escapeHtml(entry.date) + '</div></div>';
 
             const btns = document.createElement('div');
-            btns.style.display = 'flex';
-            btns.style.gap = '8px';
+            btns.style.display = 'flex'; btns.style.gap = '8px';
 
             const openBtn = document.createElement('button');
-            openBtn.className = 'btn';
-            openBtn.textContent = 'Open';
+            openBtn.className = 'btn'; openBtn.textContent = 'Open';
             openBtn.onclick = () => {
               document.querySelector('[data-tab="studio"]').click();
               renderDocument('studio', entry.title, entry.subtitle, entry.subject || 'Math', entry.content, entry.title, false, null, false, null);
             };
 
             const delBtn = document.createElement('button');
-            delBtn.className = 'btn btn-outline';
-            delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+            delBtn.className = 'btn btn-outline'; delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
             delBtn.onclick = () => {
               localStorage.setItem('sigmaatom_binder', JSON.stringify(binder.filter(b => b.id !== entry.id)));
               renderBinder();
             };
 
-            btns.appendChild(openBtn);
-            btns.appendChild(delBtn);
-            row.appendChild(btns);
-            container.appendChild(row);
+            btns.appendChild(openBtn); btns.appendChild(delBtn);
+            row.appendChild(btns); container.appendChild(row);
           });
         }
 
@@ -3296,11 +2719,7 @@
             false,
             cacheKey,
             null,
-            {
-              mode: 'study_path',
-              forceRecreate: decision.action === "recreate",
-              preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null
-            }
+            { mode: 'study_path', forceRecreate: decision.action === "recreate", preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null }
           );
         });
 
@@ -3340,25 +2759,17 @@
                       if (oIdx !== q.answerIndex && opts[q.answerIndex]) opts[q.answerIndex].classList.add('correct');
                       exp.style.display = 'block';
                     };
-                    opts.push(oDiv);
-                    qDiv.appendChild(oDiv);
+                    opts.push(oDiv); qDiv.appendChild(oDiv);
                   });
-                  qDiv.appendChild(exp);
-                  box.appendChild(qDiv);
+                  qDiv.appendChild(exp); box.appendChild(qDiv);
                 });
                 if (fromCache) showToast("Loaded saved quiz (0 new tokens used).");
-              } catch (e) {
-                box.innerHTML = '<p style="color:#dc2626;">Click Generate Interactive Quiz once more.</p>';
-              }
+              } catch (e) { box.innerHTML = '<p style="color:#dc2626;">Click Generate Interactive Quiz once more.</p>'; }
             },
             false,
             cacheKey,
             null,
-            {
-              mode: 'quiz',
-              forceRecreate: decision.action === "recreate",
-              preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null
-            }
+            { mode: 'quiz', forceRecreate: decision.action === "recreate", preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null }
           );
         });
 
@@ -3396,18 +2807,12 @@
                   grid.appendChild(el);
                 });
                 if (fromCache) showToast("Loaded saved flashcards (0 new tokens used).");
-              } catch (e) {
-                box.innerHTML = '<p style="color:#dc2626;">Click Generate Flip Flashcards once more.</p>';
-              }
+              } catch (e) { box.innerHTML = '<p style="color:#dc2626;">Click Generate Flip Flashcards once more.</p>'; }
             },
             false,
             cacheKey,
             null,
-            {
-              mode: 'flashcards',
-              forceRecreate: decision.action === "recreate",
-              preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null
-            }
+            { mode: 'flashcards', forceRecreate: decision.action === "recreate", preloadedEntry: decision.action === "reload" ? decision.cachedEntry : null }
           );
         });
 
@@ -3415,8 +2820,7 @@
         document.getElementById('btn-search-videos').addEventListener('click', () => {
           const q = document.getElementById('video-search-input').value.trim();
           if (!q) return showToast("Enter a topic.");
-          const safeQ = escapeHtml(q);
-          const encQ = encodeURIComponent(q);
+          const safeQ = escapeHtml(q), encQ = encodeURIComponent(q);
           document.getElementById('video-results-area').innerHTML =
             '<div class="video-box" style="margin-top:0; margin-bottom:14px; background:var(--bg-input);">' +
             '<div><h3>@Mathtutor1 Search: "' + safeQ + '"</h3></div>' +
