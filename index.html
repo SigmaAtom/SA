@@ -1426,6 +1426,32 @@
         .replace(/"/g, "&quot;");
     }
 
+    function cleanDocumentTitle(rawPrompt, fallback) {
+      let t = String(rawPrompt || "").trim();
+      if (!t) return fallback || "Study Guide";
+
+      t = t
+        .replace(/^(please\s+)?(can you\s+|could you\s+|i need\s+|help me\s+)?(create|make|generate|write|build|show|give me|explain|teach me|derive|solve|find|do)\s+/i, "")
+        .replace(/^(a|an|the|some|me a|me an|me the)\s+/i, "")
+        .replace(/\s+(please|for me|step by step)\s*[.?!]*$/i, "")
+        .replace(/[.?!]+$/g, "")
+        .trim();
+
+      if (!t) return fallback || "Study Guide";
+
+      const minor = new Set(["a", "an", "the", "and", "or", "of", "in", "on", "to", "for", "with", "at", "by"]);
+      t = t
+        .split(/\s+/)
+        .map((word, idx) => {
+          const lower = word.toLowerCase();
+          if (idx > 0 && minor.has(lower)) return lower;
+          return word.charAt(0).toUpperCase() + word.slice(1);
+        })
+        .join(" ");
+
+      return t.length > 64 ? t.slice(0, 61).trim() + "..." : t;
+    }
+
     function showToast(msg) {
       const toast = document.getElementById("status-toast");
       toast.textContent = msg;
@@ -2732,9 +2758,11 @@
             userPrompt,
             "loader-studio",
             (reply, imageObj, imageSearched, fromCache, imageError) => {
-              const title =
-                (type === "lesson" ? currentSubject + " Lesson: " : currentSubject + " Practice: ") +
-                topic.slice(0, 48);
+              const cleanTitle = cleanDocumentTitle(
+                topic,
+                currentSubject + (type === "lesson" ? " Lesson" : " Practice")
+              );
+              const title = type === "lesson" ? cleanTitle : cleanTitle + " — Practice Problems";
               renderDocument(
                 "studio",
                 title,
@@ -2807,7 +2835,7 @@
                 hwMode === "step" ? "Step-by-Step Derivation & Solution" : "Quick Answer Check";
               renderDocument(
                 "hw",
-                "Sigma Atom Homework Solution Sheet",
+                "Homework Solution Sheet",
                 label,
                 currentSubject,
                 reply,
@@ -2869,6 +2897,12 @@
               .trim();
           });
 
+          clone.querySelectorAll("p").forEach(p => {
+            if (p.textContent.trim() === "---" || p.textContent.trim() === "***") {
+              p.remove();
+            }
+          });
+
           clone.querySelectorAll("img").forEach(img => {
             if (!img.getAttribute("src")) {
               img.closest(".commons-media-box")?.remove();
@@ -2898,14 +2932,22 @@
             .join("\n");
 
           clone.querySelectorAll("h2, h3").forEach(heading => {
-            const next = heading.nextElementSibling;
-            if (!next || next.tagName === "H2" || next.tagName === "H3") return;
+            const first = heading.nextElementSibling;
+            if (!first || first.tagName === "H2" || first.tagName === "H3") return;
             const group = doc.createElement("div");
-            group.style.breakInside = "avoid";
-            group.style.pageBreakInside = "avoid";
+            group.className = "keep-together";
             heading.parentNode.insertBefore(group, heading);
             group.appendChild(heading);
-            group.appendChild(next);
+            group.appendChild(first);
+            const second = group.nextElementSibling;
+            if (
+              second &&
+              second.tagName !== "H2" &&
+              second.tagName !== "H3" &&
+              (first.textContent || "").trim().length < 24
+            ) {
+              group.appendChild(second);
+            }
           });
 
           doc.open();
@@ -2916,7 +2958,7 @@
   <title></title>
   ${headLinks}
   <style>
-    @page { size: letter portrait; margin: 0.65in 0.7in; }
+    @page { size: letter portrait; margin: 0; }
     html, body {
       margin: 0 !important;
       padding: 0 !important;
@@ -2925,6 +2967,11 @@
       width: 100% !important;
       overflow: visible !important;
       font-family: "Computer Modern Serif", "Latin Modern Roman", "Crimson Pro", Georgia, serif !important;
+    }
+    .print-page-pad {
+      padding: 0.6in 0.7in !important;
+      box-sizing: border-box !important;
+      width: 100% !important;
     }
     .latex-paper {
       display: block !important;
@@ -2937,6 +2984,10 @@
       background: #ffffff !important;
       font-size: 10.5pt !important;
       line-height: 1.5 !important;
+    }
+    .keep-together {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
     }
     .latex-paper h1.doc-title,
     .latex-paper .doc-meta,
@@ -2989,8 +3040,6 @@
       overflow: visible !important;
       break-inside: avoid !important;
       page-break-inside: avoid !important;
-      break-before: avoid;
-      page-break-before: avoid;
     }
     .commons-media-box {
       break-inside: avoid !important;
@@ -2998,7 +3047,7 @@
     }
   </style>
 </head>
-<body>${clone.outerHTML}</body>
+<body><div class="print-page-pad">${clone.outerHTML}</div></body>
 </html>`);
           doc.close();
 
@@ -3026,7 +3075,7 @@
             iframe.onload = triggerPrint;
           }
 
-          showToast("Print preview opened — uncheck 'Headers and footers' if your browser still shows a date.");
+          showToast("Clean print preview opened (URL/date hidden).");
         }
 
         function downloadTex(key, filename) {
