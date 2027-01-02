@@ -1411,6 +1411,7 @@
     <div class="fullscreen-doc-scroll" id="sigma-fs-body"></div>
   </div>
   <script>
+    <script>
     const SIGMA_ATOM_API_URL = "https://script.google.com/macros/s/AKfycbz_08Pssvj-GbKk32LwXHwqVwJ-s5dewQpCu80sS_zMdsMgnSRvKz5-LaZ8UXaoPYAnaA/exec";
 
     const ANIMATION_WARNING_TEXT = "This question may not have a useful animation. Are you sure you want to turn animations ON?";
@@ -2848,74 +2849,114 @@
             return showToast("Generate a document first.");
           }
 
+          const existingFrame = document.getElementById("sigma-print-frame");
+          if (existingFrame) existingFrame.remove();
+
           const clone = el.cloneNode(true);
           clone.style.display = "block";
-          clone.style.width = "720px";
-          clone.style.maxWidth = "720px";
-          clone.style.margin = "0 auto";
-          clone.style.padding = "24px 28px";
+          clone.style.width = "100%";
+          clone.style.maxWidth = "100%";
+          clone.style.margin = "0";
+          clone.style.padding = "0";
           clone.style.boxShadow = "none";
           clone.style.border = "none";
           clone.style.background = "#ffffff";
-          clone.style.overflow = "hidden";
 
-          clone.querySelectorAll(".commons-media-box").forEach(box => {
-            const img = box.querySelector("img");
-            if (!img || !img.getAttribute("src")) {
-              box.remove();
+          clone.querySelectorAll("img").forEach(img => {
+            if (!img.getAttribute("src")) {
+              img.closest(".commons-media-box")?.remove();
               return;
             }
-            box.style.maxWidth = "100%";
-            box.style.overflow = "hidden";
-            img.style.display = "block";
-            img.style.width = "auto";
             img.style.maxWidth = "100%";
+            img.style.maxHeight = "320px";
+            img.style.width = "auto";
             img.style.height = "auto";
-            img.style.maxHeight = "340px";
             img.style.objectFit = "contain";
+            img.style.display = "block";
             img.style.margin = "0 auto 10px";
           });
 
-          clone.querySelectorAll(".katex-display").forEach(eq => {
-            eq.style.maxWidth = "100%";
-            eq.style.overflow = "hidden";
-          });
+          const iframe = document.createElement("iframe");
+          iframe.id = "sigma-print-frame";
+          iframe.setAttribute("aria-hidden", "true");
+          iframe.style.cssText =
+            "position:fixed; right:0; bottom:0; width:0; height:0; border:0; visibility:hidden;";
+          document.body.appendChild(iframe);
 
-          const stage = document.createElement("div");
-          stage.style.cssText =
-            "position:fixed; left:-10000px; top:0; width:740px; background:#ffffff; z-index:-1; overflow:hidden;";
-          stage.appendChild(clone);
-          document.body.appendChild(stage);
+          const doc = iframe.contentWindow.document;
+          const headLinks = Array.from(
+            document.querySelectorAll('link[rel="stylesheet"], style')
+          )
+            .map(node => node.outerHTML)
+            .join("\n");
 
-          const safeName =
-            (filename || "SigmaAtom_Handout").replace(/[^a-z0-9]/gi, "_").toLowerCase() + ".pdf";
+          doc.open();
+          doc.write(`<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>${escapeHtml(filename || "SigmaAtom_Handout")}</title>
+  ${headLinks}
+  <style>
+    @page { size: letter portrait; margin: 0.6in; }
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+      color: #111827 !important;
+      width: 100% !important;
+      overflow: visible !important;
+    }
+    .latex-paper {
+      display: block !important;
+      width: 100% !important;
+      max-width: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: #ffffff !important;
+    }
+    .katex-display {
+      overflow: visible !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .commons-media-box, p, h2, h3 {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  </style>
+</head>
+<body>${clone.outerHTML}</body>
+</html>`);
+          doc.close();
 
-          html2pdf()
-            .set({
-              margin: [0.5, 0.5, 0.5, 0.5],
-              filename: safeName,
-              image: { type: "jpeg", quality: 0.96 },
-              pagebreak: {
-                mode: ["css", "legacy"],
-                avoid: [".katex-display", "h2", "h3", ".commons-media-box"]
-              },
-              html2canvas: {
-                scale: 2,
-                backgroundColor: "#ffffff",
-                useCORS: true,
-                scrollX: 0,
-                scrollY: 0,
-                windowWidth: 760
-              },
-              jsPDF: { unit: "in", format: "letter", orientation: "portrait" }
-            })
-            .from(clone)
-            .save()
-            .then(() => stage.remove())
-            .catch(() => {
-              stage.remove();
-              showToast("PDF export hit a snag—try Print to PDF from your browser.");
+          const triggerPrint = () => {
+            const imgs = Array.from(doc.images || []);
+            Promise.all(
+              imgs.map(img =>
+                img.complete
+                  ? Promise.resolve()
+                  : new Promise(res => {
+                      img.onload = res;
+                      img.onerror = res;
+                    })
+              )
+            ).then(() => {
+              iframe.contentWindow.focus();
+              iframe.contentWindow.print();
+              setTimeout(() => iframe.remove(), 1500);
             });
+          };
+
+          if (iframe.contentWindow.document.readyState === "complete") {
+            triggerPrint();
+          } else {
+            iframe.onload = triggerPrint;
+          }
+
+          showToast("Opening clean print preview — choose 'Save as PDF'.");
         }
 
         function downloadTex(key, filename) {
