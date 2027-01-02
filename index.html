@@ -2897,6 +2897,17 @@
             .map(node => node.outerHTML)
             .join("\n");
 
+          clone.querySelectorAll("h2, h3").forEach(heading => {
+            const next = heading.nextElementSibling;
+            if (!next || next.tagName === "H2" || next.tagName === "H3") return;
+            const group = doc.createElement("div");
+            group.style.breakInside = "avoid";
+            group.style.pageBreakInside = "avoid";
+            heading.parentNode.insertBefore(group, heading);
+            group.appendChild(heading);
+            group.appendChild(next);
+          });
+
           doc.open();
           doc.write(`<!DOCTYPE html>
 <html>
@@ -2905,10 +2916,10 @@
   <title></title>
   ${headLinks}
   <style>
-    @page { size: letter portrait; margin: 0; }
+    @page { size: letter portrait; margin: 0.65in 0.7in; }
     html, body {
       margin: 0 !important;
-      padding: 0.65in 0.75in !important;
+      padding: 0 !important;
       background: #ffffff !important;
       color: #111827 !important;
       width: 100% !important;
@@ -2925,7 +2936,16 @@
       box-shadow: none !important;
       background: #ffffff !important;
       font-size: 10.5pt !important;
-      line-height: 1.48 !important;
+      line-height: 1.5 !important;
+    }
+    .latex-paper h1.doc-title,
+    .latex-paper .doc-meta,
+    .latex-paper h2,
+    .latex-paper h3 {
+      break-after: avoid !important;
+      page-break-after: avoid !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
     }
     .latex-paper h1.doc-title {
       font-size: 17pt !important;
@@ -2937,7 +2957,7 @@
       font-style: italic;
       border-bottom: 0.75pt solid #111827 !important;
       padding-bottom: 8px !important;
-      margin-bottom: 16px !important;
+      margin-bottom: 14px !important;
     }
     .latex-paper h2 {
       font-size: 12.5pt !important;
@@ -2951,11 +2971,14 @@
     }
     .latex-paper p {
       text-indent: 1.4em;
-      margin-bottom: 7px !important;
+      margin: 0 0 8px 0 !important;
       text-align: justify;
+      orphans: 3;
+      widows: 3;
     }
     .latex-paper h2 + p,
     .latex-paper h3 + p,
+    .latex-paper h2 + h3,
     .latex-paper .doc-meta + p,
     .latex-paper .commons-media-box + p,
     .latex-paper .katex-display + p {
@@ -2964,12 +2987,14 @@
     .katex-display {
       margin: 10px 0 !important;
       overflow: visible !important;
-      break-inside: avoid;
-      page-break-inside: avoid;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      break-before: avoid;
+      page-break-before: avoid;
     }
-    .commons-media-box, p, h2, h3 {
-      break-inside: avoid;
-      page-break-inside: avoid;
+    .commons-media-box {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
     }
   </style>
 </head>
