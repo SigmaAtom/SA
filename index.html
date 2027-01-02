@@ -2577,14 +2577,17 @@
             formattedBlocks = formattedBlocks.split(item.token).join(safeRenderKatex(item.tex, item.isDisplay));
           });
 
+          const metaLine = subtitleText ? "Sigma Atom • " + subtitleText : "Sigma Atom";
+
           outputEl.innerHTML =
             '<h1 class="doc-title">' +
             escapeHtml(docTitle) +
             '</h1><div class="doc-meta">' +
-            escapeHtml(subtitleText) +
+            escapeHtml(metaLine) +
             "</div>" +
             buildGeneratedImageHtml(imageObj, imageSearched, imageError) +
-            formattedBlocks;
+            formattedBlocks +
+            '<div class="sigma-doc-footer">Prepared with Sigma Atom</div>';
 
           toolbarEl.style.display = "flex";
           outputEl.style.display = "block";
@@ -2897,6 +2900,10 @@
               .trim();
           });
 
+          clone.querySelectorAll(".sigma-doc-footer").forEach(footer => {
+            footer.textContent = "Prepared with Sigma Atom";
+          });
+
           clone.querySelectorAll("p").forEach(p => {
             if (p.textContent.trim() === "---" || p.textContent.trim() === "***") {
               p.remove();
@@ -3044,6 +3051,17 @@
     .commons-media-box {
       break-inside: avoid !important;
       page-break-inside: avoid !important;
+    }
+    .sigma-doc-footer {
+      margin-top: 22px;
+      padding-top: 8px;
+      border-top: 0.75pt solid #d1d5db;
+      font-size: 8.5pt;
+      color: #4b5563;
+      text-align: center;
+      font-style: italic;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
   </style>
 </head>
